@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>MUSE 顧客・ボトル台帳（お手伝い用）</title>
+    <style>
+      :root {
+        --bg: #0c0a08;
+        --bg-soft: #161310;
+        --panel: #1c1813;
+        --panel-edge: #3a3226;
+        --gold: #c9a45c;
+        --gold-bright: #e3c37e;
+        --gold-dim: #8f7a4a;
+        --ink: #f2ecdf;
+        --ink-sub: #b8ad97;
+        --ink-faint: #8d8271;
+        --red: #ff7a6b;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+
+      /* ---- Header ---- */
+      header { text-align: center; padding: 10px 0 4px; }
+      .wordmark {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "Cormorant Garamond", serif;
+        font-size: 40px;
+        letter-spacing: 0.35em;
+        text-indent: 0.35em;
+        color: var(--gold);
+        margin: 0;
+        font-weight: 500;
+      }
+      .subtitle {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 19px;
+        letter-spacing: 0.12em;
+        color: var(--ink);
+        margin: 6px 0 0;
+      }
+      .rule {
+        width: 72px; height: 1px;
+        background: var(--gold-dim);
+        margin: 16px auto 14px;
+      }
+      .notice {
+        text-align: center;
+        font-size: 14px;
+        color: var(--ink-faint);
+        margin: 0 0 20px;
+      }
+
+      /* ---- Search ---- */
+      .search-box {
+        position: relative;
+        margin-bottom: 22px;
+      }
+      .search-box svg {
+        position: absolute;
+        left: 16px; top: 50%;
+        transform: translateY(-50%);
+        width: 24px; height: 24px;
+        stroke: var(--gold);
+        pointer-events: none;
+      }
+      #search {
+        width: 100%;
+        min-height: 60px;
+        font-size: 20px;
+        padding: 14px 16px 14px 52px;
+        border-radius: var(--radius);
+        border: 1px solid var(--panel-edge);
+        background: var(--bg-soft);
+        color: var(--ink);
+        outline: none;
+      }
+      #search::placeholder { color: var(--ink-faint); }
+      #search:focus { border-color: var(--gold); }
+
+      /* ---- Customer list ---- */
+      .count {
+        font-size: 15px;
+        color: var(--ink-sub);
+        margin: 0 0 10px;
+      }
+      .card {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--panel);
+        border: 1px solid var(--panel-edge);
+        border-radius: var(--radius);
+        padding: 18px 18px 16px;
+        margin-bottom: 14px;
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .card:active { border-color: var(--gold); }
+      .card-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .c-name { font-size: 24px; font-weight: 700; line-height: 1.35; }
+      .c-nick { font-size: 20px; font-weight: 400; color: var(--gold-bright); }
+      .c-chevron { color: var(--gold); font-size: 22px; flex: none; }
+      .c-furigana { font-size: 16px; color: var(--ink-sub); margin-top: 2px; }
+      .c-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 10px;
+        font-size: 17px;
+        color: var(--ink-sub);
+      }
+      .c-meta b { color: var(--ink); font-weight: 600; }
+      .empty {
+        text-align: center;
+        color: var(--ink-sub);
+        font-size: 18px;
+        padding: 36px 0;
+      }
+
+      /* ---- Detail ---- */
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 10px 18px 10px 12px;
+        font-size: 18px;
+        font-family: inherit;
+        color: var(--gold-bright);
+        background: var(--bg-soft);
+        border: 1px solid var(--panel-edge);
+        border-radius: 999px;
+        cursor: pointer;
+        margin-bottom: 20px;
+      }
+      .d-name { font-size: 30px; font-weight: 700; margin: 0; line-height: 1.35; }
+      .d-nick { font-size: 22px; font-weight: 400; color: var(--gold-bright); }
+      .d-furigana { font-size: 17px; color: var(--ink-sub); margin: 4px 0 0; }
+      .d-staff { font-size: 18px; color: var(--ink-sub); margin: 10px 0 0; }
+      .d-staff b { color: var(--ink); }
+
+      .bottle {
+        background: var(--panel);
+        border: 1px solid var(--panel-edge);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-top: 22px;
+      }
+      .bottle-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .b-name { font-size: 26px; font-weight: 700; margin: 0; }
+      .status {
+        flex: none;
+        font-size: 15px;
+        color: var(--gold-bright);
+        border: 1px solid var(--gold-dim);
+        border-radius: 999px;
+        padding: 4px 14px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid #2b251c;
+        font-size: 18px;
+      }
+      .row .label { color: var(--ink-sub); flex: none; }
+      .row .value { text-align: right; font-weight: 600; }
+      .low { color: var(--red); font-weight: 700; }
+      .low-note { font-size: 16px; margin-left: 8px; }
+
+      footer {
+        text-align: center;
+        color: var(--ink-faint);
+        font-size: 13px;
+        margin-top: 40px;
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="wordmark">MUSE</p>
+        <p class="subtitle">顧客・ボトル台帳</p>
+        <div class="rule"></div>
+        <p class="notice">お手伝い用です。連絡先は入っていません</p>
+      </header>
+
+      <!-- 一覧画面 -->
+      <section id="list-view">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+          <input id="search" type="search" inputmode="search" autocomplete="off"
+                 placeholder="名前・ふりがな・あだ名・ボトル名で検索" aria-label="お客様を検索" />
+        </div>
+        <p class="count" id="count"></p>
+        <div id="list"></div>
+        <p class="empty" id="empty" hidden>見つかりませんでした。<br />別の言葉で探してみてください。</p>
+      </section>
+
+      <!-- 詳細画面 -->
+      <section id="detail-view" hidden>
+        <button class="back-btn" id="back" type="button">‹ 一覧にもどる</button>
+        <div id="detail"></div>
+      </section>
+
+      <footer>2026年12月1日時点の内容です</footer>
+    </div>
+
+    <script>
+      // お手伝い用データ：連絡先（電話番号・Instagram）とメモは含めていません。
+      var CUSTOMERS = [
+        {
+          name: "籠元　典嗣",
+          furigana: "かごもと　のりつぐ",
+          nickname: "のりくん",
+          staff: "めぐ",
+          bottles: [
+            { name: "ミズナラ", start: "2026-11-20", status: "キープ中", latest: null }
+          ]
+        },
+        {
+          name: "篠原　秀典",
+          furigana: "しのはら　しゅうてん",
+          nickname: "秀ちゃん",
+          staff: "めぐ",
+          bottles: [
+            { name: "吉四六", start: "2026-11-13", status: "キープ中", latest: null }
+          ]
+        }
+      ];
+
+      var listView = document.getElementById("list-view");
+      var detailView = document.getElementById("detail-view");
+      var listEl = document.getElementById("list");
+      var countEl = document.getElementById("count");
+      var emptyEl = document.getElementById("empty");
+      var searchEl = document.getElementById("search");
+      var detailEl = document.getElementById("detail");
+
+      function formatDate(iso) {
+        var p = iso.split("-");
+        return Number(p[0]) + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+      }
+
+      function matches(c, q) {
+        if (!q) return true;
+        var hay = [c.name, c.furigana, c.nickname].join(" ");
+        c.bottles.forEach(function (b) { hay += " " + b.name; });
+        return hay.replace(/\s+/g, "").indexOf(q.replace(/\s+/g, "")) !== -1;
+      }
+
+      function renderList() {
+        var q = searchEl.value.trim();
+        var shown = CUSTOMERS.filter(function (c) { return matches(c, q); });
+        countEl.textContent = "お客様 " + shown.length + "名";
+        emptyEl.hidden = shown.length !== 0;
+        listEl.innerHTML = "";
+        shown.forEach(function (c) {
+          var idx = CUSTOMERS.indexOf(c);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "card";
+          var bottleNames = c.bottles.map(function (b) { return b.name; }).join("、");
+          btn.innerHTML =
+            '<span class="card-top">' +
+              '<span><span class="c-name"></span> <span class="c-nick"></span></span>' +
+              '<span class="c-chevron" aria-hidden="true">›</span>' +
+            '</span>' +
+            '<span class="c-furigana"></span>' +
+            '<span class="c-meta">' +
+              '<span>担当：<b class="c-staff"></b></span>' +
+              '<span>ボトル：<b class="c-bottles"></b></span>' +
+            '</span>';
+          btn.querySelector(".c-name").textContent = c.name;
+          btn.querySelector(".c-nick").textContent = "（" + c.nickname + "）";
+          btn.querySelector(".c-furigana").textContent = c.furigana;
+          btn.querySelector(".c-staff").textContent = c.staff;
+          btn.querySelector(".c-bottles").textContent = bottleNames;
+          btn.addEventListener("click", function () { showDetail(idx); });
+          listEl.appendChild(btn);
+        });
+      }
+
+      function showDetail(idx) {
+        var c = CUSTOMERS[idx];
+        detailEl.innerHTML = "";
+        var head = document.createElement("div");
+        head.innerHTML =
+          '<h2 class="d-name"><span class="dn"></span> <span class="d-nick"></span></h2>' +
+          '<p class="d-furigana"></p>' +
+          '<p class="d-staff">担当：<b></b></p>';
+        head.querySelector(".dn").textContent = c.name;
+        head.querySelector(".d-nick").textContent = "（" + c.nickname + "）";
+        head.querySelector(".d-furigana").textContent = c.furigana;
+        head.querySelector(".d-staff b").textContent = c.staff;
+        detailEl.appendChild(head);
+
+        c.bottles.forEach(function (b) {
+          var box = document.createElement("div");
+          box.className = "bottle";
+          var latestHtml;
+          if (b.latest === null || b.latest === undefined) {
+            latestHtml = '<span class="value">まだ記録なし</span>';
+          } else if (b.latest <= 100) {
+            latestHtml = '<span class="value low">' + b.latest + 'g<span class="low-note">残りわずか</span></span>';
+          } else {
+            latestHtml = '<span class="value">' + b.latest + 'g</span>';
+          }
+          box.innerHTML =
+            '<div class="bottle-head"><h3 class="b-name"></h3><span class="status"></span></div>' +
+            '<div class="row"><span class="label">開始日</span><span class="value"></span></div>' +
+            '<div class="row"><span class="label">最新の残量</span>' + latestHtml + '</div>';
+          box.querySelector(".b-name").textContent = b.name;
+          box.querySelector(".status").textContent = b.status;
+          box.querySelectorAll(".row .value")[0].textContent = formatDate(b.start);
+          detailEl.appendChild(box);
+        });
+
+        listView.hidden = true;
+        detailView.hidden = false;
+        window.scrollTo(0, 0);
+      }
+
+      document.getElementById("back").addEventListener("click", function () {
+        detailView.hidden = true;
+        listView.hidden = false;
+        window.scrollTo(0, 0);
+      });
+
+      searchEl.addEventListener("input", renderList);
+      renderList();
+    </script>
+  </body>
+</html>
