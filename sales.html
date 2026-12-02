@@ -160,6 +160,120 @@
         white-space: nowrap;
       }
 
+      /* ---------- Summary ---------- */
+      .summary {
+        margin-top: 28px;
+        border: 1px solid var(--gold-dim);
+        background: var(--bg-soft);
+        border-radius: 6px;
+        padding: 22px 22px 18px;
+      }
+      .summary .summary-label {
+        font-size: 15px;
+        color: var(--ink-mute);
+        letter-spacing: 0.14em;
+      }
+      .summary .summary-total {
+        font-family: var(--serif);
+        font-size: 44px;
+        line-height: 1.2;
+        color: var(--gold-bright);
+        letter-spacing: 0.02em;
+      }
+      .summary .summary-rows {
+        margin-top: 12px;
+        border-top: 1px solid var(--card-line);
+      }
+      .summary .summary-rows .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 9px 2px;
+        border-bottom: 1px solid var(--card-line);
+      }
+      .summary .summary-rows .row:last-child { border-bottom: none; }
+      .summary .summary-rows .kind { font-size: 17px; color: var(--ink-soft); }
+      .summary .summary-rows .amount {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      /* ---------- Payouts ---------- */
+      .payouts {
+        margin-top: 18px;
+        border-top: 1px solid var(--card-line);
+        padding-top: 14px;
+      }
+      .payouts .payouts-title {
+        font-size: 15px;
+        color: var(--ink-mute);
+        letter-spacing: 0.14em;
+      }
+      .payouts .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 9px 2px;
+      }
+      .payouts .who { font-size: 18px; color: var(--ink-soft); }
+      .payouts .who .cat { color: var(--ink-mute); font-size: 15px; }
+      .payouts .amount {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .payouts .paid {
+        font-size: 14px;
+        color: var(--gold);
+        margin-left: 8px;
+        white-space: nowrap;
+      }
+      .payouts .unpaid {
+        font-size: 14px;
+        color: var(--ink-mute);
+        margin-left: 8px;
+        white-space: nowrap;
+      }
+      .payouts .payout-total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 10px 2px 2px;
+        border-top: 1px solid var(--card-line);
+        margin-top: 4px;
+      }
+      .payouts .payout-total-row .kind { font-size: 17px; color: var(--ink-soft); }
+      .payouts .payout-total-row .amount {
+        font-size: 21px;
+        font-weight: 600;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .payouts .none { font-size: 17px; color: var(--ink-mute); padding: 6px 2px 0; }
+
+      .day .net-label {
+        margin-top: 16px;
+        font-size: 15px;
+        color: var(--ink-mute);
+        letter-spacing: 0.14em;
+      }
+      .day .net {
+        font-family: var(--serif);
+        font-size: 38px;
+        line-height: 1.2;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+      }
+
       .day .meta {
         margin-top: 16px;
         display: flex;
@@ -225,7 +339,7 @@
         <div class="mark">MUSE</div>
         <div class="page-title">売上</div>
         <div class="rule"></div>
-        <p class="note">見るだけ版です。記録は締めアプリでつけています。</p>
+        <p class="note">見るだけ版です。記録は締めアプリでつけています。<br />2026年12月3日時点の記録です。</p>
       </header>
 
       <section id="content" aria-live="polite"></section>
@@ -235,8 +349,8 @@
 
     <script>
       /*
-        売上データ（営業日ごと）。
-        記録が増えたら、この配列に営業日を追加してページを更新します。
+        売上データ（営業日ごと）。締めアプリの記録を写したものです。
+        記録が増えたら、この配列を更新してページを更新します。
         並びは自動で新しい営業日が上になります。
 
         1件の形：
@@ -247,10 +361,80 @@
           card: 70000,               // カード
           other: 13000,              // その他
           slips: 9,                  // 伝票の件数
-          closedBy: "ママ"           // 締めた人。まだ締めていない日は null
+          closedBy: "ママ",          // 締めた人。まだ締めていない日は null
+          payouts: [                 // 支出（給料・バックなど）
+            { name: "みほちゃん", category: "バック", amount: 9000, paid: true }
+          ]
         }
+        手残りは total − 支出合計 で自動計算します。
       */
-      var SALES_DAYS = [];
+      var SALES_DAYS = [
+        {
+          date: "2026-12-02", total: 82610, cash: 33000, card: 49610, other: 0, slips: 3, closedBy: null,
+          payouts: [
+            { name: "みほちゃん", category: "バック", amount: 9000, paid: true },
+            { name: "めぐ", category: "バック", amount: 14000, paid: true }
+          ]
+        },
+        {
+          date: "2026-12-01", total: 62920, cash: 0, card: 62920, other: 0, slips: 1, closedBy: null,
+          payouts: []
+        },
+        {
+          date: "2026-11-28", total: 525370, cash: 287000, card: 238370, other: 0, slips: 11, closedBy: null,
+          payouts: [
+            { name: "真由美さん", category: "バック", amount: 3000, paid: true },
+            { name: "真由美さん", category: "給料", amount: 20000, paid: true }
+          ]
+        },
+        {
+          date: "2026-11-27", total: 49000, cash: 49000, card: 0, other: 0, slips: 1, closedBy: null,
+          payouts: [
+            { name: "あやかさん", category: "バック", amount: 5000, paid: true }
+          ]
+        },
+        {
+          date: "2026-11-26", total: 200290, cash: 88000, card: 112290, other: 0, slips: 5, closedBy: null,
+          payouts: [
+            { name: "萌さん", category: "給料", amount: 16800, paid: false }
+          ]
+        },
+        {
+          date: "2026-11-25", total: 24600, cash: 24600, card: 0, other: 0, slips: 2, closedBy: null,
+          payouts: [
+            { name: "めぐ", category: "バック", amount: 8800, paid: false }
+          ]
+        },
+        {
+          date: "2026-11-24", total: 10000, cash: 10000, card: 0, other: 0, slips: 1, closedBy: null,
+          payouts: []
+        },
+        {
+          date: "2026-11-23", total: 0, cash: 0, card: 0, other: 0, slips: 0, closedBy: null,
+          payouts: [
+            { name: "かおるちゃん", category: "給料", amount: 28000, paid: true }
+          ]
+        },
+        {
+          date: "2026-11-21", total: 249870, cash: 193000, card: 56870, other: 0, slips: 6, closedBy: null,
+          payouts: []
+        },
+        {
+          date: "2026-11-20", total: 250040, cash: 111070, card: 138970, other: 0, slips: 5, closedBy: null,
+          payouts: []
+        },
+        {
+          date: "2026-11-18", total: 67000, cash: 67000, card: 0, other: 0, slips: 1, closedBy: null,
+          payouts: [
+            { name: "めぐ", category: "バック", amount: 44900, paid: true },
+            { name: "真央さん", category: "給料", amount: 10000, paid: true }
+          ]
+        },
+        {
+          date: "2026-11-13", total: 50000, cash: 50000, card: 0, other: 0, slips: 1, closedBy: null,
+          payouts: []
+        }
+      ];
 
       var DOW = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -283,6 +467,32 @@
         container.appendChild(box);
       }
 
+      function payoutTotal(day) {
+        var sum = 0;
+        (day.payouts || []).forEach(function (p) { sum += Number(p.amount) || 0; });
+        return sum;
+      }
+
+      function renderSummary(days) {
+        var totalSales = 0, totalPayouts = 0;
+        days.forEach(function (d) {
+          totalSales += Number(d.total) || 0;
+          totalPayouts += payoutTotal(d);
+        });
+        var box = el("section", "summary");
+        box.appendChild(el("div", "summary-label", "これまでの合計"));
+        box.appendChild(el("div", "summary-total", yen(totalSales)));
+        var rows = el("div", "summary-rows");
+        [["支出の合計", totalPayouts], ["手残り（売上 − 支出）", totalSales - totalPayouts]].forEach(function (pair) {
+          var row = el("div", "row");
+          row.appendChild(el("span", "kind", pair[0]));
+          row.appendChild(el("span", "amount", yen(pair[1])));
+          rows.appendChild(row);
+        });
+        box.appendChild(rows);
+        return box;
+      }
+
       function renderDay(day) {
         var card = el("article", "day");
         var fd = formatDate(day.date);
@@ -311,6 +521,33 @@
           bd.appendChild(row);
         });
         card.appendChild(bd);
+
+        var payouts = day.payouts || [];
+        var pTotal = payoutTotal(day);
+        var po = el("div", "payouts");
+        po.appendChild(el("div", "payouts-title", "支出"));
+        if (!payouts.length) {
+          po.appendChild(el("div", "none", "支出はありません"));
+        } else {
+          payouts.forEach(function (p) {
+            var row = el("div", "row");
+            var who = el("span", "who");
+            who.appendChild(document.createTextNode(p.name + " "));
+            who.appendChild(el("span", "cat", "（" + p.category + "）"));
+            who.appendChild(el("span", p.paid ? "paid" : "unpaid", p.paid ? "支払済み" : "未払い"));
+            row.appendChild(who);
+            row.appendChild(el("span", "amount", yen(p.amount)));
+            po.appendChild(row);
+          });
+          var trow = el("div", "payout-total-row");
+          trow.appendChild(el("span", "kind", "支出の合計"));
+          trow.appendChild(el("span", "amount", yen(pTotal)));
+          po.appendChild(trow);
+        }
+        card.appendChild(po);
+
+        card.appendChild(el("div", "net-label", "手残り（売上 − 支出）"));
+        card.appendChild(el("div", "net", yen(day.total - pTotal)));
 
         var meta = el("div", "meta");
         var slips = el("span", "slips");
@@ -345,6 +582,7 @@
         var sorted = SALES_DAYS.slice().sort(function (a, b) {
           return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
         });
+        container.appendChild(renderSummary(sorted));
         var list = el("div", "days");
         sorted.forEach(function (day) { list.appendChild(renderDay(day)); });
         container.appendChild(list);
