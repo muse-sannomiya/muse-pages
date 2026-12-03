@@ -238,50 +238,18 @@
   .memo-lines .memo-name{font-weight:700}
   .memo-note{font-size:17px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
 
-  /* receipt sample — 本物に近い横長の見本 */
+  /* receipt sample — 本物に近い横長の見本。スマホでも縦長の形に
+     崩れないよう、横長の比率を保ったまま全体を縮小して見せる */
   .receipt-fig{margin:16px 0 0}
   .receipt{
     background:#fffdf6;color:#262019;
     border:1.5px solid #b3a284;border-radius:6px;
     box-shadow:0 2px 10px rgba(60,40,20,.14);
-    padding:22px 28px 20px;
-    font-size:18px;line-height:1.6;
+    padding:10px 12px;
+    /* 番号バッジ側の余白も使って、できるだけ幅広く見せる */
+    margin-left:-56px;
   }
-  .receipt p{margin:0}
-  .r-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .r-head .r-spacer{flex:1}
-  .r-title{
-    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
-    font-size:27px;font-weight:700;letter-spacing:.45em;padding-left:.45em;
-    border-bottom:3px double #262019;padding-bottom:2px;white-space:nowrap;
-  }
-  .r-no{flex:1;text-align:right;font-size:16px;color:#4c4234;padding-top:6px;white-space:nowrap}
-  .r-date{text-align:right;margin-top:8px !important;font-size:18px}
-  .r-name{margin-top:14px !important;font-size:23px}
-  .r-name-text{display:inline-block;border-bottom:1.5px solid #262019;padding:0 56px 2px 6px}
-  .r-amount{
-    margin-top:16px !important;text-align:center;
-    font-size:37px;font-weight:700;letter-spacing:.05em;line-height:1.3;
-    border-top:2px solid #262019;border-bottom:2px solid #262019;
-    padding:10px 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap;
-  }
-  .r-tax{text-align:right;font-size:15px;color:#4c4234;margin-top:6px !important}
-  .r-tadashi{margin-top:12px !important;font-size:19px}
-  .r-received{margin-top:2px !important;font-size:16px;color:#4c4234}
-  .r-shop{position:relative;text-align:right;margin-top:14px;padding-right:58px}
-  .r-shop-name{
-    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
-    font-size:25px;font-weight:700;letter-spacing:.22em;
-  }
-  .r-shop-sub{font-size:16px;color:#4c4234}
-  .r-stamp{
-    position:absolute;right:2px;top:0;
-    width:46px;height:46px;
-    border:2px solid #a83c32;border-radius:5px;color:#a83c32;
-    display:flex;align-items:center;justify-content:center;
-    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:19px;
-    transform:rotate(-4deg);
-  }
+  .receipt svg{display:block;width:100%;height:auto}
   .r-num{
     display:inline-flex;align-items:center;justify-content:center;
     width:24px;height:24px;border-radius:50%;
@@ -293,12 +261,7 @@
   .r-legend{margin:14px 0 0;padding-left:26px;font-size:18px}
   .r-legend li{margin:3px 0}
   @media (max-width:560px){
-    .receipt{padding:16px 16px 14px;font-size:16px}
-    .r-title{font-size:22px}
-    .r-name{font-size:20px}
-    .r-name-text{padding-right:28px}
-    .r-amount{font-size:30px}
-    .r-shop-name{font-size:22px}
+    .receipt{margin-left:-56px;padding:8px 8px}
   }
 
   /* slip sample — 本物に近い縦長の伝票の見本 */
@@ -1147,22 +1110,33 @@
         </ul>
         <figure class="receipt-fig">
           <div class="receipt" role="img" aria-label="領収書の見本。横長の領収書に、1日付、2宛名、3金額、4但し書き、5店名と印の、書く場所を示しています">
-            <div class="r-head">
-              <span class="r-spacer"></span>
-              <span class="r-title">領収書</span>
-              <span class="r-no">No. 001</span>
-            </div>
-            <p class="r-date">2026年12月3日<span class="r-num" aria-hidden="true">1</span></p>
-            <p class="r-name"><span class="r-name-text">株式会社◯◯　様</span><span class="r-num" aria-hidden="true">2</span></p>
-            <p class="r-amount">¥12,100-<span class="r-num" aria-hidden="true">3</span></p>
-            <p class="r-tax">（内消費税等　¥1,100-）</p>
-            <p class="r-tadashi">但し　飲食代として<span class="r-num" aria-hidden="true">4</span></p>
-            <p class="r-received">上記正に領収いたしました</p>
-            <div class="r-shop">
-              <p class="r-shop-name">MUSE<span class="r-num" aria-hidden="true">5</span></p>
-              <p class="r-shop-sub">神戸・三宮</p>
-              <span class="r-stamp" aria-hidden="true">印</span>
-            </div>
+            <svg viewBox="0 0 720 380" aria-hidden="true" focusable="false">
+              <rect x="0" y="0" width="720" height="380" fill="#fffdf6"/>
+              <text x="688" y="42" text-anchor="end" font-size="16" fill="#4c4234" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">No. 001</text>
+              <text x="360" y="58" text-anchor="middle" font-size="34" font-weight="700" letter-spacing="16" fill="#262019" font-family="'Hiragino Mincho ProN','Yu Mincho','YuMincho',serif">領収書</text>
+              <line x1="248" y1="72" x2="472" y2="72" stroke="#262019" stroke-width="2.5"/>
+              <line x1="248" y1="78" x2="472" y2="78" stroke="#262019" stroke-width="1.2"/>
+              <text x="594" y="106" text-anchor="end" font-size="20" fill="#262019" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">2026年12月3日</text>
+              <g><circle cx="622" cy="98" r="13" fill="#7a2233"/><text x="622" y="103.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">1</text></g>
+              <text x="34" y="154" font-size="27" fill="#262019" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">株式会社◯◯　様</text>
+              <line x1="34" y1="168" x2="374" y2="168" stroke="#262019" stroke-width="1.5"/>
+              <g><circle cx="400" cy="144" r="13" fill="#7a2233"/><text x="400" y="149.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">2</text></g>
+              <line x1="34" y1="194" x2="686" y2="194" stroke="#262019" stroke-width="2.5"/>
+              <line x1="34" y1="252" x2="686" y2="252" stroke="#262019" stroke-width="2.5"/>
+              <text x="350" y="240" text-anchor="middle" font-size="46" font-weight="700" letter-spacing="2" fill="#262019" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">¥12,100-</text>
+              <g><circle cx="522" cy="223" r="13" fill="#7a2233"/><text x="522" y="228.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">3</text></g>
+              <text x="686" y="278" text-anchor="end" font-size="15" fill="#4c4234" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">（内消費税等　¥1,100-）</text>
+              <text x="34" y="314" font-size="21" fill="#262019" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">但し　飲食代として</text>
+              <g><circle cx="264" cy="304" r="13" fill="#7a2233"/><text x="264" y="309.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">4</text></g>
+              <text x="34" y="344" font-size="16" fill="#4c4234" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">上記正に領収いたしました</text>
+              <text x="590" y="318" text-anchor="end" font-size="28" font-weight="700" letter-spacing="6" fill="#262019" font-family="'Hiragino Mincho ProN','Yu Mincho','YuMincho',serif">MUSE</text>
+              <g><circle cx="618" cy="308" r="13" fill="#7a2233"/><text x="618" y="313.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">5</text></g>
+              <text x="590" y="346" text-anchor="end" font-size="15" fill="#4c4234" font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif">神戸・三宮</text>
+              <g transform="rotate(-4 664 318)">
+                <rect x="640" y="294" width="48" height="48" rx="5" fill="none" stroke="#a83c32" stroke-width="2"/>
+                <text x="664" y="325" text-anchor="middle" font-size="20" fill="#a83c32" font-family="'Hiragino Mincho ProN','Yu Mincho','YuMincho',serif">印</text>
+              </g>
+            </svg>
           </div>
           <figcaption>
             <ol class="r-legend">
