@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>使い方マニュアル（お手伝い用）</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#fcfcfb;
+        --bg-soft:#f3efe9;
+        --card:#ffffff;
+        --ink:#211a14;
+        --ink-2:#5c5348;
+        --line:#ddd3c4;
+        --gold:#8a6d2b;
+        --gold-soft:#f7edd3;
+        --gold-ink:#6d5516;
+        --notice-bg:#fff8e6;
+        --notice-line:#d9b949;
+        --notice-ink:#4a3d0a;
+        --ok-bg:#eef6ee;
+        --shadow:0 1px 3px rgba(30,20,5,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171310;
+          --bg-soft:#221c17;
+          --card:#221c17;
+          --ink:#f5efe4;
+          --ink-2:#cbbfa9;
+          --line:#3d3328;
+          --gold:#d4af5a;
+          --gold-soft:#2e2616;
+          --gold-ink:#e8c97a;
+          --notice-bg:#2b2410;
+          --notice-line:#8a7320;
+          --notice-ink:#f0d98a;
+          --ok-bg:#1e2b1e;
+          --shadow:0 1px 3px rgba(0,0,0,.4);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+        font-size:19px;
+        line-height:1.75;
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:0 18px 56px; }
+
+      /* Search — sticky at top */
+      .search-bar{
+        position:sticky; top:0; z-index:20;
+        background:var(--bg);
+        padding:14px 0 10px;
+        border-bottom:1px solid var(--line);
+      }
+      .search-label{ display:block; font-size:17px; font-weight:700; margin-bottom:8px; }
+      .search-row{ display:flex; gap:8px; }
+      .search-row input{
+        flex:1; min-width:0;
+        font-size:20px; padding:12px 16px;
+        border:2px solid var(--gold); border-radius:12px;
+        background:var(--card); color:var(--ink);
+      }
+      .search-row input::placeholder{ color:var(--ink-2); font-size:18px; }
+      .clear-btn{
+        flex:0 0 auto; padding:10px 16px;
+        font-size:17px; font-weight:700;
+        border:1.5px solid var(--line); border-radius:12px;
+        background:var(--bg-soft); color:var(--ink);
+        cursor:pointer; min-width:76px;
+      }
+      .search-status{ font-size:16px; color:var(--ink-2); margin:8px 2px 0; min-height:1.5em; }
+      .no-result{
+        display:none; margin-top:18px; padding:22px 18px;
+        border:1.5px dashed var(--line); border-radius:14px;
+        text-align:center; font-size:19px; background:var(--card);
+      }
+      .no-result.show{ display:block; }
+
+      /* Heading */
+      .head{ padding:26px 2px 6px; }
+      .head h1{
+        font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+        font-size:34px; line-height:1.3; margin:0 0 8px; letter-spacing:.02em;
+      }
+      .head .sub{ font-size:20px; color:var(--ink-2); margin:0; }
+      .head .sub strong{ color:var(--ink); }
+
+      /* Notice box */
+      .notice{
+        margin:20px 0 8px; padding:18px 18px 14px;
+        background:var(--notice-bg); border:1.5px solid var(--notice-line); border-radius:14px;
+        color:var(--notice-ink);
+      }
+      .notice h2{ font-size:21px; margin:0 0 8px; line-height:1.4; }
+      .notice p{ margin:0 0 8px; font-size:19px; }
+      .notice ul{ margin:6px 0 4px; padding-left:1.3em; }
+      .notice li{ font-size:19px; margin:4px 0; font-weight:700; }
+
+      /* Jump links */
+      .jump{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 4px; }
+      .jump a{
+        display:inline-flex; align-items:center; min-height:44px;
+        padding:8px 16px; border-radius:999px;
+        border:1.5px solid var(--line); background:var(--card);
+        color:var(--ink); text-decoration:none; font-size:17px; font-weight:700;
+        box-shadow:var(--shadow);
+      }
+
+      section{ margin-top:36px; }
+      section > h2{
+        font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+        font-size:27px; line-height:1.35; margin:0 0 6px;
+        padding-bottom:10px; border-bottom:2.5px solid var(--gold);
+      }
+      section > .lead{ font-size:19px; color:var(--ink-2); margin:10px 0 16px; }
+
+      /* Numbered steps */
+      ol.steps{ list-style:none; margin:0; padding:0; counter-reset:step; display:grid; gap:14px; }
+      ol.steps > li{
+        counter-increment:step;
+        display:flex; gap:16px; align-items:flex-start;
+        background:var(--card); border:1px solid var(--line); border-radius:14px;
+        padding:18px 18px 16px; box-shadow:var(--shadow);
+      }
+      ol.steps > li::before{
+        content:counter(step);
+        flex:0 0 auto; width:52px; height:52px; border-radius:50%;
+        background:var(--gold); color:#fff;
+        display:flex; align-items:center; justify-content:center;
+        font-size:26px; font-weight:800; line-height:1; margin-top:2px;
+      }
+      @media (prefers-color-scheme: dark){
+        ol.steps > li::before{ color:#1c1508; }
+      }
+      .step-body{ flex:1; min-width:0; }
+      .step-body h3{ font-size:21px; margin:2px 0 6px; line-height:1.45; }
+      .step-body p{ margin:0 0 6px; font-size:19px; }
+      .step-body p:last-child{ margin-bottom:0; }
+      .hint{
+        margin-top:10px; padding:12px 14px; border-radius:10px;
+        background:var(--bg-soft); font-size:17.5px; line-height:1.65;
+      }
+      .hint strong{ color:var(--gold-ink); }
+
+      /* Diagram */
+      .diagram{
+        margin:4px 0 18px; padding:18px 14px 12px;
+        background:var(--card); border:1px solid var(--line); border-radius:14px;
+        text-align:center; box-shadow:var(--shadow);
+      }
+      .diagram svg{ max-width:420px; width:100%; height:auto; }
+      .diagram figcaption{ font-size:17px; color:var(--ink-2); margin-top:8px; }
+
+      /* View guide cards */
+      .view-list{ display:grid; gap:12px; }
+      .view-item{
+        background:var(--card); border:1px solid var(--line); border-radius:14px;
+        padding:16px 18px; box-shadow:var(--shadow);
+      }
+      .view-item h3{ font-size:21px; margin:0 0 4px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .view-item h3 .tag{
+        font-size:15px; font-weight:700; background:var(--gold-soft); color:var(--gold-ink);
+        padding:3px 10px; border-radius:999px; letter-spacing:.04em;
+      }
+      .view-item p{ margin:0; font-size:19px; }
+
+      /* FAQ */
+      .faq{ display:grid; gap:12px; }
+      .faq-item{
+        background:var(--card); border:1px solid var(--line); border-radius:14px;
+        padding:16px 18px; box-shadow:var(--shadow);
+      }
+      .faq-item h3{ font-size:20px; margin:0 0 6px; line-height:1.5; }
+      .faq-item h3::before{ content:"Q．"; color:var(--gold); font-weight:800; }
+      .faq-item p{ margin:0; font-size:19px; }
+
+      .safe{
+        margin-top:28px; padding:18px; border-radius:14px;
+        background:var(--ok-bg); border:1px solid var(--line);
+        font-size:19px;
+      }
+      .safe strong{ display:block; font-size:21px; margin-bottom:6px; }
+      .safe p{ margin:0; }
+
+      footer{ margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink-2); font-size:17px; }
+      footer p{ margin:0 0 6px; }
+
+      .hidden-by-search{ display:none !important; }
+
+      @media (max-width:480px){
+        body{ font-size:18px; }
+        .head h1{ font-size:30px; }
+        section > h2{ font-size:24px; }
+        ol.steps > li{ padding:16px 14px; gap:12px; }
+        ol.steps > li::before{ width:46px; height:46px; font-size:23px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- 検索窓（上部） -->
+      <div class="search-bar" role="search">
+        <label class="search-label" for="q">🔍 このマニュアル内を検索</label>
+        <div class="search-row">
+          <input id="q" type="search" inputmode="search" placeholder="例：開かない、名前、ボトル" autocomplete="off" />
+          <button type="button" class="clear-btn" id="clearBtn">消す</button>
+        </div>
+        <p class="search-status" id="searchStatus" aria-live="polite"></p>
+      </div>
+
+      <header class="head">
+        <h1>使い方マニュアル<br>お手伝い用</h1>
+        <p class="sub">お手伝い用台帳の<strong>開き方</strong>と<strong>見方</strong>だけをまとめました</p>
+      </header>
+
+      <div class="notice" data-search-item data-keywords="載っていない 電話番号 インスタグラム メモ 売上 発注 個人情報 見られない">
+        <h2>はじめにお知らせ</h2>
+        <p>お手伝い用の台帳は、お客様とボトルを確認するためのものです。下のものは載っていませんので、探さなくて大丈夫です</p>
+        <ul>
+          <li>電話番号</li>
+          <li>Instagram</li>
+          <li>メモ</li>
+          <li>売上・発注状況</li>
+        </ul>
+        <p>このマニュアルでは、台帳の<strong>見方だけ</strong>を説明しています。入力や変更を頼まれたときは、自分でせず、ママか めぐ に声をかけてください</p>
+      </div>
+
+      <nav class="jump" aria-label="目次">
+        <a href="#open">1．開き方</a>
+        <a href="#search">2．探し方</a>
+        <a href="#view">3．見方</a>
+        <a href="#help">4．困ったとき</a>
+      </nav>
+
+      <div class="no-result" id="noResult">
+        <p style="margin:0 0 6px;font-weight:700;">見つかりませんでした</p>
+        <p style="margin:0;">別の言葉で試してみてください<br>例：「開かない」「名前」「ボトル」</p>
+      </div>
+
+      <!-- 1. 開き方 -->
+      <section id="open" data-section>
+        <h2>1．台帳の開き方</h2>
+        <p class="lead">「台帳　お手伝い用」のカードに、スマホをかざして開きます</p>
+
+        <figure class="diagram" data-search-item data-keywords="タグ かざし方 カード スマホ 近づける 表側 TOUCH">
+          <svg viewBox="0 0 420 190" role="img" aria-label="カードの表側にスマホを近づける図">
+            <rect x="18" y="28" width="170" height="118" rx="10" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+            <text x="36" y="58" font-size="16" fill="currentColor" font-weight="700">台帳</text>
+            <text x="36" y="82" font-size="13" fill="currentColor" opacity=".75">お手伝い用</text>
+            <circle cx="138" cy="102" r="26" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
+            <text x="138" y="107" font-size="11" text-anchor="middle" fill="currentColor">タグ</text>
+            <path d="M196 86 q18 -10 34 0" fill="none" stroke="#8a6d2b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M202 72 q12 -7 24 0" fill="none" stroke="#8a6d2b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+            <path d="M208 58 q7 -4 14 0" fill="none" stroke="#8a6d2b" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+            <rect x="252" y="18" width="72" height="148" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <line x1="276" y1="34" x2="300" y2="34" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+            <circle cx="288" cy="148" r="5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+            <text x="288" y="186" font-size="13" text-anchor="middle" fill="currentColor">スマホ</text>
+          </svg>
+          <figcaption>カードの<strong>表側</strong>にあるタグの丸に、スマホを近づけます</figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li data-search-item data-keywords="カード 台帳 お手伝い用 用意する 手に取る">
+            <div class="step-body">
+              <h3>カードを用意する</h3>
+              <p>「台帳　お手伝い用」と書かれたカードを手に取ります</p>
+            </div>
+          </li>
+          <li data-search-item data-keywords="かざす 近づける 表側 タグ 丸 NFC スマホ 上 背面">
+            <div class="step-body">
+              <h3>スマホをタグにかざす</h3>
+              <p>カードの表側にある、点線の丸（タグを貼る場所）にスマホを近づけます。触れるくらい近くて大丈夫です</p>
+              <div class="hint"><strong>ポイント：</strong>タグは<strong>表側から</strong>読み取ります。裏側からでは反応しにくいので、必ず表を向けてください。iPhoneはスマホの<strong>上の方</strong>、Androidは<strong>背面の真ん中あたり</strong>を丸に合わせると反応しやすいです</div>
+            </div>
+          </li>
+          <li data-search-item data-keywords="表示 タップ 通知 開く 案内">
+            <div class="step-body">
+              <h3>画面に出た表示をタップする</h3>
+              <p>スマホの画面に案内が出たら、それをタップします</p>
+              <div class="hint">表示が出るまで、スマホを丸の上で<strong>2〜3秒</strong>止めて待ってください</div>
+            </div>
+          </li>
+          <li data-search-item data-keywords="台帳 開いた 一覧 お客様 ボトル 表示">
+            <div class="step-body">
+              <h3>台帳が開きます</h3>
+              <p>お客様とボトルの一覧が出たら、開けています。そのまま次に進んでください</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 2. 探し方 -->
+      <section id="search" data-section>
+        <h2>2．お客様・ボトルの探し方</h2>
+        <p class="lead">名前で検索すると、すぐ見つかります</p>
+        <ol class="steps">
+          <li data-search-item data-keywords="検索窓 名前 入れる 探す お客様">
+            <div class="step-body">
+              <h3>検索窓に名前を入れる</h3>
+              <p>台帳が開いたら、上の検索窓にお客様の名前を入れます。名字だけでも大丈夫です</p>
+            </div>
+          </li>
+          <li data-search-item data-keywords="候補 出てくる タップ 選ぶ 一覧">
+            <div class="step-body">
+              <h3>出てきたお客様をタップする</h3>
+              <p>名前が絞られて出てきます。探しているお客様をタップしてください</p>
+            </div>
+          </li>
+          <li data-search-item data-keywords="ボトル 確認 キープ 内容 詳細">
+            <div class="step-body">
+              <h3>ボトルを確認する</h3>
+              <p>そのお客様のボトルが表示されます。ボトルの名前と、キープした日を確認してください</p>
+              <div class="hint">見つからないときは、<strong>漢字とひらがなの両方</strong>で試してみてください。それでも出ないときは、ママか めぐ に聞いてください</div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 3. 見方 -->
+      <section id="view" data-section>
+        <h2>3．台帳の見方</h2>
+        <p class="lead">お客様ごとに、次のことが分かります</p>
+        <div class="view-list">
+          <div class="view-item" data-search-item data-keywords="お客様 名前 氏名 誰">
+            <h3>お客様の名前</h3>
+            <p>ボトルをキープしているお客様のお名前です</p>
+          </div>
+          <div class="view-item" data-search-item data-keywords="ボトル 名前 種類 お酒 キープ">
+            <h3>ボトルの名前</h3>
+            <p>キープしているボトルの名前です。お客様にお出しする前に、名前が合っているか確認してください</p>
+          </div>
+          <div class="view-item" data-search-item data-keywords="キープした日 日付 開始 いつから">
+            <h3>キープした日</h3>
+            <p>そのボトルをキープし始めた日です</p>
+          </div>
+          <div class="view-item" data-search-item data-keywords="担当 ママ めぐ 誰が">
+            <h3>担当 <span class="tag">ママ ／ めぐ</span></h3>
+            <p>そのお客様の担当です。分からないことがあれば、担当に聞くと確実です</p>
+          </div>
+        </div>
+
+        <div class="safe" data-search-item data-keywords="迷ったら 聞く 入力 変更 ママ めぐ 相談">
+          <strong>迷ったら聞いてください</strong>
+          <p>台帳はお客様とボトルの確認のために使います。入力や変更が必要そうなときは、自己判断せずママか めぐ に声をかけてください</p>
+        </div>
+      </section>
+
+      <!-- 4. 困ったとき -->
+      <section id="help" data-section>
+        <h2>4．困ったとき</h2>
+        <p class="lead">あわてなくて大丈夫です。まずこちらを試してください</p>
+        <div class="faq">
+          <div class="faq-item" data-search-item data-keywords="開かない 反応しない かざしても 出ない ケース カバー">
+            <h3>かざしても開かない</h3>
+            <p>①カードの表側か確認する　②スマホを丸の上で少しずらしながら2〜3秒止める　③スマホケースが厚いときは外して試す。この3つで大抵開きます</p>
+          </div>
+          <div class="faq-item" data-search-item data-keywords="名前 見つからない 検索 出てこない 漢字 ひらがな">
+            <h3>名前が見つからない</h3>
+            <p>漢字・ひらがなの両方、名字だけでも試してください。出ないときは登録名が違う場合があるので、ママか めぐ に声をかけてください</p>
+          </div>
+          <div class="faq-item" data-search-item data-keywords="ボトル どれか 分からない 違うお客様 同じ名前">
+            <h3>どのボトルか分からない</h3>
+            <p>お客様ご本人にボトルの名前を確認するか、無理に判断せずママか めぐ に聞いてください。別のお客様のボトルを出さないことが一番大事です</p>
+          </div>
+          <div class="faq-item" data-search-item data-keywords="画面 消えた 戻る もう一度 最初から">
+            <h3>画面が消えてしまった</h3>
+            <p>もう一度、カードにスマホをかざせば最初から開けます。何度やり直しても大丈夫です</p>
+          </div>
+          <div class="faq-item" data-search-item data-keywords="分からない 聞く 相談 ママ めぐ 声をかける">
+            <h3>その他、分からないとき</h3>
+            <p>その場で迷ったら、自己判断せずママか めぐ に声をかけてください。それが一番確実です</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>MUSE お手伝い用台帳マニュアル</p>
+        <p>内容が変わったら更新します。分からないことはママ・めぐまで。</p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function(){
+        var input = document.getElementById('q');
+        var clearBtn = document.getElementById('clearBtn');
+        var status = document.getElementById('searchStatus');
+        var noResult = document.getElementById('noResult');
+        var items = Array.prototype.slice.call(document.querySelectorAll('[data-search-item]'));
+        var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+        var jump = document.querySelector('.jump');
+        var head = document.querySelector('.head');
+
+        function normalize(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
+        function textOf(el){
+          return normalize(el.textContent + ' ' + (el.getAttribute('data-keywords')||''));
+        }
+        // Precompute searchable text
+        items.forEach(function(el){ el._searchText = textOf(el); });
+
+        function apply(){
+          var q = normalize(input.value);
+          if(!q){
+            items.forEach(function(el){ el.classList.remove('hidden-by-search'); });
+            sections.forEach(function(s){ s.classList.remove('hidden-by-search'); });
+            if(jump) jump.classList.remove('hidden-by-search');
+            if(head) head.classList.remove('hidden-by-search');
+            noResult.classList.remove('show');
+            status.textContent = '';
+            return;
+          }
+          var terms = q.split(' ').filter(Boolean);
+          // q already stripped spaces; split on original value for multi-word
+          var rawTerms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(normalize);
+          if(rawTerms.length===0) rawTerms=[q];
+          var visibleCount = 0;
+          items.forEach(function(el){
+            var hit = rawTerms.every(function(t){ return el._searchText.indexOf(t) !== -1; });
+            el.classList.toggle('hidden-by-search', !hit);
+            if(hit) visibleCount++;
+          });
+          sections.forEach(function(s){
+            var anyVisible = Array.prototype.some.call(
+              s.querySelectorAll('[data-search-item]'),
+              function(el){ return !el.classList.contains('hidden-by-search'); }
+            );
+            // Diagram is inside section but steps also items; hide section if nothing visible
+            s.classList.toggle('hidden-by-search', !anyVisible);
+          });
+          // Keep header hidden during search to focus results, keep jump visible only if no query? Hide both for focus
+          if(head) head.classList.add('hidden-by-search');
+          if(jump) jump.classList.add('hidden-by-search');
+          noResult.classList.toggle('show', visibleCount===0);
+          status.textContent = visibleCount>0 ? ('「' + input.value.trim() + '」が ' + visibleCount + ' 件見つかりました') : '';
+        }
+        input.addEventListener('input', apply);
+        clearBtn.addEventListener('click', function(){
+          input.value=''; apply(); input.focus();
+        });
+      })();
+    </script>
+  </body>
+</html>
