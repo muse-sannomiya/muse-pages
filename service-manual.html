@@ -238,6 +238,116 @@
   .memo-lines .memo-name{font-weight:700}
   .memo-note{font-size:17px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
 
+  /* receipt sample — 本物に近い横長の見本 */
+  .receipt-fig{margin:16px 0 0}
+  .receipt{
+    background:#fffdf6;color:#262019;
+    border:1.5px solid #b3a284;border-radius:6px;
+    box-shadow:0 2px 10px rgba(60,40,20,.14);
+    padding:22px 28px 20px;
+    font-size:18px;line-height:1.6;
+  }
+  .receipt p{margin:0}
+  .r-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .r-head .r-spacer{flex:1}
+  .r-title{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    font-size:27px;font-weight:700;letter-spacing:.45em;padding-left:.45em;
+    border-bottom:3px double #262019;padding-bottom:2px;white-space:nowrap;
+  }
+  .r-no{flex:1;text-align:right;font-size:16px;color:#4c4234;padding-top:6px;white-space:nowrap}
+  .r-date{text-align:right;margin-top:8px !important;font-size:18px}
+  .r-name{margin-top:14px !important;font-size:23px}
+  .r-name-text{display:inline-block;border-bottom:1.5px solid #262019;padding:0 56px 2px 6px}
+  .r-amount{
+    margin-top:16px !important;text-align:center;
+    font-size:37px;font-weight:700;letter-spacing:.05em;line-height:1.3;
+    border-top:2px solid #262019;border-bottom:2px solid #262019;
+    padding:10px 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .r-tax{text-align:right;font-size:15px;color:#4c4234;margin-top:6px !important}
+  .r-tadashi{margin-top:12px !important;font-size:19px}
+  .r-received{margin-top:2px !important;font-size:16px;color:#4c4234}
+  .r-shop{position:relative;text-align:right;margin-top:14px;padding-right:58px}
+  .r-shop-name{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    font-size:25px;font-weight:700;letter-spacing:.22em;
+  }
+  .r-shop-sub{font-size:16px;color:#4c4234}
+  .r-stamp{
+    position:absolute;right:2px;top:0;
+    width:46px;height:46px;
+    border:2px solid #a83c32;border-radius:5px;color:#a83c32;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:19px;
+    transform:rotate(-4deg);
+  }
+  .r-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--wine);color:#fff;
+    font-size:14px;font-weight:700;line-height:1;
+    vertical-align:.35em;margin-left:4px;
+  }
+  @media (prefers-color-scheme: dark){ .r-num{background:#8c3446} }
+  .r-legend{margin:14px 0 0;padding-left:26px;font-size:18px}
+  .r-legend li{margin:3px 0}
+  @media (max-width:560px){
+    .receipt{padding:16px 16px 14px;font-size:16px}
+    .r-title{font-size:22px}
+    .r-name{font-size:20px}
+    .r-name-text{padding-right:28px}
+    .r-amount{font-size:30px}
+    .r-shop-name{font-size:22px}
+  }
+
+  /* slip sample — 本物に近い縦長の伝票の見本 */
+  .slip-fig{margin:20px 0 26px}
+  .slip{
+    background:#fffdf6;color:#262019;
+    border:1.5px solid #b3a284;border-radius:6px;
+    box-shadow:0 2px 10px rgba(60,40,20,.14);
+    padding:20px 22px 18px;
+    font-size:18px;line-height:1.6;
+    max-width:370px;margin:0 auto;
+  }
+  .slip p{margin:0}
+  .slip-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    border-bottom:2px solid #262019;padding-bottom:8px;
+  }
+  .slip-date{font-weight:700;font-size:19px}
+  .slip-no{font-size:15px;color:#4c4234;white-space:nowrap}
+  .slip-guest{margin-top:8px !important;font-size:18px}
+  .slip-cols{
+    display:flex;gap:10px;margin-top:14px;
+    font-size:14px;color:#4c4234;letter-spacing:.06em;
+    border-bottom:1.5px solid #262019;padding-bottom:4px;
+  }
+  .slip-cols .c-item{flex:1}
+  .slip-cols .c-qty{width:44px;text-align:center}
+  .slip-cols .c-price{width:96px;text-align:right}
+  .slip-row{
+    display:flex;gap:10px;align-items:baseline;
+    border-bottom:1px solid #ddd2ba;padding:7px 0;
+  }
+  .slip-row .c-item{flex:1}
+  .slip-row .c-qty{width:44px;text-align:center;font-variant-numeric:tabular-nums}
+  .slip-row .c-price{width:96px;text-align:right;font-variant-numeric:tabular-nums}
+  .slip-row.cancelled{color:#8a7c64}
+  .slip-row.cancelled .c-item,
+  .slip-row.cancelled .c-qty,
+  .slip-row.cancelled .c-price{text-decoration:line-through double #a83c32;text-decoration-thickness:2px}
+  .slip-total{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-top:2px solid #262019;margin-top:10px;padding-top:10px;
+    font-size:21px;font-weight:700;
+  }
+  .slip-total .t-price{font-variant-numeric:tabular-nums}
+  .slip-legend{max-width:640px;margin:14px auto 0;padding-left:26px;font-size:18px}
+  .slip-legend li{margin:3px 0}
+  .slip-fig .memo-note{max-width:640px;margin-left:auto;margin-right:auto}
+
   /* log */
   .log-note{
     background:var(--surface-2);border-radius:var(--radius);
@@ -1035,11 +1145,36 @@
           <li><strong>但し書き</strong>：必要な時は、「飲食代として」のように、何のお代かを書きます。具体的に何と書くか迷ったら、ママに確認してください</li>
           <li>最後に<strong>店名</strong>を書きます。店の印がある時は、決まった場所に押します</li>
         </ul>
-        <div class="memo" aria-label="領収書の書き方の例">
-          <p class="memo-label">領収書の書き方の例</p>
-          <p class="memo-lines">2026年12月3日<br />株式会社◯◯　様<br />¥12,100-<br />但し　飲食代として<br />MUSE</p>
-          <p class="memo-note">上から、日付・宛名・金額（税込）・但し書き・店名の順です。これは全部書く時の例です。金額は例です。実際は、その日のお会計の税込金額を書きます。日付けを空ける、金額のみにするなど、お客様の希望がある時は、その希望通りに書いてください。</p>
-        </div>
+        <figure class="receipt-fig">
+          <div class="receipt" role="img" aria-label="領収書の見本。横長の領収書に、1日付、2宛名、3金額、4但し書き、5店名と印の、書く場所を示しています">
+            <div class="r-head">
+              <span class="r-spacer"></span>
+              <span class="r-title">領収書</span>
+              <span class="r-no">No. 001</span>
+            </div>
+            <p class="r-date">2026年12月3日<span class="r-num" aria-hidden="true">1</span></p>
+            <p class="r-name"><span class="r-name-text">株式会社◯◯　様</span><span class="r-num" aria-hidden="true">2</span></p>
+            <p class="r-amount">¥12,100-<span class="r-num" aria-hidden="true">3</span></p>
+            <p class="r-tax">（内消費税等　¥1,100-）</p>
+            <p class="r-tadashi">但し　飲食代として<span class="r-num" aria-hidden="true">4</span></p>
+            <p class="r-received">上記正に領収いたしました</p>
+            <div class="r-shop">
+              <p class="r-shop-name">MUSE<span class="r-num" aria-hidden="true">5</span></p>
+              <p class="r-shop-sub">神戸・三宮</p>
+              <span class="r-stamp" aria-hidden="true">印</span>
+            </div>
+          </div>
+          <figcaption>
+            <ol class="r-legend">
+              <li><strong>日付</strong>：右上に、その日の日付を書きます。「空けておいて」と言われたら、空欄のままにします</li>
+              <li><strong>宛名</strong>：左に、うかがった宛名を正確に書き、「様」をつけます</li>
+              <li><strong>金額</strong>：真ん中に大きく、お会計の税込金額を書きます。前に「¥」、後ろに「-」をつけます</li>
+              <li><strong>但し書き</strong>：何のお代かを書きます</li>
+              <li><strong>店名と印</strong>：右下に店名を書き、店の印があれば押します</li>
+            </ol>
+            <p class="memo-note">これは全部書く時の見本です。金額は例で、実際はその日のお会計の税込金額を書きます。日付けを空ける、金額のみにするなど、お客様の希望がある時は、その希望通りに書いてください。</p>
+          </figcaption>
+        </figure>
       </li>
       <li data-search>
         <h3>3．渡す前の注意</h3>
@@ -1065,6 +1200,33 @@
 
     <h3 class="subhead"><span class="k">その7</span>伝票の書き方</h3>
     <p class="sec-intro" style="margin-bottom:18px">伝票は、ご注文を正確に残すためのものです。ご注文を受けたら、その場で書きます。お会計の時は伝票の<strong>合計金額</strong>が元になるので（「伝票通り」の時は合計 × 1.21 が税込価格です）、書き漏れがないよう気をつけてください。</p>
+
+    <figure class="slip-fig">
+      <div class="slip" role="img" aria-label="伝票の見本。縦長の伝票に、1日付と席・お名前、2品目、3数と金額、4合計、5間違えた時の二重線の消し方の、書く場所を示しています">
+        <div class="slip-head">
+          <span class="slip-date">12月3日<span class="r-num" aria-hidden="true">1</span></span>
+          <span class="slip-no">No. 12</span>
+        </div>
+        <p class="slip-guest">カウンター　◯◯様</p>
+        <div class="slip-cols" aria-hidden="true"><span class="c-item">品目</span><span class="c-qty">数</span><span class="c-price">金額</span></div>
+        <div class="slip-row"><span class="c-item">チャーム<span class="r-num" aria-hidden="true">2</span></span><span class="c-qty">1</span><span class="c-price">1,000<span class="r-num" aria-hidden="true">3</span></span></div>
+        <div class="slip-row"><span class="c-item">グラスワイン</span><span class="c-qty">2</span><span class="c-price">3,000</span></div>
+        <div class="slip-row"><span class="c-item">おつまみセット</span><span class="c-qty">1</span><span class="c-price">2,000</span></div>
+        <div class="slip-row cancelled"><span class="c-item">ウイスキー　ロック<span class="r-num" aria-hidden="true">5</span></span><span class="c-qty">1</span><span class="c-price">1,500</span></div>
+        <div class="slip-row"><span class="c-item">ウイスキー　水割り</span><span class="c-qty">1</span><span class="c-price">1,500</span></div>
+        <div class="slip-total"><span>合計<span class="r-num" aria-hidden="true">4</span></span><span class="t-price">7,500</span></div>
+      </div>
+      <figcaption>
+        <ol class="slip-legend">
+          <li><strong>日付と席・お名前</strong>：一番上に、その日の日付と、どのお客様の伝票か分かるよう、席やお名前を書きます</li>
+          <li><strong>品目</strong>：ご注文ごとに1行ずつ、何を頼まれたかを書きます</li>
+          <li><strong>数と金額</strong>：その品目の数と金額を書きます</li>
+          <li><strong>合計</strong>：一番下に、金額を全部足した合計を書きます</li>
+          <li><strong>間違えた時</strong>：消したり塗りつぶしたりせず、二重線で消して、正しいものを新しい行に書き直します</li>
+        </ol>
+        <p class="memo-note">これは書き方の見本です。品目と金額は例で、実際はご注文の内容と、その時の金額を書いてください。</p>
+      </figcaption>
+    </figure>
 
     <ol class="steps steps-compact">
       <li data-search>
