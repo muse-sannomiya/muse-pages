@@ -276,6 +276,8 @@
         <button type="button" data-chip="現金" aria-pressed="false">現金</button>
         <button type="button" data-chip="レシート" aria-pressed="false">レシート</button>
         <button type="button" data-chip="返金" aria-pressed="false">返金</button>
+        <button type="button" data-chip="伝票" aria-pressed="false">伝票</button>
+        <button type="button" data-chip="端数" aria-pressed="false">端数</button>
         <button type="button" data-chip="灰皿" aria-pressed="false">灰皿</button>
         <button type="button" data-chip="忘れ物" aria-pressed="false">忘れ物</button>
         <button type="button" data-chip="荷物" aria-pressed="false">荷物</button>
@@ -414,9 +416,9 @@
       <li data-search>
         <h3>お会計</h3>
         <ul>
-          <li>お会計のご希望があったら、まずママに伝えて、<b>金額を確認</b>します</li>
+          <li>お会計のご希望があったら、まずママに伝えて、<b>金額を確認</b>します。金額は基本ママが判断します</li>
           <li>金額が決まったら、お手伝いの方も<b>自分のスマホのSquareアプリ</b>でお会計できます。手順は下の「お会計」を見てください</li>
-          <li>金額は自分で決めたり変えたりしません。分からない時や迷った時は、入力する前にママに確認します</li>
+          <li>金額は自分で決めたり変えたりしません。分からない時や迷った時は、入力する前にママに確認します。ママが不在で確認が取れない時と、「伝票通り」と言われた時の扱いは、下の「お会計」を見てください</li>
           <li>お客様をお待たせしないよう、席でお待ちいただくようご案内します</li>
         </ul>
         <div class="say">「少々お待ちくださいませ」「お会計は ◯◯円です」</div>
@@ -772,7 +774,7 @@
   <!-- 5. お会計 -->
   <section id="payment" data-section>
     <div class="sec-head"><span class="sec-num">第五部</span><h2>お会計 — Squareアプリで</h2></div>
-    <p class="sec-intro">お手伝いの方も、<strong>自分のスマホに入れたSquareアプリ</strong>でお会計できます。金額の入力から、カード・現金のお会計、レシートまでが基本の流れです。<strong>金額はママに確認してから</strong>入力してください。</p>
+    <p class="sec-intro">お手伝いの方も、<strong>自分のスマホに入れたSquareアプリ</strong>でお会計できます。金額の入力から、カード・現金のお会計、レシートまでが基本の流れです。<strong>お会計の金額は基本ママが判断します</strong>。お客様によって会計の仕方が違う場合があるので、<strong>基本はママに確認してから</strong>入力してください。</p>
 
     <h3 class="subhead"><span class="k">その1</span>始める前の約束</h3>
     <div class="notes">
@@ -783,8 +785,18 @@
       </div>
       <div class="note" data-search>
         <h3><span class="mark">◆</span>金額はママに確認してから</h3>
-        <p>お会計を始める前に、必ずママに伝票の金額を確認します。金額を自分で決めたり、値引きしたり、後から変えたりはしません。</p>
+        <p>お会計の金額は、<strong>基本ママが判断します</strong>。お会計を始める前に、必ずママに金額を確認してください。お客様によって会計の仕方が違う場合があるので、自分で決めたり、値引きしたり、後から変えたりはしません。</p>
         <p class="sub">金額がはっきりしない時、伝票と違う気がする時は、入力する前にママに聞いてください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>ママが不在で、確認が取れない時は</h3>
+        <p>ママが不在で確認が取れない時は、<strong>現金のお会計に限り</strong>、端数を切る程度で大丈夫です。</p>
+        <p class="sub">端数を切るのは現金の時だけです。カードのお会計では端数を切ったり、金額を変えたりしないでください。迷う時は無理に進めず、ママに連絡が取れるまで待ってください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>「伝票通り」と言われた時は</h3>
+        <p>ママから<strong>「伝票通り」</strong>と言われた場合は、伝票の<strong>合計金額に 1.21 をかける</strong>と税込価格になります。その金額でお会計してください。</p>
+        <p class="sub">計算のしかた：伝票の合計金額 × 1.21 ＝ 税込価格。計算したら、桁を声に出して確かめてから入力します。</p>
       </div>
     </div>
 
@@ -794,6 +806,7 @@
         <h3>1．金額を確認して、アプリを開く</h3>
         <ul>
           <li>ママから、そのお客様の<strong>お会計金額（税込）</strong>を聞きます</li>
+          <li>ママから<strong>「伝票通り」</strong>と言われた時は、伝票の<strong>合計金額に 1.21 をかけた金額（税込）</strong>を使います</li>
           <li>自分のスマホでSquareアプリを開き、お会計の画面になっているか確認します</li>
           <li>前の人の金額が残っていたら、消してから始めます</li>
         </ul>
@@ -825,6 +838,7 @@
       <li data-search>
         <h3>4-B．現金でお会計する時</h3>
         <ul>
+          <li>ママが不在で確認が取れない時は、現金に限り<strong>端数を切る程度</strong>で大丈夫です（上記「始める前の約束」を確認してください）</li>
           <li>画面で「現金」を選びます</li>
           <li>お預かりした金額を入力すると、お釣りが表示されます</li>
           <li>お釣りは表示どおりに、金額を声に出して確かめながらお渡しします</li>
