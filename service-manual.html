@@ -65,6 +65,20 @@
   .lead{font-size:20px;color:var(--ink-2);margin:0 0 6px}
   .lead strong{color:var(--ink)}
 
+  /* motto — 大切な考え方 */
+  .motto{
+    margin-top:20px;background:var(--surface);
+    border:1px solid var(--line);border-top:4px solid var(--wine);
+    border-radius:var(--radius);padding:20px 22px;
+  }
+  .motto h2{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    font-size:22px;margin:0 0 8px;
+  }
+  .motto p{margin:0;font-size:19px}
+  .motto p + p{margin-top:8px}
+  .motto strong{color:var(--wine)}
+
   /* store facts */
   .facts{
     margin-top:24px;background:var(--surface);
@@ -262,7 +276,7 @@
     :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--ink-2:#333;--line:#bbb;--wine:#7a2233;--wine-soft:#fff;--gold:#7a5f22;--gold-soft:#fff}
     body{font-size:16px}
     nav,.search{display:none}
-    ol.steps>li,.note,.entry,.tag-type{break-inside:avoid}
+    ol.steps>li,.note,.entry,.tag-type,.motto{break-inside:avoid}
     section{margin-top:32px}
   }
 </style>
@@ -275,6 +289,12 @@
     <h1>MUSE 接客マニュアル</h1>
     <p class="lead">お手伝いに来てくださった方へ。<strong>お客様が来られてからお帰りになるまでの流れ</strong>をまとめました。</p>
     <p class="lead">わからない事は<strong>ママ（睦）</strong>に聞いてください。</p>
+
+    <div class="motto">
+      <h2>まず、大切なこと</h2>
+      <p><strong>楽しい雰囲気が一番大切です。</strong>このマニュアルは目安なので、神経質にならなくて大丈夫です。全部を覚えようとしなくても大丈夫です。</p>
+      <p>わからない事や心配な事があった時も、ミスをしてしまった時も、一人で抱え込まず、<strong>とりあえずママに相談してください</strong>。</p>
+    </div>
 
     <div class="search" role="search">
       <label for="q">マニュアル内をさがす</label>
@@ -1394,14 +1414,8 @@
     </div>
 
     <ul class="entries">
-      <li class="entry" data-search>
-        <time datetime="2026-12-03">2026年12月3日</time>
-        <p>接客マニュアルの初版を作りました。流れや注意点で「実際と違う」「ここが足りない」ところがあれば教えてください。</p>
-      </li>
-      <li class="entry" data-search>
-        <time datetime="2026-12-03">2026年12月3日</time>
-        <p>マニュアルに「ホットドリンクとレンジ」「開店前と閉店時・雨の日」「困った時の対応（グラス割れ・体調不良・吐いた時の処理）」「掃除の仕方」を追加しました。</p>
-      </li>
+      <!-- 気づきを追加する時は、この下に次の形で、日付順に足してください：
+           <li class="entry" data-search><time datetime="YYYY-MM-DD">YYYY年M月D日</time><p>気づいたことの内容</p></li> -->
       <li class="entry empty">
         <time>次の記録</time>
         <p>（ここから下に、日付入りで、日付順に増えていきます）</p>
