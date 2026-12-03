@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>MUSE 接客マニュアル</title>
+<style>
+  :root{
+    --bg:#fcfaf7;
+    --surface:#ffffff;
+    --surface-2:#f4ede4;
+    --ink:#221a15;
+    --ink-2:#5c4f45;
+    --line:#e3d8ca;
+    --wine:#7a2233;
+    --wine-soft:#f7e8ea;
+    --gold:#a07f3d;
+    --gold-soft:#f3ead3;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161110;
+      --surface:#211a17;
+      --surface-2:#2a211d;
+      --ink:#f6efe6;
+      --ink-2:#cdbfb1;
+      --line:#3d322b;
+      --wine:#d98a98;
+      --wine-soft:#332027;
+      --gold:#d3af6a;
+      --gold-soft:#2e281b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;
+    font-size:19px;
+    line-height:1.75;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- header ---------- */
+  header{padding:36px 0 8px}
+  .draft{
+    display:inline-block;
+    font-size:15px;font-weight:700;letter-spacing:.08em;
+    color:var(--wine);background:var(--wine-soft);
+    border:1px solid var(--wine);
+    padding:4px 14px;border-radius:999px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    font-size:40px;line-height:1.25;font-weight:700;
+    margin:0 0 10px;letter-spacing:.02em;
+  }
+  .lead{font-size:20px;color:var(--ink-2);margin:0 0 6px}
+  .lead strong{color:var(--ink)}
+
+  /* store facts */
+  .facts{
+    margin-top:24px;background:var(--surface);
+    border:1px solid var(--line);border-top:4px solid var(--gold);
+    border-radius:var(--radius);padding:20px 22px;
+  }
+  .facts h2{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:22px;margin:0 0 12px;
+  }
+  .facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  .facts li{font-size:18px;padding-left:20px;position:relative}
+  .facts li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .facts li b{font-weight:700}
+  @media (max-width:560px){ .facts ul{grid-template-columns:1fr} h1{font-size:33px} body{font-size:18px} }
+
+  /* search */
+  .search{
+    margin-top:26px;background:var(--surface);
+    border:2px solid var(--wine);border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .search label{
+    display:block;font-weight:700;font-size:22px;margin-bottom:4px;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  }
+  .search .hint{font-size:17px;color:var(--ink-2);margin:0 0 14px}
+  .search-row{display:flex;gap:10px}
+  .search-row input{
+    flex:1;min-width:0;
+    font-size:21px;line-height:1.4;
+    padding:14px 16px;min-height:60px;
+    border:2px solid var(--line);border-radius:12px;
+    background:var(--bg);color:var(--ink);
+    font-family:inherit;
+  }
+  .search-row input:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .search-row button{
+    flex:none;min-height:60px;padding:10px 20px;
+    font-size:19px;font-weight:700;font-family:inherit;
+    border-radius:12px;border:2px solid var(--wine);
+    background:var(--wine);color:#fff;cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .search-row button{background:#8c3446;border-color:#8c3446} }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .chips span{width:100%;font-size:16px;color:var(--ink-2)}
+  .chips button{
+    min-height:48px;padding:8px 18px;
+    font-size:18px;font-weight:700;font-family:inherit;
+    border-radius:999px;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--ink);cursor:pointer;
+  }
+  .chips button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+  #resultInfo{font-size:19px;font-weight:700;margin:14px 0 0;min-height:1.6em}
+  #resultInfo:empty{margin:0;min-height:0}
+  .no-result{
+    margin-top:26px;background:var(--wine-soft);border:1px solid var(--wine);
+    border-radius:var(--radius);padding:20px 22px;font-size:20px;
+  }
+  .no-result strong{color:var(--wine)}
+  mark{background:#ffdf6b;color:inherit;font-weight:700;padding:0 2px;border-radius:3px}
+  @media (prefers-color-scheme: dark){ mark{background:#8a6d1f;color:#fff} }
+  [hidden]{display:none !important}
+
+  /* nav */
+  nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
+  nav a{
+    display:inline-flex;align-items:center;min-height:48px;
+    padding:10px 18px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;
+  }
+  nav a span{color:var(--gold);margin-right:8px;font-family:"Hiragino Mincho ProN",serif}
+
+  /* sections */
+  section{margin-top:48px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:22px}
+  .sec-num{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:20px;color:var(--gold);font-weight:700;white-space:nowrap;
+  }
+  .sec-head h2{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:30px;line-height:1.3;margin:0;
+  }
+  .sec-intro{color:var(--ink-2);margin:0 0 20px;font-size:19px}
+
+  /* steps */
+  ol.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+  ol.steps>li{
+    counter-increment:step;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 20px 78px;position:relative;
+  }
+  ol.steps>li::before{
+    content:counter(step);
+    position:absolute;left:20px;top:20px;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--wine);color:#fff;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;
+  }
+  @media (prefers-color-scheme: dark){ ol.steps>li::before{background:#8c3446;color:#fff} }
+  ol.steps h3{font-size:22px;line-height:1.45;margin:2px 0 8px}
+  ol.steps p{margin:0 0 8px}
+  ol.steps ul{margin:6px 0 0;padding-left:22px}
+  ol.steps ul li{margin:4px 0}
+  .say{
+    background:var(--gold-soft);border-radius:10px;
+    padding:10px 14px;margin-top:10px;font-size:18px;
+  }
+  .say::before{content:"声かけ例　";font-weight:700;color:var(--gold);font-size:15px;letter-spacing:.06em}
+
+  /* notes */
+  .notes{display:flex;flex-direction:column;gap:14px}
+  .note{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .note h3{font-size:21px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+  .note h3 .mark{color:var(--wine);font-family:"Hiragino Mincho ProN",serif}
+  .note p{margin:0;color:var(--ink)}
+  .note p + p{margin-top:6px}
+  .note .sub{color:var(--ink-2);font-size:18px}
+
+  /* log */
+  .log-note{
+    background:var(--surface-2);border-radius:var(--radius);
+    padding:18px 22px;margin-bottom:18px;font-size:19px;
+  }
+  .log-note strong{color:var(--wine)}
+  .entries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .entry{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 22px;
+  }
+  .entry time{
+    display:inline-block;font-weight:700;font-size:17px;color:var(--wine);
+    background:var(--wine-soft);padding:2px 12px;border-radius:999px;margin-bottom:8px;
+  }
+  .entry p{margin:0}
+  .entry.empty{border-style:dashed;color:var(--ink-2)}
+  .entry.empty time{background:var(--surface-2);color:var(--ink-2)}
+
+  footer{
+    margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--ink-2);font-size:16px;text-align:center;
+  }
+  footer .brand{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;color:var(--ink);letter-spacing:.18em}
+
+  @media print{
+    :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--ink-2:#333;--line:#bbb;--wine:#7a2233;--wine-soft:#fff;--gold:#7a5f22;--gold-soft:#fff}
+    body{font-size:16px}
+    nav,.search{display:none}
+    ol.steps>li,.note,.entry{break-inside:avoid}
+    section{margin-top:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="draft">下書き</span>
+    <h1>MUSE 接客マニュアル</h1>
+    <p class="lead">お手伝いに来てくださった方へ。<strong>お客様が来られてからお帰りになるまでの流れ</strong>をまとめました。</p>
+    <p class="lead">わからないことがあれば、ひとりで判断せず、<strong>ママ（睦）か めぐ</strong> に聞いてください。</p>
+
+    <div class="search" role="search">
+      <label for="q">マニュアル内をさがす</label>
+      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「気づいたこと」から当てはまる項目だけが出ます。</p>
+      <div class="search-row">
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計" aria-describedby="resultInfo" />
+        <button id="clearBtn" type="button" hidden>消す</button>
+      </div>
+      <div class="chips" aria-label="よくさがす言葉">
+        <span>よくさがす言葉（押すと探せます）</span>
+        <button type="button" data-chip="ボトル" aria-pressed="false">ボトル</button>
+        <button type="button" data-chip="カラオケ" aria-pressed="false">カラオケ</button>
+        <button type="button" data-chip="会計" aria-pressed="false">会計</button>
+        <button type="button" data-chip="灰皿" aria-pressed="false">灰皿</button>
+        <button type="button" data-chip="忘れ物" aria-pressed="false">忘れ物</button>
+        <button type="button" data-chip="荷物" aria-pressed="false">荷物</button>
+      </div>
+      <p id="resultInfo" aria-live="polite"></p>
+    </div>
+
+    <div class="facts">
+      <h2>お店のこと</h2>
+      <ul>
+        <li><b>神戸・三宮</b>のワインバー</li>
+        <li>オープン <b>19時</b></li>
+        <li>カウンター <b>8席</b></li>
+        <li>ボックス席 <b>4人がけ 1つ</b></li>
+        <li><b>全席 喫煙可</b></li>
+        <li><b>カラオケ</b>あり</li>
+        <li>ワイン／シャンパン／ウイスキー</li>
+        <li><b>ボトルキープ</b>あり</li>
+        <li><b>チャーム</b>あり</li>
+        <li>お客様は<b>年配の方が多め</b></li>
+      </ul>
+    </div>
+
+    <nav aria-label="目次">
+      <a href="#flow"><span>1</span>来客の流れ</a>
+      <a href="#notes"><span>2</span>注意点</a>
+      <a href="#log"><span>3</span>気づいたこと</a>
+    </nav>
+  </header>
+
+  <div id="noResult" class="no-result" hidden>
+    <strong>見つかりませんでした。</strong><br />
+    言葉を変えて試してみてください（例：お金 → 会計、タバコ → 灰皿）。それでも見つからない時は、ママ・めぐに聞いてください。
+  </div>
+
+  <!-- 1. 来客の流れ -->
+  <section id="flow" data-section>
+    <div class="sec-head"><span class="sec-num">第一部</span><h2>来客の流れ</h2></div>
+    <p class="sec-intro">お客様がドアを開けてから、お帰りになるまで。番号の順に進めます。</p>
+
+    <ol class="steps">
+      <li data-search>
+        <h3>ドアが開いたら、すぐにお出迎え</h3>
+        <p>作業の途中でも手を止めて、入り口の方を向いてお迎えします。席を立てる時は立ち上がってください。</p>
+        <div class="say">「いらっしゃいませ」</div>
+      </li>
+
+      <li data-search>
+        <h3>人数をうかがって、席へご案内</h3>
+        <ul>
+          <li>何名様かを確認します</li>
+          <li>カウンター（8席）か、ボックス席（4人がけ）か、お客様のご希望に合わせます</li>
+          <li>常連様は、いつもの席がある場合があります。迷ったらママ・めぐに確認してください</li>
+        </ul>
+        <div class="say">「何名様ですか」「こちらへどうぞ」</div>
+      </li>
+
+      <li data-search>
+        <h3>荷物と上着のお預かり</h3>
+        <ul>
+          <li>コートや大きな荷物は、預かるかどうかをうかがってから受け取ります</li>
+          <li>足元がつまずきやすいので、荷物は通路に置かないでください</li>
+          <li>貴重品はお客様ご自身で持っていただきます</li>
+        </ul>
+      </li>
+
+      <li data-search>
+        <h3>おしぼりとチャームをお出しする</h3>
+        <p>席に着かれたら、おしぼりをお出しします。チャームは用意ができ次第、お飲み物と合わせてお出しします。</p>
+      </li>
+
+      <li data-search>
+        <h3>最初のお飲み物をうかがう</h3>
+        <ul>
+          <li>ワイン、シャンパン、ウイスキーが中心です</li>
+          <li><b>ボトルキープのあるお客様</b>は、そのボトルをお出しするか先に確認します</li>
+          <li>メニューや銘柄で迷ったら、無理に答えずママ・めぐにつないでください</li>
+        </ul>
+        <div class="say">「最初は何になさいますか」「キープのボトルをお出ししますか」</div>
+      </li>
+
+      <li data-search>
+        <h3>お飲み物をお出しする</h3>
+        <ul>
+          <li>グラスは両手で丁寧に持って運びます</li>
+          <li>お客様の右側から、静かにお出しするのが基本です</li>
+          <li>ボトルはラベルをお客様の方へ向けてお出しします</li>
+          <li>注ぐ量や作り方がわからない時は、ママ・めぐに任せてください</li>
+        </ul>
+      </li>
+
+      <li data-search>
+        <h3>席での接客</h3>
+        <ul>
+          <li>お客様のお話をよく聞くのが一番大事です。話の腰を折らないようにしてください</li>
+          <li>グラスが空きそうになったら、次のお飲み物をうかがいます</li>
+          <li>灰皿はタバコがたまる前に交換します（全席喫煙可です）</li>
+          <li>お水やおしぼりの替えも、声をかけてからお出しします</li>
+        </ul>
+      </li>
+
+      <li data-search>
+        <h3>カラオケのご案内</h3>
+        <ul>
+          <li>カラオケがあります。リクエストがあれば曲をお入れします</li>
+          <li>他のお客様が歌っている間は、順番を大切にしてください</li>
+          <li>音量は、会話が聞こえるくらいを目安にします</li>
+        </ul>
+        <div class="say">「何かお歌いになりますか」</div>
+      </li>
+
+      <li data-search>
+        <h3>追加のご注文と、新しいボトルキープ</h3>
+        <ul>
+          <li>追加のご注文は、受けたらすぐママ・めぐに伝えます</li>
+          <li>新しくボトルをキープされる時は、<b>お名前と日付の確認が必要</b>です。必ずママ・めぐに声をかけてください</li>
+          <li>キープボトルの残量の記録は、担当のやり方があるので勝手に書かないでください</li>
+        </ul>
+      </li>
+
+      <li data-search>
+        <h3>お会計</h3>
+        <ul>
+          <li>お会計のご希望があったら、ママ・めぐに伝えます</li>
+          <li>金額のことはお手伝いの方からは言わないでください</li>
+          <li>お客様をお待たせしないよう、伝えたら席でお待ちいただくようご案内します</li>
+        </ul>
+        <div class="say">「少々お待ちくださいませ」</div>
+      </li>
+
+      <li data-search>
+        <h3>お見送り</h3>
+        <ul>
+          <li>お帰りの前に、席と荷物置き場の<strong>忘れ物</strong>を確認します</li>
+          <li>上着やお預かりした荷物をお渡しします</li>
+          <li>ドアまでお見送りします。足元が暗いので、段差がある所は声をかけてください</li>
+        </ul>
+        <div class="say">「ありがとうございました」「お気をつけてお帰りくださいませ」</div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 2. 注意点 -->
+  <section id="notes" data-section>
+    <div class="sec-head"><span class="sec-num">第二部</span><h2>注意点</h2></div>
+
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>年配のお客様への配慮</h3>
+        <p>お客様は年配の方が多いお店です。</p>
+        <p class="sub">ゆっくり、はっきり話す／立ち上がる時は荷物を持つなど手を貸す／トイレの場所は丁寧にご案内する／足元と段差には声をかける。</p>
+      </div>
+
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>わからない時は、確認する</h3>
+        <p>銘柄・料金・ボトルキープのことは、勝手に判断して答えないでください。ママ・めぐに確認してからお伝えします。</p>
+      </div>
+
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>お客様のことは外で話さない</h3>
+        <p>誰が来たか、何を話したか、お客様のことは店の外では話しません。写真も撮らないでください。</p>
+      </div>
+
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>ボトルとグラスの扱い</h3>
+        <p>ボトルとグラスは両手で持ちます。キープボトルはお客様の大切な預かりものです。棚に戻す時は、名前をよく確認してください。</p>
+      </div>
+
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>タバコまわり</h3>
+        <p>全席喫煙可です。火をお貸しする時はお客様の手元に近づきすぎないようにし、灰皿の交換と火の始末をこまめに確認してください。</p>
+      </div>
+
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>席ではスマホを触らない</h3>
+        <p>接客中はスマホを見ません。必要な連絡は席を離れてからにしてください。</p>
+      </div>
+
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>お酒の勧め方と、自分のお酒</h3>
+        <p>お客様のペースを大切にし、無理にお酒を勧めません。自分も飲みすぎないようにしてください。</p>
+      </div>
+
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>言葉遣いと身だしなみ</h3>
+        <p>丁寧な言葉で、落ち着いた声の大きさで。香水は控えめに、爪と髪は清潔にしてください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 気づいたこと -->
+  <section id="log" data-section>
+    <div class="sec-head"><span class="sec-num">第三部</span><h2>気づいたこと</h2></div>
+
+    <div class="log-note">
+      仕事をしていて<strong>気づいたこと、直した方がいいと思ったこと</strong>があれば、ママ・めぐに伝えてください。日付入りで、ここに追加していきます。
+    </div>
+
+    <ul class="entries">
+      <li class="entry" data-search>
+        <time datetime="2026-12-03">2026年12月3日</time>
+        <p>接客マニュアルの初版を作りました。流れや注意点で「実際と違う」「ここが足りない」ところがあれば教えてください。</p>
+      </li>
+      <li class="entry empty">
+        <time>次の記録</time>
+        <p>（ここから下に、日付順に増えていきます）</p>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="brand">MUSE</div>
+    <p>神戸・三宮のワインバー ／ 19時オープン</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var input = document.getElementById('q');
+  var clearBtn = document.getElementById('clearBtn');
+  var info = document.getElementById('resultInfo');
+  var noResult = document.getElementById('noResult');
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-chip]'));
+
+  // 元のHTMLを覚えておき、検索のたびに戻してからハイライトする
+  items.forEach(function(el){ el.setAttribute('data-original', ''); el._originalHTML = el.innerHTML; });
+
+  function normalize(s){
+    return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function termsOf(q){
+    return normalize(q).split(/[\s　]+/).filter(Boolean);
+  }
+
+  function highlight(el, terms){
+    terms.forEach(function(term){
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(node){
+        var text = node.nodeValue;
+        var lower = text.toLowerCase();
+        var idx = lower.indexOf(term);
+        if (idx === -1) return;
+        var frag = document.createDocumentFragment();
+        var pos = 0;
+        while (idx !== -1){
+          frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+          var mark = document.createElement('mark');
+          mark.textContent = text.slice(idx, idx + term.length);
+          frag.appendChild(mark);
+          pos = idx + term.length;
+          idx = lower.indexOf(term, pos);
+        }
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+  }
+
+  function apply(){
+    var raw = input.value;
+    var terms = termsOf(raw);
+    clearBtn.hidden = raw.length === 0;
+
+    chips.forEach(function(chip){
+      chip.setAttribute('aria-pressed', (normalize(raw) === normalize(chip.getAttribute('data-chip'))) ? 'true' : 'false');
+    });
+
+    if (terms.length === 0){
+      items.forEach(function(el){
+        el.innerHTML = el._originalHTML;
+        el.hidden = false;
+      });
+      sections.forEach(function(sec){ sec.hidden = false; });
+      noResult.hidden = true;
+      info.textContent = '';
+      return;
+    }
+
+    var shown = 0;
+    items.forEach(function(el){
+      el.innerHTML = el._originalHTML;
+      var hay = normalize(el.textContent);
+      var hit = terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      el.hidden = !hit;
+      if (hit){ shown++; highlight(el, terms); }
+    });
+
+    sections.forEach(function(sec){
+      var any = Array.prototype.some.call(sec.querySelectorAll('[data-search]'), function(el){ return !el.hidden; });
+      sec.hidden = !any;
+    });
+
+    noResult.hidden = shown !== 0;
+    info.textContent = shown === 0
+      ? ''
+      : '「' + raw.trim() + '」が ' + shown + '件 見つかりました';
+  }
+
+  input.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function(){
+    input.value = '';
+    apply();
+    input.focus();
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      if (normalize(input.value) === normalize(chip.getAttribute('data-chip'))){
+        input.value = '';
+      } else {
+        input.value = chip.getAttribute('data-chip');
+      }
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
