@@ -278,7 +278,7 @@
 
     <div class="search" role="search">
       <label for="q">マニュアル内をさがす</label>
-      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「タグのご案内」「カラオケの操作」「お会計」「気づいたこと」から当てはまる項目だけが出ます。</p>
+      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「タグのご案内」「カラオケの操作」「お会計」「ホットドリンクとレンジ」「開店前と閉店時・雨の日」「困った時の対応」「掃除の仕方」「気づいたこと」から当てはまる項目だけが出ます。</p>
       <div class="search-row">
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計、タグ、LINE" aria-describedby="resultInfo" />
         <button id="clearBtn" type="button" hidden>消す</button>
@@ -315,6 +315,21 @@
         <button type="button" data-chip="LINE" aria-pressed="false">LINE</button>
         <button type="button" data-chip="Instagram" aria-pressed="false">Instagram</button>
         <button type="button" data-chip="名刺" aria-pressed="false">名刺</button>
+        <button type="button" data-chip="開店" aria-pressed="false">開店</button>
+        <button type="button" data-chip="閉店" aria-pressed="false">閉店</button>
+        <button type="button" data-chip="掃除" aria-pressed="false">掃除</button>
+        <button type="button" data-chip="トイレ" aria-pressed="false">トイレ</button>
+        <button type="button" data-chip="割れた" aria-pressed="false">割れた</button>
+        <button type="button" data-chip="体調" aria-pressed="false">体調</button>
+        <button type="button" data-chip="吐いた" aria-pressed="false">吐いた</button>
+        <button type="button" data-chip="火の始末" aria-pressed="false">火の始末</button>
+        <button type="button" data-chip="戸締まり" aria-pressed="false">戸締まり</button>
+        <button type="button" data-chip="ホット" aria-pressed="false">ホット</button>
+        <button type="button" data-chip="レンジ" aria-pressed="false">レンジ</button>
+        <button type="button" data-chip="ディオール" aria-pressed="false">ディオール</button>
+        <button type="button" data-chip="雨" aria-pressed="false">雨</button>
+        <button type="button" data-chip="傘" aria-pressed="false">傘</button>
+        <button type="button" data-chip="マット" aria-pressed="false">マット</button>
       </div>
       <p id="resultInfo" aria-live="polite"></p>
     </div>
@@ -341,7 +356,11 @@
       <a href="#tag"><span>3</span>タグのご案内</a>
       <a href="#karaoke"><span>4</span>カラオケの操作</a>
       <a href="#payment"><span>5</span>お会計</a>
-      <a href="#log"><span>6</span>気づいたこと</a>
+      <a href="#hot"><span>6</span>ホットドリンクとレンジ</a>
+      <a href="#prep"><span>7</span>開店前と閉店時・雨の日</a>
+      <a href="#trouble"><span>8</span>困った時の対応</a>
+      <a href="#cleaning"><span>9</span>掃除の仕方</a>
+      <a href="#log"><span>10</span>気づいたこと</a>
     </nav>
   </header>
 
@@ -994,12 +1013,384 @@
     </ol>
   </section>
 
-  <!-- 6. 気づいたこと -->
+  <!-- 6. ホットドリンクとレンジ -->
+  <section id="hot" data-section>
+    <div class="sec-head"><span class="sec-num">第六部</span><h2>ホットドリンクとレンジ</h2></div>
+    <p class="sec-intro">温かいお飲み物の準備と、電子レンジの使い方です。お飲み物の種類や作り方はお客様によって違うので、<strong>分からない時はママに確認</strong>してから作ってください。</p>
+
+    <h3 class="subhead"><span class="k">その1</span>ホットドリンクの準備</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>1．お湯を用意する</h3>
+        <ul>
+          <li>開店前に、お湯が用意できているか確認します。ポットやケトルのお湯が足りない時は、早めに沸かしておきます</li>
+          <li>やかんやケトルを持つ時は、注ぎ口や蒸気に手を近づけないでください。<b>やけどに注意</b>します</li>
+          <li>お湯の用意のしかたが分からない時は、無理に触らずママに聞いてください</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>2．ご注文をうかがう</h3>
+        <ul>
+          <li>何のホットドリンクかを確認します。お好み（濃さ、砂糖やミルクがいるか）もあわせて聞きます</li>
+          <li>作り方が分からないお飲み物は、勝手に作らずママに確認します</li>
+        </ul>
+        <div class="say">「温かいものですね。砂糖やミルクはお使いになりますか」</div>
+      </li>
+      <li data-search>
+        <h3>3．カップを温めてから作る</h3>
+        <ul>
+          <li>先にカップへお湯を少し入れて温めておくと、飲み物が冷めにくくなります。温めたお湯は捨ててから作ります</li>
+          <li>お湯はカップの八分目くらいまでを目安に、こぼれない量で注ぎます</li>
+          <li>作り終わったら、カップの外側についたしずくを拭いてからお出しします</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>4．お出しする時 — 熱いので声をかける</h3>
+        <ul>
+          <li>カップは熱くなっています。ソーサーやコースターにのせて、<b>両手で</b>お出しします。基本はカウンターからお渡しし、ボックス席の時だけ持って行きます</li>
+          <li>スプーンや砂糖・ミルクがいる時は、一緒にお出しします</li>
+          <li>お客様が触る前に、熱いことを一言伝えます</li>
+        </ul>
+        <div class="say">「熱くなっていますので、お気をつけください」</div>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その2</span>電子レンジの使い方</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>1．入れる前に確認する</h3>
+        <ul>
+          <li>温めるものが<b>レンジで使える容器</b>か確認します。金属の容器・アルミホイル・金や銀の模様があるお皿は入れません</li>
+          <li><b>ディオールのカップはレンジ禁止です。絶対に入れないでください</b>。温め直しが必要な時は、別のレンジ対応の容器に移し替えるか、ママに確認します</li>
+          <li>密閉した容器や袋は、そのまま入れません。ふたやラップは少し開けて、蒸気の逃げ道を作ります</li>
+          <li>食品のパッケージに温め方の表示がある時は、その表示の時間に合わせます。分からない時はママに確認します</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>2．温める</h3>
+        <ul>
+          <li>1．中の真ん中に置いて、扉をしっかり閉めます</li>
+          <li>2．時間を合わせて「スタート」を押します。一度に長くかけすぎず、短めに様子を見ながら足します</li>
+          <li>3．終わりの音が鳴ったら、すぐに開けず、蒸気に気をつけて少しずつ開けます</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>3．取り出す時</h3>
+        <ul>
+          <li>容器も中身も熱くなっています。<b>布巾やミトンを使って両手で</b>持ちます。素手で持たないでください</li>
+          <li>中まで温まっているか確認します。冷たい所が残っていたら、かき混ぜてから短い時間だけ追加で温めます</li>
+          <li>お客様にお出しする時は「熱くなっています」と声をかけます</li>
+          <li>中にこぼれたり汚れたりしたら、その場ですぐ拭いてください。汚れを残すとにおいの元になります</li>
+        </ul>
+        <div class="say">「温まりました。熱いのでお気をつけください」</div>
+      </li>
+    </ol>
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>レンジで温めないもの</h3>
+        <p><b>ディオールのカップはレンジ禁止です。入れないでください。</b>金属・アルミホイル・密閉容器も入れません。殻つきの卵や、皮に閉じこめられたものも破裂することがあるので、そのまま温めないでください。迷ったら入れる前にママに聞いてください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 開店前と閉店時・雨の日 -->
+  <section id="prep" data-section>
+    <div class="sec-head"><span class="sec-num">第七部</span><h2>開店前と閉店時・雨の日</h2></div>
+    <p class="sec-intro">開店前の準備と、閉店時の確認です。上から順に確認してください。雨の日は、その3もあわせて見てください。</p>
+
+    <h3 class="subhead"><span class="k">その1</span>開店前の準備チェック</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>照明とエアコン</h3>
+        <ul>
+          <li>店内の照明をつけて、明るさがいつも通りか確認します。切れている電球があればママに伝えます</li>
+          <li>エアコンをつけて、温度をいつもの設定にします。暑すぎ・寒すぎになっていないか確認します</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>氷の用意</h3>
+        <ul>
+          <li>アイスペールに氷を用意します。足りない時は補充しておきます</li>
+          <li>アイスピックとトングが所定の場所にあるか確認します</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>グラスとカウンター</h3>
+        <ul>
+          <li>グラスがきれいに洗えて並んでいるか、曇りや欠けがないか確認します</li>
+          <li>カウンターを拭いて、おしぼりを用意します。チャームの準備はママの指示に合わせます</li>
+          <li>コースターやマドラーなど、よく使うものが手の届く所にあるか確認します</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>灰皿</h3>
+        <ul>
+          <li>きれいに洗った灰皿を、カウンターの各席に用意します</li>
+          <li>替えの灰皿も、すぐ出せる所に用意しておきます</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>トイレ</h3>
+        <ul>
+          <li>トイレの電気がつくか、便器や床がきれいか確認します</li>
+          <li>トイレットペーパーの予備と、ペーパータオル（手拭き）があるか確認して、足りなければ補充します</li>
+          <li>においが気になる時は換気して、ママに伝えます</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>小口と最終確認</h3>
+        <ul>
+          <li>入りの人は、小口を計算して日付と時間入りで控えておきます（やり方は「お会計」のその4を見てください）</li>
+          <li>ドアを開ける前に、店内を一通り見回して、忘れている準備がないか確認します</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その2</span>閉店時のチェック</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>火の始末</h3>
+        <ul>
+          <li>灰皿のタバコの火が、全部消えているか一つずつ確認します</li>
+          <li>お湯を沸かす道具など、火や熱を使うものが止まっているか確認します</li>
+          <li>火の気があるものは、目を離したままにしないでください</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>電気とエアコン</h3>
+        <ul>
+          <li>エアコンを止めます</li>
+          <li>カラオケや音響など、止める決まりの機械を止めます。どれを止めるか分からない時はママに確認します</li>
+          <li>最後に店内の照明を消します。消し忘れがないか、トイレの電気も含めて確認します</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>トイレと忘れ物の確認</h3>
+        <ul>
+          <li>トイレに忘れ物がないか、水が止まっているか確認します</li>
+          <li>カウンターとクロークも見回して、忘れ物があればママに伝えます</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>戸締まり</h3>
+        <ul>
+          <li>窓とドアの鍵をかけます。かけたら、引いて開かないか手で確かめます</li>
+          <li>戸締まりの担当や鍵の扱いで分からないことは、ママに確認してください</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>小口の締め</h3>
+        <ul>
+          <li>締める人は、小口を計算して控え、小口の金額とその日の伝票を撮影してママに送ります（やり方は「お会計」のその4を見てください）</li>
+          <li>送り終わるまでが、その日の締めです</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その3</span>雨の日の対応</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>入り口にマットを出す</h3>
+        <ul>
+          <li>雨の日は、開店前に入り口にマットを出します。マットは平らに敷いて、端がめくれたり寄れたりしていないか確認します</li>
+          <li>入り口や床が濡れて滑りやすくなっていたら、こまめに拭きます。年配のお客様が多いので、足元への声かけも忘れないでください</li>
+          <li>雨がやんだ後や閉店時は、マットを所定の場所に戻します</li>
+        </ul>
+        <div class="say">「足元が滑りやすくなっています、お気をつけください」</div>
+      </li>
+      <li data-search>
+        <h3>傘立てへのご案内</h3>
+        <ul>
+          <li>傘をお持ちのお客様には、入り口の傘立てをご案内します。濡れた傘をカウンターまで持ち込まないよう、入ってすぐ声をかけます</li>
+          <li>傘は水を軽く切ってから、傘立てに入れていただきます</li>
+          <li>お帰りの時は、ご自分の傘と取り間違えていないか、一言声をかけます</li>
+        </ul>
+        <div class="say">「傘は入り口の傘立てへどうぞ」「お帰りの際は、傘のお忘れ物にご注意ください」</div>
+      </li>
+      <li data-search>
+        <h3>貸し出し用の傘</h3>
+        <ul>
+          <li>急な雨で傘をお持ちでないお客様には、<b>店の貸し出し用の傘</b>があります。困っている様子なら、声をかけてご案内してください</li>
+          <li>貸し出した時は、<b>誰に貸したかをママに伝えて</b>ください。あとで分からなくならないよう、メモに残しておくと確実です</li>
+          <li>返し方（次に来られた時でよいかなど）は、ママに確認してからお客様に伝えてください</li>
+        </ul>
+        <div class="say">「よろしければ、店の傘をお貸しします」「返し方はママに確認しますね」</div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 8. 困った時の対応 -->
+  <section id="trouble" data-section>
+    <div class="sec-head"><span class="sec-num">第八部</span><h2>困った時の対応</h2></div>
+    <p class="sec-intro">グラスが割れた時、お客様の体調が悪くなった時、吐いた人がいた時の対応です。どの場合も、<strong>まずママに伝える</strong>ことと、<strong>お客様の安全が先</strong>です。無理に一人で片付けようとしないでください。</p>
+
+    <h3 class="subhead"><span class="k">その1</span>グラスを割った時の片付け方</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>1．まず、けががないか確認する</h3>
+        <ul>
+          <li>割れたらすぐに「大丈夫ですか」と声をかけ、けがをしていないか確認します</li>
+          <li>お客様には、破片を踏まないよう、<b>その場から動かず</b>にいてもらいます。席を移っていただく時は、足元を案内しながらゆっくりどうぞ</li>
+          <li>けがをしていたら、まず手当てを優先し、すぐにママに伝えます</li>
+        </ul>
+        <div class="say">「大丈夫ですか。破片がありますので、そのままお待ちください」</div>
+      </li>
+      <li data-search>
+        <h3>2．破片を片付ける — 手で拾わない</h3>
+        <ul>
+          <li>大きな破片も<b>素手では拾いません</b>。ほうきとちりとりで集めます</li>
+          <li>細かい破片は、濡らしたキッチンペーパーやダスターで拭き取ると残りにくいです。何度か新しい面で拭き直します</li>
+          <li>割れた場所のまわりは広めに確認します。破片は思ったより遠くまで飛んでいます</li>
+          <li>集めた破片は新聞紙などに包んで、他のゴミと分けて捨てます。捨てる場所が分からない時はママに聞いてください</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>3．飲み物と氷は全部取り替える</h3>
+        <ul>
+          <li>割れた近くのグラスや氷には、破片が入っているかもしれません。<b>近くにあった飲み物と氷は全部捨てて</b>、新しいグラスで作り直します</li>
+          <li>アイスペールに破片が入った可能性がある時は、その氷は全部捨てます</li>
+          <li>床が濡れていたら拭いて乾かし、滑らないか確認してからお客様に動いてもらいます</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その2</span>お客様の体調が悪くなった時</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>1．すぐに声をかけて、座ってもらう</h3>
+        <ul>
+          <li>顔色が悪い、フラフラしているなどに気づいたら、すぐに声をかけます</li>
+          <li>立ったままにせず、カウンターの席かボックス席に座ってもらいます。トイレへ行きたがる時は、倒れないよう付き添ってください</li>
+          <li>すぐにママに伝えます。一人で判断しないでください</li>
+        </ul>
+        <div class="say">「大丈夫ですか。まず座ってくださいね」</div>
+      </li>
+      <li data-search>
+        <h3>2．お酒は止めて、お水とおしぼり</h3>
+        <ul>
+          <li>体調が悪いお客様には、それ以上お酒を出さないでください</li>
+          <li>お水と冷たいおしぼりをお出しします。少しずつ飲んでもらいます</li>
+          <li>服やネクタイが苦しそうなら、ご本人の了承を得てから、ゆるめる手伝いをします</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>3．様子を見て、帰り方を確認する</h3>
+        <ul>
+          <li>しばらく座って様子を見ます。良くならない時は、無理に一人で帰さないでください</li>
+          <li>タクシーを呼ぶか、同行の方やご家族への連絡がいるかは、ママと相談して決めます</li>
+          <li><b>意識がない、呼びかけに答えない、呼吸がおかしい、胸の痛みを訴える</b>時は、迷わず<b>119番で救急車</b>を呼びます。同時にママに伝えてください</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その3</span>吐いた人がいた時の処理</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>1．まず、ご本人への対応</h3>
+        <ul>
+          <li>「大丈夫ですか」と声をかけ、座らせて落ち着いてもらいます。うがい用のお水とおしぼりをお出しします</li>
+          <li>すぐにママに伝えます。ご本人の様子がおかしい時は、上の「体調が悪くなった時」と同じく、必要なら119番です</li>
+          <li>服が汚れてしまった時は、店に<b>染み取りレスキュー</b>が置いてあります。場所はママに確認して、ご本人の了承を得てから使ってください</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>2．まわりのお客様への配慮</h3>
+        <ul>
+          <li>近くの席のお客様には一言おわびして、気になるようなら席の移動をご案内します</li>
+          <li>汚れた場所は、他のお客様が踏んだり触れたりしないよう、先にペーパータオルなどで覆っておきます</li>
+        </ul>
+        <div class="say">「申し訳ございません。よろしければ、こちらの席へどうぞ」</div>
+      </li>
+      <li data-search>
+        <h3>3．片付け — 手袋をして、外側から集める</h3>
+        <ul>
+          <li><b>使い捨て手袋</b>をしてから片付けます。素手では触りません</li>
+          <li>ペーパータオルや新聞紙で、<b>外側から中心へ</b>寄せるように集めます。広げないのがコツです</li>
+          <li>集めたものはビニール袋に入れて口をしばり、できれば二重にして捨てます</li>
+          <li>そのあと、汚れた場所を洗剤や店の決まった消毒液で拭き、換気します。使う消毒液が分からない時はママに聞いてください</li>
+          <li>汚れたダスターやタオルは、他の洗い物と分けます。片付けが終わったら、石けんでよく手を洗います</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>4．トイレで吐かれた時</h3>
+        <ul>
+          <li>便器の外や床・壁についた所も含めて、同じやり方で片付けます</li>
+          <li>詰まって流れない時は、無理に何度も流さずママに伝えます</li>
+          <li>片付けが終わったら、トイレ全体がきれいになったか、においが残っていないか確認します</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 9. 掃除の仕方 -->
+  <section id="cleaning" data-section>
+    <div class="sec-head"><span class="sec-num">第九部</span><h2>掃除の仕方</h2></div>
+    <p class="sec-intro">場所ごとの掃除のしかたです。お客様がいる間は「気づいた時にすぐ」、閉店時は「一通り」が基本です。洗剤や道具の場所が分からない時はママに聞いてください。</p>
+
+    <h3 class="subhead"><span class="k">その1</span>場所ごとの掃除</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>カウンター</h3>
+        <ul>
+          <li>お客様がお帰りになったら、その席のカウンターをダスターで拭きます。水滴やお酒の輪じみは、そのままにしないでください</li>
+          <li>閉店時は、カウンター全体を端から端まで拭きます。ボトルやグラスを置く棚も、ほこりを拭き取ります</li>
+          <li>ダスターは場所ごとに使い分け、トイレに使ったものをカウンターでは使いません</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>グラスの洗い方</h3>
+        <ul>
+          <li>1．残った飲み物と氷を捨てます。口紅などの汚れは先に落とします</li>
+          <li>2．洗剤をつけたスポンジで、内側・外側・底まで洗います。口をつける縁の部分は特に丁寧に</li>
+          <li>3．流水でよくすすいで、洗剤が残らないようにします</li>
+          <li>4．水切りかごで乾かし、仕上げにきれいな布巾で曇りを拭き取ります。欠けやヒビがないか、光にかざして確認します</li>
+          <li>欠けたグラスは使わず、ママに伝えて分けておきます</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>トイレ掃除</h3>
+        <ul>
+          <li>便器はブラシで内側をこすり、外側や便座は拭き掃除します</li>
+          <li>床と洗面まわり（鏡・蛇口）も拭きます。水はねは残さないでください</li>
+          <li>ゴミ箱のゴミを替えて、トイレットペーパーの予備とペーパータオルを補充します</li>
+          <li>終わったら手をよく洗います。開店前の確認とあわせて、閉店時にも一通り行います</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>床</h3>
+        <ul>
+          <li>飲み物をこぼしたら、その場ですぐ拭きます。濡れたままにすると滑って危ないです</li>
+          <li>閉店時は、ほうきで全体を掃いてから、モップで拭きます。カウンターの下や入り口まわりも忘れずに</li>
+          <li>雨の日は入り口が濡れやすいので、営業中もこまめに拭きます（マットは「開店前と閉店時・雨の日」のその3を見てください）</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>灰皿</h3>
+        <ul>
+          <li>吸い殻は、火が完全に消えているのを確認してから捨てます</li>
+          <li>灰皿は水で洗って、においと焦げつきを落とします。洗ったらよく乾かしてから使います</li>
+          <li>営業中は、タバコがたまる前にきれいな灰皿と交換します</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その2</span>染みがついた時</h3>
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>染み取りレスキューが店にあります</h3>
+        <p>お客様の服やカウンターまわりに飲み物などの染みがついた時は、店に置いてある<b>染み取りレスキュー</b>が使えます。置き場所はママに確認してください。</p>
+        <p>服に使う時は、必ずご本人の了承を得てからにします。こすらず、たたくように染みを移し取るのが基本です。素材によっては使えない場合もあるので、心配な時はママに相談してください。</p>
+        <div class="say">「染み取りの道具が店にあります。よろしければお使いになりますか」</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 気づいたこと -->
   <section id="log" data-section>
-    <div class="sec-head"><span class="sec-num">第六部</span><h2>気づいたこと</h2></div>
+    <div class="sec-head"><span class="sec-num">第十部</span><h2>気づいたこと</h2></div>
 
     <div class="log-note">
-      仕事をしていて<strong>気づいたこと、直した方がいいと思ったこと</strong>があれば、ママに伝えてください。日付入りで、ここに追加していきます。
+      仕事をしていて<strong>気づいたこと、直した方がいいと思ったこと</strong>があれば、ママに伝えてください。追加する時は、<strong>必ず日付を入れて</strong>ください（例：2026年12月3日）。いつの話か分かると、あとで見返した時に役立ちます。
     </div>
 
     <ul class="entries">
@@ -1007,9 +1398,13 @@
         <time datetime="2026-12-03">2026年12月3日</time>
         <p>接客マニュアルの初版を作りました。流れや注意点で「実際と違う」「ここが足りない」ところがあれば教えてください。</p>
       </li>
+      <li class="entry" data-search>
+        <time datetime="2026-12-03">2026年12月3日</time>
+        <p>マニュアルに「ホットドリンクとレンジ」「開店前と閉店時・雨の日」「困った時の対応（グラス割れ・体調不良・吐いた時の処理）」「掃除の仕方」を追加しました。</p>
+      </li>
       <li class="entry empty">
         <time>次の記録</time>
-        <p>（ここから下に、日付順に増えていきます）</p>
+        <p>（ここから下に、日付入りで、日付順に増えていきます）</p>
       </li>
     </ul>
   </section>
@@ -1017,11 +1412,20 @@
   <footer>
     <div class="brand">MUSE</div>
     <p>神戸・三宮のワインバー ／ 基本 19時オープン</p>
+    <p>最終更新日：<span id="lastUpdated">―</span></p>
   </footer>
 
 </div>
 <script>
 (function(){
+  // 最終更新日を自動表示（ページの更新日から）
+  var lu = document.getElementById('lastUpdated');
+  if (lu){
+    var d = new Date(document.lastModified);
+    if (!isNaN(d.getTime())){
+      lu.textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    }
+  }
   var input = document.getElementById('q');
   var clearBtn = document.getElementById('clearBtn');
   var info = document.getElementById('resultInfo');
