@@ -191,6 +191,28 @@
   .note p + p{margin-top:6px}
   .note .sub{color:var(--ink-2);font-size:18px}
 
+  /* tag guide */
+  .subhead{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:24px;line-height:1.35;margin:34px 0 14px;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  .subhead:first-of-type{margin-top:0}
+  .subhead .k{color:var(--wine);font-size:19px;white-space:nowrap}
+  .tag-types{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:6px}
+  @media (max-width:680px){ .tag-types{grid-template-columns:1fr} }
+  .tag-type{
+    background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--wine);
+    border-radius:var(--radius);padding:18px 20px;
+  }
+  .tag-type h3{font-size:21px;margin:0 0 6px;line-height:1.4}
+  .tag-type p{margin:0;font-size:18px;color:var(--ink-2)}
+  .tag-type p strong{color:var(--ink)}
+  .qa-q{color:var(--wine)}
+  .note .answer{margin-top:8px}
+  .note .answer::before{content:"答え方　";font-weight:700;color:var(--gold);font-size:15px;letter-spacing:.06em}
+  .steps-compact>li{padding-bottom:18px}
+
   /* log */
   .log-note{
     background:var(--surface-2);border-radius:var(--radius);
@@ -220,7 +242,7 @@
     :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--ink-2:#333;--line:#bbb;--wine:#7a2233;--wine-soft:#fff;--gold:#7a5f22;--gold-soft:#fff}
     body{font-size:16px}
     nav,.search{display:none}
-    ol.steps>li,.note,.entry{break-inside:avoid}
+    ol.steps>li,.note,.entry,.tag-type{break-inside:avoid}
     section{margin-top:32px}
   }
 </style>
@@ -236,9 +258,9 @@
 
     <div class="search" role="search">
       <label for="q">マニュアル内をさがす</label>
-      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「気づいたこと」から当てはまる項目だけが出ます。</p>
+      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「タグのご案内」「気づいたこと」から当てはまる項目だけが出ます。</p>
       <div class="search-row">
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計" aria-describedby="resultInfo" />
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計、タグ、LINE" aria-describedby="resultInfo" />
         <button id="clearBtn" type="button" hidden>消す</button>
       </div>
       <div class="chips" aria-label="よくさがす言葉">
@@ -249,6 +271,10 @@
         <button type="button" data-chip="灰皿" aria-pressed="false">灰皿</button>
         <button type="button" data-chip="忘れ物" aria-pressed="false">忘れ物</button>
         <button type="button" data-chip="荷物" aria-pressed="false">荷物</button>
+        <button type="button" data-chip="タグ" aria-pressed="false">タグ</button>
+        <button type="button" data-chip="LINE" aria-pressed="false">LINE</button>
+        <button type="button" data-chip="Instagram" aria-pressed="false">Instagram</button>
+        <button type="button" data-chip="名刺" aria-pressed="false">名刺</button>
       </div>
       <p id="resultInfo" aria-live="polite"></p>
     </div>
@@ -272,13 +298,14 @@
     <nav aria-label="目次">
       <a href="#flow"><span>1</span>来客の流れ</a>
       <a href="#notes"><span>2</span>注意点</a>
-      <a href="#log"><span>3</span>気づいたこと</a>
+      <a href="#tag"><span>3</span>タグのご案内</a>
+      <a href="#log"><span>4</span>気づいたこと</a>
     </nav>
   </header>
 
   <div id="noResult" class="no-result" hidden>
     <strong>見つかりませんでした。</strong><br />
-    言葉を変えて試してみてください（例：お金 → 会計、タバコ → 灰皿）。それでも見つからない時は、ママ・めぐに聞いてください。
+    言葉を変えて試してみてください（例：お金 → 会計、タバコ → 灰皿、スマホ → タグ・LINE）。それでも見つからない時は、ママ・めぐに聞いてください。
   </div>
 
   <!-- 1. 来客の流れ -->
@@ -436,9 +463,171 @@
     </div>
   </section>
 
-  <!-- 3. 気づいたこと -->
+  <!-- 3. カウンターのタグ -->
+  <section id="tag" data-section>
+    <div class="sec-head"><span class="sec-num">第三部</span><h2>カウンターのタグをお客様にご案内するとき</h2></div>
+    <p class="sec-intro">カウンターの台紙には、スマホをかざすと開くタグ（丸いシールの所）と、QRコードが付いています。お客様に「かざしてみてください」とご案内する時の、説明のしかたと質問への答え方です。登録はお客様の自由です。<strong>無理に勧めないこと</strong>が一番大事です。</p>
+
+    <h3 class="subhead"><span class="k">その1</span>カウンターにあるタグは、この3種類です</h3>
+    <div class="tag-types">
+      <div class="tag-type" data-search>
+        <h3>公式LINEのタグ</h3>
+        <p>かざすと <strong>MUSEの公式LINE</strong> が開きます。「友だち追加」をしていただくためのタグです。台紙の左側です。隣にQRコードもあります。</p>
+      </div>
+      <div class="tag-type" data-search>
+        <h3>Instagramのタグ</h3>
+        <p>かざすと <strong>MUSEのInstagram</strong> が開きます。「フォロー」をしていただくためのタグです。台紙の右側です。隣にQRコードもあります。</p>
+      </div>
+      <div class="tag-type" data-search>
+        <h3>電子名刺のタグ</h3>
+        <p>ママと めぐ の<strong>名刺の台紙</strong>にあるタグです。かざすと扉のページが開き、連絡先やお店の情報が見られます。登録ではなく「名刺代わり」です。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="k">その2</span>案内の基本 — 姿勢</h3>
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>タグは無理に勧めない</h3>
+        <p>タグのご案内は、お話の流れの中で一度だけ、軽く声をかける程度にします。「今はいい」「後で」と言われたら、すぐに引き下がってください。何度も勧めたり、登録しないと損をするような言い方はしません。</p>
+        <div class="say">「よろしければで大丈夫です」「またの機会にどうぞ」</div>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>ゆっくり、一つずつ案内する</h3>
+        <p>年配のお客様が多いので、急がせません。手順は一度に全部言わず、「まずスマホをかざしてみてください」と一つずつ進めます。画面が見えるよう、少し横から一緒に見ながら案内してください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>お客様のスマホは勝手に触らない</h3>
+        <p>操作はお客様ご自身にしていただきます。こちらが代わりに押す時は、必ず「押してもよろしいですか」と確認してからにしてください。暗証番号やパスワードを聞く場面はありません。聞かないでください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>案内するタイミング</h3>
+        <p>席が落ち着いてから、お帰りの前など、慌ただしくない時が向いています。お話が盛り上がっている時や、お会計でお待たせしている時は避けてください。迷ったらママ・めぐに確認します。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="k">その3</span>声かけと、かざし方</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>まず、タグが何かを一言で説明する</h3>
+        <p>いきなり「かざしてください」と言わず、何が開くのかを先に伝えます。</p>
+        <div class="say">「こちらの丸い所にスマホをかざすと、お店のLINEが出てきます。よろしければ、友だち追加をしていただけると嬉しいです」</div>
+        <div class="say">「Instagramをされている方には、こちらをかざすとお店のページが開きます」</div>
+      </li>
+      <li data-search>
+        <h3>かざし方を案内する（タグの読み込み方）</h3>
+        <ul>
+          <li>スマホの画面をつけたまま、裏側の上あたりをタグの丸いシールに近づけます</li>
+          <li>ぴったり付けなくても大丈夫です。1〜2cmくらいまで近づけて、少し止めていただきます</li>
+          <li>画面の上の方に案内が出たら、それを押していただきます</li>
+          <li>ケースが分厚い時や、かざす位置がずれると反応しないことがあります。位置を少しずらして、もう一度試していただきます</li>
+        </ul>
+        <div class="say">「スマホの裏を、こちらの丸い所に近づけてみてください」「出ましたね、その表示を押してください」</div>
+      </li>
+      <li data-search>
+        <h3>開かない時は、QRコードで案内する</h3>
+        <p>タグで開かない時は、無理に何度も試さず、台紙のQRコードを使います。スマホのカメラをQRコードに向けるだけで、同じページが開きます。</p>
+        <div class="say">「かざす方が難しい時は、こちらの四角いコードをカメラで映すだけでも開きます」</div>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その4</span>登録の手順の案内のしかた</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>公式LINE — 友だち追加の手順</h3>
+        <ul>
+          <li>1．公式LINEのタグにスマホをかざす（またはQRコードをカメラで映す）</li>
+          <li>2．画面に出た案内を押すと、LINEで MUSE のページが開きます</li>
+          <li>3．緑色の「友だち追加」のボタンを押していただきます</li>
+          <li>4．トークの画面が出たら完了です。「ありがとうございます」とお伝えします</li>
+        </ul>
+        <div class="say">「緑の『友だち追加』を押していただくと終わりです」「できました、ありがとうございます」</div>
+      </li>
+      <li data-search>
+        <h3>Instagram — フォローの手順</h3>
+        <ul>
+          <li>1．Instagramのタグにスマホをかざす（またはQRコードをカメラで映す）</li>
+          <li>2．MUSE のプロフィールのページが開きます</li>
+          <li>3．「フォローする」のボタンを押していただきます</li>
+          <li>4．ボタンが「フォロー中」に変わったら完了です</li>
+        </ul>
+        <p>Instagramのアカウントをお持ちでない方には、作り方まで案内しません。「LINEだけでも大丈夫です」と伝えてください。</p>
+        <div class="say">「『フォローする』を押すだけで大丈夫です」</div>
+      </li>
+      <li data-search>
+        <h3>電子名刺タグの案内</h3>
+        <ul>
+          <li>ママ・めぐ の名刺台紙のタグにかざすと、扉の絵のページが開きます</li>
+          <li>扉を押すと開いて、中に名前・お店の情報・公式LINEとInstagramへの案内が出ます</li>
+          <li>「連絡先に追加」のボタンがある場合は、押すとスマホの連絡先に保存できます。保存するかどうかはお客様にお任せします</li>
+          <li>名刺タグは登録やフォローとは違います。「名刺代わりに、よろしければどうぞ」と軽く案内します</li>
+        </ul>
+        <div class="say">「こちらは名刺代わりです。かざすと扉が開きますので、よろしければ開けてみてください」</div>
+      </li>
+      <li data-search>
+        <h3>終わったら、お礼を伝えて席に戻る</h3>
+        <p>登録が終わったら長く引き止めず、お礼を伝えます。できなかった時も、試してくださったことにお礼を伝えてください。</p>
+        <div class="say">「ありがとうございます」「お手数をおかけしました、ありがとうございます」</div>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その5</span>よくある質問と、答え方の例</h3>
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「LINEはやっていないんだけど」</h3>
+        <p class="answer">「大丈夫です、無理に始めていただくものではありません。Instagramをされているようでしたら、そちらだけでも大丈夫です。どちらもされていなければ、またお店でお会いできれば嬉しいです」</p>
+        <p class="sub">LINEのアプリをその場で入れさせる案内はしません。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「登録すると、何が届くの？」</h3>
+        <p class="answer">「お店からのお知らせが届きます。営業や臨時休業のお知らせなどです。Instagramの方は、お店の様子やお料理などの投稿が見られます」</p>
+        <p class="sub">届く回数や内容で、はっきり分からないことは断定しません。「詳しくはママ・めぐに確認します」と伝えてください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「料金はかかるの？ お金は？」</h3>
+        <p class="answer">「かざすのも、友だち追加も、フォローも無料です。お金はかかりません」</p>
+        <p class="sub">料金・無料のことは、はっきりと答えて大丈夫です。課金の画面や有料の案内が出た時は押さずに、ママ・めぐを呼んでください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「かざしても開かない・反応しない」</h3>
+        <p class="answer">「すみません、位置かもしれません。スマホの裏の上の方を、丸い所にもう少し近づけて、少し止めてみてください」</p>
+        <p class="sub">試す順番：①画面がついているか確認する ②かざす位置を少しずらす ③ケースを外さなくて大丈夫か様子を見る ④それでも開かなければQRコードをカメラで映していただく。何度も失敗する時は無理をせず、ママ・めぐに代わってもらいます。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「操作がわからない・スマホが苦手で」</h3>
+        <p class="answer">「大丈夫です、一緒にゆっくりやりましょう。まずスマホをこちらにかざしてみてください」</p>
+        <p class="sub">一度に全部説明せず、次の操作を一つだけ伝えます。お客様のスマホは勝手に触らず、押す時は確認してからにします。むずかしそうな時は、ママ・めぐにつないでください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「QRコードはどうやって読み取るの？」</h3>
+        <p class="answer">「スマホのカメラを、この四角いコードに向けるだけで大丈夫です。画面に出た案内を押すと開きます」</p>
+        <p class="sub">シャッターを押す必要はありません。カメラを向けたまま、少し待っていただきます。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「個人情報は大丈夫？ 名前や電話番号が伝わるの？」</h3>
+        <p class="answer">「友だち追加やフォローをしても、電話番号がお店に伝わることはありません。ご心配な点があれば、ママ・めぐからご説明します」</p>
+        <p class="sub">分からないことを、その場で断定して答えないでください。心配されている時は、ママ・めぐにつなぐのが確実です。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「後でやるよ」「今はいいよ」</h3>
+        <p class="answer">「もちろんです、ありがとうございます。またよろしければどうぞ」</p>
+        <p class="sub">笑顔で引き下がります。理由を聞いたり、もう一度勧めたりはしません。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「もう登録しているよ」</h3>
+        <p class="answer">「ありがとうございます。いつも見てくださって嬉しいです」</p>
+        <p class="sub">重ねて登録の案内はしません。お礼だけ伝えます。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="qa-q">Q．</span>「やめたい時はどうするの？ 解除は？」</h3>
+        <p class="answer">「いつでもやめられます。LINEはブロックや友だち削除、Instagramはフォローを外す操作で大丈夫です。分からなければ、その時に聞いてください」</p>
+        <p class="sub">その場で解除の操作まで案内する必要はありません。聞かれた時だけ答えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 気づいたこと -->
   <section id="log" data-section>
-    <div class="sec-head"><span class="sec-num">第三部</span><h2>気づいたこと</h2></div>
+    <div class="sec-head"><span class="sec-num">第四部</span><h2>気づいたこと</h2></div>
 
     <div class="log-note">
       仕事をしていて<strong>気づいたこと、直した方がいいと思ったこと</strong>があれば、ママ・めぐに伝えてください。日付入りで、ここに追加していきます。
