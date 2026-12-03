@@ -359,6 +359,87 @@
         margin: 0;
       }
 
+      /* ---------- 検索 ---------- */
+      .search-box {
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        margin: 26px 0 4px;
+        background: var(--card);
+        border: 2px solid var(--gold);
+        border-radius: 14px;
+        padding: 18px 18px 16px;
+        box-shadow: 0 4px 18px var(--shadow);
+      }
+      .search-box label {
+        display: block;
+        font-size: 23px;
+        font-weight: 800;
+        margin: 0 0 10px;
+        letter-spacing: 0.02em;
+      }
+      .search-row {
+        display: flex;
+        gap: 10px;
+      }
+      .search-row input {
+        flex: 1;
+        min-width: 0;
+        min-height: 64px;
+        font-size: 22px;
+        font-family: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 2px solid var(--card-line);
+        border-radius: 10px;
+        padding: 10px 14px;
+      }
+      .search-row input::placeholder { color: var(--ink-soft); opacity: 0.85; }
+      .search-row input:focus {
+        outline: 3px solid var(--gold);
+        outline-offset: 1px;
+        border-color: var(--gold);
+      }
+      .search-clear {
+        flex: 0 0 auto;
+        min-width: 76px;
+        min-height: 64px;
+        font-size: 21px;
+        font-weight: 700;
+        font-family: inherit;
+        color: var(--ink);
+        background: var(--accent-bg);
+        border: 2px solid var(--card-line);
+        border-radius: 10px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      .search-clear:active { background: var(--bg-soft); }
+      .search-hint {
+        margin: 10px 0 0;
+        font-size: 19px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+      .search-status {
+        margin: 10px 0 0;
+        font-size: 21px;
+        font-weight: 700;
+        min-height: 1.6em;
+      }
+      .search-empty {
+        display: none;
+        margin: 26px 0 0;
+        background: var(--warn-bg);
+        border: 2px solid var(--warn-line);
+        border-radius: 14px;
+        padding: 20px;
+        font-size: 21px;
+      }
+      .search-empty .pt-title { font-size: 23px; font-weight: 800; margin: 0 0 6px; }
+      .search-empty p { margin: 0; }
+      .is-hidden { display: none !important; }
+
       footer {
         margin-top: 56px;
         text-align: center;
@@ -388,7 +469,22 @@
         </p>
       </header>
 
-      <nav class="toc" aria-label="目次">
+      <div class="search-box" role="search">
+        <label for="manual-search">知りたいことをさがす</label>
+        <div class="search-row">
+          <input id="manual-search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="例：ボトル、売上、在庫" aria-describedby="search-status" />
+          <button type="button" class="search-clear" id="search-clear">消す</button>
+        </div>
+        <p class="search-hint">言葉を入れると、その言葉が出てくる項目だけが残ります。</p>
+        <p class="search-status" id="search-status" aria-live="polite"></p>
+      </div>
+
+      <div class="search-empty" id="search-empty">
+        <p class="pt-title">見つかりませんでした</p>
+        <p>別の言葉で試してみてください。たとえば「ボトル」「売上」「タグ」などです。「消す」を押すと、全部が戻ります。</p>
+      </div>
+
+      <nav class="toc" id="toc" aria-label="目次">
         <h2 class="serif">もくじ</h2>
         <a href="#kazasu"><span class="no">1</span>タグのかざし方</a>
         <a href="#menu"><span class="no">2</span>メニューの開き方</a>
@@ -673,5 +769,76 @@
       </footer>
 
     </div>
+    <script>
+      (function () {
+        var input = document.getElementById('manual-search');
+        var clearBtn = document.getElementById('search-clear');
+        var status = document.getElementById('search-status');
+        var emptyBox = document.getElementById('search-empty');
+        var toc = document.getElementById('toc');
+        if (!input) return;
+
+        var itemSelector = 'ol.steps > li, ul.look > li, .point, .warn, .menu-sample .m-btn, figure.touch-fig';
+        var items = Array.prototype.slice.call(document.querySelectorAll(itemSelector));
+        var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+
+        function normalize(text) {
+          return (text || '')
+            .toLowerCase()
+            .replace(/[ァ-ヶ]/g, function (ch) {
+              return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+            })
+            .replace(/\s+/g, ' ')
+            .trim();
+        }
+
+        function applySearch() {
+          var raw = input.value.trim();
+          var words = normalize(raw).split(' ').filter(Boolean);
+
+          if (!words.length) {
+            items.forEach(function (el) { el.classList.remove('is-hidden'); });
+            sections.forEach(function (sec) { sec.classList.remove('is-hidden'); });
+            if (toc) toc.classList.remove('is-hidden');
+            emptyBox.style.display = 'none';
+            status.textContent = '';
+            return;
+          }
+
+          var total = 0;
+          sections.forEach(function (sec) {
+            var heading = sec.querySelector('h2');
+            var headingText = normalize(heading ? heading.textContent : '');
+            var headingHit = words.every(function (w) { return headingText.indexOf(w) !== -1; });
+            var secItems = Array.prototype.slice.call(sec.querySelectorAll(itemSelector));
+            var visible = 0;
+            secItems.forEach(function (el) {
+              var hit = headingHit || words.every(function (w) {
+                return normalize(el.textContent).indexOf(w) !== -1;
+              });
+              el.classList.toggle('is-hidden', !hit);
+              if (hit) visible++;
+            });
+            // 手順リスト自体が空になったら枠ごと隠すための処理は不要（li単位で十分）
+            sec.classList.toggle('is-hidden', visible === 0);
+            total += visible;
+          });
+
+          // 目次は検索中は隠して、結果に集中できるようにする
+          if (toc) toc.classList.add('is-hidden');
+          emptyBox.style.display = total === 0 ? 'block' : 'none';
+          status.textContent = total === 0
+            ? '「' + raw + '」は見つかりませんでした'
+            : '「' + raw + '」が ' + total + '件 見つかりました';
+        }
+
+        input.addEventListener('input', applySearch);
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          applySearch();
+          input.focus();
+        });
+      })();
+    </script>
   </body>
 </html>
