@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>使い方マニュアル</title>
+    <style>
+      :root {
+        --bg: #171008;
+        --bg-soft: #241a10;
+        --card: #2b2013;
+        --card-line: #6b5322;
+        --ink: #f7efdd;
+        --ink-soft: #e3d5b8;
+        --gold: #c9a44e;
+        --gold-bright: #e8c877;
+        --accent-bg: #3a2a12;
+        --warn-bg: #40260f;
+        --warn-line: #b07a2e;
+        --shadow: rgba(0, 0, 0, 0.45);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #faf5ea;
+          --bg-soft: #f3ead6;
+          --card: #ffffff;
+          --card-line: #cbb27a;
+          --ink: #2b1e0e;
+          --ink-soft: #57462a;
+          --gold: #8a6a1f;
+          --gold-bright: #a37f27;
+          --accent-bg: #f6ecd4;
+          --warn-bg: #fdf0dd;
+          --warn-line: #b07a2e;
+          --shadow: rgba(90, 70, 30, 0.18);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+        font-size: 20px;
+        line-height: 1.85;
+        -webkit-text-size-adjust: 100%;
+      }
+      .serif {
+        font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+      }
+
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 20px 64px;
+      }
+
+      /* ---------- 表紙 ---------- */
+      header.cover {
+        text-align: center;
+        padding: 44px 12px 8px;
+      }
+      header.cover img.logo {
+        width: 168px;
+        max-width: 60vw;
+        height: auto;
+      }
+      @media (prefers-color-scheme: light) {
+        header.cover img.logo { filter: brightness(0.55) sepia(0.4); }
+      }
+      header.cover h1 {
+        margin: 18px 0 6px;
+        font-size: 40px;
+        line-height: 1.3;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+      }
+      header.cover .for {
+        margin: 0;
+        font-size: 21px;
+        color: var(--ink-soft);
+      }
+      .rule {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 26px auto 6px;
+        max-width: 420px;
+        color: var(--gold);
+      }
+      .rule::before, .rule::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--gold);
+        opacity: 0.6;
+      }
+      .rule span { font-size: 15px; }
+
+      /* ---------- 目次 ---------- */
+      nav.toc {
+        margin: 26px 0 8px;
+        background: var(--bg-soft);
+        border: 1px solid var(--card-line);
+        border-radius: 14px;
+        padding: 20px 20px 12px;
+      }
+      nav.toc h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        letter-spacing: 0.08em;
+      }
+      nav.toc a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 56px;
+        padding: 10px 6px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 21px;
+        font-weight: 600;
+        border-top: 1px solid var(--card-line);
+      }
+      nav.toc a .no {
+        flex: 0 0 auto;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        color: var(--gold-bright);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: light) {
+        nav.toc a .no { color: var(--gold); }
+      }
+      nav.toc a:active { background: var(--accent-bg); }
+
+      /* ---------- 節 ---------- */
+      section {
+        margin-top: 44px;
+        scroll-margin-top: 16px;
+      }
+      section > h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin: 0 0 6px;
+        font-size: 30px;
+        line-height: 1.4;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+      }
+      section > h2 .bignum {
+        flex: 0 0 auto;
+        font-size: 44px;
+        color: var(--gold);
+        line-height: 1;
+        transform: translateY(4px);
+      }
+      section .lead {
+        margin: 6px 0 18px;
+        font-size: 21px;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- 手順 ---------- */
+      ol.steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: step;
+      }
+      ol.steps > li {
+        counter-increment: step;
+        display: flex;
+        gap: 16px;
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        border-radius: 14px;
+        padding: 18px 18px 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 10px var(--shadow);
+      }
+      ol.steps > li::before {
+        content: counter(step);
+        flex: 0 0 auto;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #1d1408;
+        font-size: 26px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+      }
+      ol.steps .st-body { flex: 1; min-width: 0; }
+      ol.steps .st-title {
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 2px 0 4px;
+      }
+      ol.steps p { margin: 0; font-size: 20px; }
+      ol.steps p + p { margin-top: 6px; }
+
+      /* ---------- ポイント・注意 ---------- */
+      .point, .warn {
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin: 18px 0;
+        font-size: 20px;
+      }
+      .point {
+        background: var(--accent-bg);
+        border: 1px solid var(--card-line);
+      }
+      .warn {
+        background: var(--warn-bg);
+        border: 2px solid var(--warn-line);
+      }
+      .point .pt-title, .warn .pt-title {
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0 0 6px;
+      }
+      .point p, .warn p { margin: 0; }
+      .point p + p, .warn p + p { margin-top: 6px; }
+
+      /* ---------- メニューのボタン再現 ---------- */
+      .menu-sample {
+        display: grid;
+        gap: 14px;
+        margin: 18px 0;
+      }
+      .menu-sample .m-btn {
+        border: 2px solid var(--gold);
+        border-radius: 14px;
+        padding: 20px 18px;
+        text-align: center;
+        background: var(--bg-soft);
+      }
+      .menu-sample .m-btn .m-name {
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .menu-sample .m-btn .m-desc {
+        font-size: 19px;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+
+      /* ---------- 画面の見どころ ---------- */
+      ul.look {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.look > li {
+        background: var(--card);
+        border: 1px solid var(--card-line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 10px var(--shadow);
+      }
+      ul.look .lk-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 2px;
+      }
+      ul.look p { margin: 0; font-size: 20px; }
+
+      /* ---------- かざす図 ---------- */
+      .touch-fig {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        margin: 20px 0 6px;
+        flex-wrap: wrap;
+      }
+      .touch-fig .tag-card {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        border: 3px dashed var(--gold);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        background: var(--bg-soft);
+      }
+      .touch-fig .tag-card .waves { color: var(--gold-bright); }
+      @media (prefers-color-scheme: light) {
+        .touch-fig .tag-card .waves { color: var(--gold); }
+      }
+      .touch-fig .tag-card .touch-word {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+      .touch-fig .phone {
+        width: 92px;
+        height: 168px;
+        border: 4px solid var(--ink-soft);
+        border-radius: 18px;
+        position: relative;
+        background: var(--bg-soft);
+      }
+      .touch-fig .phone::before {
+        content: "";
+        position: absolute;
+        top: 10px; left: 50%;
+        transform: translateX(-50%);
+        width: 34px; height: 6px;
+        border-radius: 3px;
+        background: var(--ink-soft);
+      }
+      .touch-fig .phone .nfc-zone {
+        position: absolute;
+        top: 22px; left: 50%;
+        transform: translateX(-50%);
+        width: 58px; height: 40px;
+        border: 2px solid var(--gold);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold-bright);
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.3;
+      }
+      @media (prefers-color-scheme: light) {
+        .touch-fig .phone .nfc-zone { color: var(--gold); }
+      }
+      .touch-fig figcaption {
+        width: 100%;
+        text-align: center;
+        font-size: 19px;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      footer {
+        margin-top: 56px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 19px;
+      }
+      footer .f-rule {
+        border-top: 1px solid var(--card-line);
+        margin-bottom: 20px;
+      }
+      strong { font-weight: 800; }
+      .big { font-size: 23px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="cover">
+        <img class="logo" src="data:image/png;base64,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" alt="MUSE" />
+        <h1 class="serif">使い方マニュアル</h1>
+        <p class="for">お姉ちゃんと、お手伝いのみなさんへ</p>
+        <div class="rule" aria-hidden="true"><span>◆</span></div>
+        <p class="lead" style="font-size:21px; color:var(--ink-soft); margin:10px 0 0;">
+          カードのタグにスマホをかざすと、<br />
+          お店の台帳が見られます。<br />
+          このページに、見方をまとめました。
+        </p>
+      </header>
+
+      <nav class="toc" aria-label="目次">
+        <h2 class="serif">もくじ</h2>
+        <a href="#kazasu"><span class="no">1</span>タグのかざし方</a>
+        <a href="#menu"><span class="no">2</span>メニューの開き方</a>
+        <a href="#customer"><span class="no">3</span>「お客様・ボトル」の見方</a>
+        <a href="#sales"><span class="no">4</span>「売上」の見方</a>
+        <a href="#order"><span class="no">5</span>「発注状況」の見方</a>
+        <a href="#helper"><span class="no">6</span>お手伝い用台帳の見方</a>
+        <a href="#trouble"><span class="no">7</span>開かないときは</a>
+      </nav>
+
+      <!-- 1 かざし方 -->
+      <section id="kazasu">
+        <h2 class="serif"><span class="bignum">1</span>タグのかざし方</h2>
+        <p class="lead">カードの表にある、丸いシールが「タグ」です。シールの真ん中に波のマークと「TOUCH」の文字があります。</p>
+
+        <figure class="touch-fig">
+          <div class="tag-card" aria-hidden="true">
+            <svg class="waves" width="40" height="30" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <path d="M6 22a12 12 0 0 1 0-14" />
+              <path d="M14 26a19 19 0 0 1 0-22" />
+              <path d="M22 29a26 26 0 0 1 0-28" opacity="0.55" />
+              <circle cx="4" cy="15" r="2.6" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="touch-word">TOUCH</span>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="nfc-zone">ここを<br />近づける</div>
+          </div>
+          <figcaption>タグは<strong>表側</strong>からかざしてください。裏側からは読み取れません。</figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li>
+            <div class="st-body">
+              <p class="st-title">スマホの画面をつける</p>
+              <p>画面が真っ暗なままだと読み取れません。まず画面をつけて、ロックがかかっていたら外してください。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">タグにスマホを近づける</p>
+              <p>タグの表側に、スマホをぴったり近づけます。</p>
+              <p>・<strong>iPhone</strong> の方は、スマホの<strong>いちばん上の部分</strong>を近づけてください。</p>
+              <p>・<strong>Android</strong> の方は、スマホの<strong>うら側の真ん中</strong>を近づけてください。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">そのまま少し待つ</p>
+              <p>1〜2秒、そのまま動かさずに待ってください。画面の上に案内が出てきます。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">出てきた案内を押す</p>
+              <p>画面に出てきた案内を指で1回押すと、ページが開きます。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="point">
+          <p class="pt-title">うまくいかないときのコツ</p>
+          <p>・スマホのケースが厚いときは、外すと読み取りやすくなります。</p>
+          <p>・少しずつ場所をずらしながら、ゆっくり近づけてみてください。</p>
+          <p>・それでも開かないときは、このページの最後「7．開かないときは」を見てください。</p>
+        </div>
+      </section>
+
+      <!-- 2 メニュー -->
+      <section id="menu">
+        <h2 class="serif"><span class="bignum">2</span>メニューの開き方</h2>
+        <p class="lead">「見るだけ版」のカードにかざすと、まずメニューが開きます。大きなボタンが3つあります。見たいものを1回押してください。</p>
+
+        <div class="menu-sample" aria-hidden="true">
+          <div class="m-btn">
+            <div class="m-name serif">お客様・ボトル</div>
+            <div class="m-desc">お客様とキープボトルの台帳</div>
+          </div>
+          <div class="m-btn">
+            <div class="m-name serif">売上</div>
+            <div class="m-desc">毎日の売上の記録</div>
+          </div>
+          <div class="m-btn">
+            <div class="m-name serif">発注状況</div>
+            <div class="m-desc">在庫と、注文したものの状況</div>
+          </div>
+        </div>
+
+        <div class="warn">
+          <p class="pt-title">大事なお知らせ</p>
+          <p>この「見るだけ版」は、<strong>見るためだけのページです。書きかえたり、記録を足したりはできません。</strong></p>
+          <p>まちがいを見つけたときや、直してほしいところがあったら、めぐに声をかけてください。</p>
+        </div>
+      </section>
+
+      <!-- 3 お客様・ボトル -->
+      <section id="customer">
+        <h2 class="serif"><span class="bignum">3</span>「お客様・ボトル」の見方</h2>
+        <p class="lead">お客様の情報と、キープしているボトルが分かります。</p>
+
+        <ol class="steps">
+          <li>
+            <div class="st-body">
+              <p class="st-title">メニューで「お客様・ボトル」を押す</p>
+              <p>お客様の一覧が出てきます。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">名前でさがす</p>
+              <p>上の方にある検索の欄に、お客様の名前を入れると、その方だけが出てきます。名前の一部だけでも大丈夫です。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">見たいお客様を押す</p>
+              <p>その方の詳しい情報が開きます。</p>
+            </div>
+          </li>
+        </ol>
+
+        <ul class="look">
+          <li>
+            <p class="lk-title">お客様の情報</p>
+            <p>担当（ママ／めぐ）や、領収書の宛名（会社名など）が書いてあります。領収書を切るときに確認してください。</p>
+          </li>
+          <li>
+            <p class="lk-title">キープボトル</p>
+            <p>預かっているボトルの種類と、キープを始めた日が分かります。</p>
+          </li>
+          <li>
+            <p class="lk-title">ボトルの残り</p>
+            <p>ボトルの残りの量は、ボトルごとのカードに日付と残りの量（g数）を書いて管理しています。カードを書いたら、写真を撮ってめぐに送ってください。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4 売上 -->
+      <section id="sales">
+        <h2 class="serif"><span class="bignum">4</span>「売上」の見方</h2>
+        <p class="lead">毎日の売上の記録が見られます。</p>
+
+        <ol class="steps">
+          <li>
+            <div class="st-body">
+              <p class="st-title">メニューで「売上」を押す</p>
+              <p>日付ごとに、売上が並んで出てきます。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">見たい日を押す</p>
+              <p>その日の詳しい内容が開きます。</p>
+            </div>
+          </li>
+        </ol>
+
+        <ul class="look">
+          <li>
+            <p class="lk-title">税込売上</p>
+            <p>いちばん大きく出ている金額が、その日の売上（税込）です。</p>
+          </li>
+          <li>
+            <p class="lk-title">内訳</p>
+            <p>現金・カード・その他に分かれて金額が出ています。レジの現金と見比べるときに使ってください。</p>
+          </li>
+          <li>
+            <p class="lk-title">締めの記録</p>
+            <p>その日の締めを、だれが（ママ／めぐ）したかも残っています。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5 発注状況 -->
+      <section id="order">
+        <h2 class="serif"><span class="bignum">5</span>「発注状況」の見方</h2>
+        <p class="lead">お酒や備品の在庫と、注文したものの状況が見られます。</p>
+
+        <ol class="steps">
+          <li>
+            <div class="st-body">
+              <p class="st-title">メニューで「発注状況」を押す</p>
+              <p>在庫の一覧が出てきます。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">在庫の数を確認する</p>
+              <p>品物ごとに、いま何本（何個）あるか大きく出ています。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">発注リストを見る</p>
+              <p>残りが少なくなったものは、自動で発注リストに入ります。注文したかどうか、届いたかどうかも、ここで分かります。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="point">
+          <p class="pt-title">在庫がちがうときは</p>
+          <p>実際の在庫と数が合わないときは、その場で直さず、めぐに教えてください。</p>
+        </div>
+      </section>
+
+      <!-- 6 お手伝い用台帳 -->
+      <section id="helper">
+        <h2 class="serif"><span class="bignum">6</span>お手伝い用台帳の見方</h2>
+        <p class="lead">お手伝いさん用の台帳は、別のカードです。カードには「台帳」「お手伝い用」と書いてあります。</p>
+
+        <ol class="steps">
+          <li>
+            <div class="st-body">
+              <p class="st-title">「台帳 お手伝い用」のカードを用意する</p>
+              <p>見るだけ版のカードとは別のカードです。まちがえないようにしてください。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">タグにスマホをかざす</p>
+              <p>かざし方は「1．タグのかざし方」と同じです。タグの表側に近づけて、出てきた案内を押します。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">台帳が開く</p>
+              <p>お手伝いさんが見るための台帳が開きます。必要なところだけ確認してください。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 7 開かないとき -->
+      <section id="trouble">
+        <h2 class="serif"><span class="bignum">7</span>開かないときは</h2>
+        <p class="lead">あわてなくて大丈夫です。上から順番に試してみてください。</p>
+
+        <ol class="steps">
+          <li>
+            <div class="st-body">
+              <p class="st-title">画面がついているか確認する</p>
+              <p>画面が真っ暗なままでは読み取れません。画面をつけて、ロックを外してください。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">表側からかざしているか確認する</p>
+              <p>タグは表側からでないと読み取れません。カードの表と裏を確かめてください。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">近づける場所を変えてみる</p>
+              <p>iPhone は上の部分、Android はうら側の真ん中です。少しずつずらしながら、ゆっくり動かしてみてください。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">スマホのケースを外してみる</p>
+              <p>厚いケースや、手帳型のケースは読み取りにくいことがあります。一度外して試してください。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">スマホを再起動してみる</p>
+              <p>電源を切って、もう一度入れ直すと直ることがあります。</p>
+            </div>
+          </li>
+          <li>
+            <div class="st-body">
+              <p class="st-title">それでも開かないとき</p>
+              <p>無理に繰り返さず、めぐに声をかけてください。その場で一緒に確認します。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <footer>
+        <div class="f-rule"></div>
+        <p class="serif big" style="margin:0 0 4px;">分からないことがあれば、いつでも聞いてください</p>
+        <p style="margin:0;">MUSE</p>
+      </footer>
+
+    </div>
+  </body>
+</html>
