@@ -213,6 +213,26 @@
   .note .answer::before{content:"答え方　";font-weight:700;color:var(--gold);font-size:15px;letter-spacing:.06em}
   .steps-compact>li{padding-bottom:18px}
 
+  /* petty cash memo example */
+  .memo{
+    margin-top:14px;
+    background:var(--bg);
+    border:1.5px dashed var(--gold);
+    border-radius:12px;
+    padding:18px 20px 16px;
+  }
+  .memo-label{
+    font-size:15px;font-weight:700;letter-spacing:.08em;
+    color:var(--gold);margin:0 0 10px;
+  }
+  .memo-lines{
+    font-size:23px;font-weight:700;line-height:1.65;
+    letter-spacing:.04em;margin:0;
+    font-variant-numeric:tabular-nums;
+  }
+  .memo-lines .memo-name{font-weight:700}
+  .memo-note{font-size:17px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+
   /* log */
   .log-note{
     background:var(--surface-2);border-radius:var(--radius);
@@ -280,6 +300,8 @@
         <button type="button" data-chip="返金" aria-pressed="false">返金</button>
         <button type="button" data-chip="伝票" aria-pressed="false">伝票</button>
         <button type="button" data-chip="端数" aria-pressed="false">端数</button>
+        <button type="button" data-chip="小口" aria-pressed="false">小口</button>
+        <button type="button" data-chip="締め" aria-pressed="false">締め</button>
         <button type="button" data-chip="氷" aria-pressed="false">氷</button>
         <button type="button" data-chip="チェーサー" aria-pressed="false">チェーサー</button>
         <button type="button" data-chip="灰皿" aria-pressed="false">灰皿</button>
@@ -889,6 +911,43 @@
         <div class="say">「ママに確認しますね、少々お待ちください」</div>
       </div>
     </div>
+
+    <h3 class="subhead"><span class="k">その4</span>小口と締めの手順</h3>
+    <p class="sec-intro" style="margin-bottom:18px">小口（レジまわりの現金）は、<strong>入りの人</strong>と<strong>締める人</strong>、それぞれが計算して控えます。締める人は、控えたメモと伝票をママに送るところまでが仕事です。</p>
+
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>入りの人 — 小口を計算して、控えておく</h3>
+        <ul>
+          <li>入ったら、小口を計算します</li>
+          <li>金額をメモに控えておきます。これが、その日の「入り」の金額になります</li>
+          <li>控えたメモは、その日の締めまで分かる所に置いておきます</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>締める人 — 小口を計算して、控える</h3>
+        <ul>
+          <li>営業が終わったら、小口を計算します</li>
+          <li>入りの金額と並べて、下の書き方でメモに控えます</li>
+          <li>最後に、<strong>締めた自分の名前</strong>を書きます</li>
+        </ul>
+        <div class="memo" aria-label="小口メモの書き方の例">
+          <p class="memo-label">メモの書き方の例</p>
+          <p class="memo-lines">入り　29850<br />出　30500<br /><span class="memo-name">めぐ</span></p>
+          <p class="memo-note">1行目が入りの小口、2行目が締めの小口、3行目が締めた人の名前です。例では、入りの小口が 29,850円 の場合です。</p>
+        </div>
+      </li>
+      <li data-search>
+        <h3>締める人 — メモと伝票を撮影して、ママに送る</h3>
+        <ul>
+          <li><strong>小口のメモ</strong>を撮影します</li>
+          <li><strong>その日の伝票</strong>も撮影します</li>
+          <li>撮影した写真を<strong>ママに送ります</strong></li>
+          <li>送る前に、金額と名前が読めるか、写真がぼやけていないかを確認してください</li>
+        </ul>
+        <p>送り終わるまでが、その日の締めです。送り忘れがないよう、帰る前に確認してください。</p>
+      </li>
+    </ol>
   </section>
 
   <!-- 6. 気づいたこと -->
