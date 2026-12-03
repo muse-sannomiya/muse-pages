@@ -258,7 +258,7 @@
 
     <div class="search" role="search">
       <label for="q">マニュアル内をさがす</label>
-      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「タグのご案内」「気づいたこと」から当てはまる項目だけが出ます。</p>
+      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「タグのご案内」「カラオケの操作」「気づいたこと」から当てはまる項目だけが出ます。</p>
       <div class="search-row">
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計、タグ、LINE" aria-describedby="resultInfo" />
         <button id="clearBtn" type="button" hidden>消す</button>
@@ -267,6 +267,9 @@
         <span>よくさがす言葉（押すと探せます）</span>
         <button type="button" data-chip="ボトル" aria-pressed="false">ボトル</button>
         <button type="button" data-chip="カラオケ" aria-pressed="false">カラオケ</button>
+        <button type="button" data-chip="キー" aria-pressed="false">キー</button>
+        <button type="button" data-chip="採点" aria-pressed="false">採点</button>
+        <button type="button" data-chip="音量" aria-pressed="false">音量</button>
         <button type="button" data-chip="会計" aria-pressed="false">会計</button>
         <button type="button" data-chip="灰皿" aria-pressed="false">灰皿</button>
         <button type="button" data-chip="忘れ物" aria-pressed="false">忘れ物</button>
@@ -299,7 +302,8 @@
       <a href="#flow"><span>1</span>来客の流れ</a>
       <a href="#notes"><span>2</span>注意点</a>
       <a href="#tag"><span>3</span>タグのご案内</a>
-      <a href="#log"><span>4</span>気づいたこと</a>
+      <a href="#karaoke"><span>4</span>カラオケの操作</a>
+      <a href="#log"><span>5</span>気づいたこと</a>
     </nav>
   </header>
 
@@ -387,7 +391,7 @@
         <ul>
           <li>カラオケがあります。リクエストがあれば曲をお入れします</li>
           <li>他のお客様が歌っている間は、順番を大切にしてください</li>
-          <li>音量は、会話が聞こえるくらいを目安にします</li>
+          <li><b>基本の音量は触りません</b>。キーの高さや採点モードなど、詳しい操作は下の「カラオケの操作」を見てください</li>
         </ul>
         <div class="say">「何かお歌いになりますか」</div>
       </li>
@@ -643,9 +647,124 @@
     </div>
   </section>
 
-  <!-- 4. 気づいたこと -->
+  <!-- 4. カラオケの操作 -->
+  <section id="karaoke" data-section>
+    <div class="sec-head"><span class="sec-num">第四部</span><h2>カラオケの操作</h2></div>
+    <p class="sec-intro">カラオケの基本の操作です。曲を入れる・キーを変える・採点を入れる、はここを見ながらで大丈夫です。<strong>基本の音量だけは触らない</strong>のが一番大事な約束です。</p>
+
+    <h3 class="subhead"><span class="k">その1</span>一番大事な約束 — 基本音量は触らない</h3>
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>基本音量（全体の音量）は触らない</h3>
+        <p>お店全体の基本音量は、決まった大きさに合わせてあります。<strong>音量のつまみや、リモコンの音量ボタンは触らないでください</strong>。</p>
+        <p class="sub">「大きい」「小さい」と言われた時も、自分で変えずにママに伝えてください。キーの高さや採点は変えて大丈夫ですが、音量だけは別です。</p>
+        <div class="say">「音量はママに確認しますね、少々お待ちください」</div>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>マイクの扱い</h3>
+        <p>マイクは歌う方にお渡しし、歌い終わったら受け取って元の場所に戻します。マイクの音量も基本は触りません。</p>
+        <p class="sub">マイクの電源が入っているか、電池切れで音が出ていないかだけ確認してください。音が出ない時は音量を上げようとせず、ママを呼んでください。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="k">その2</span>基本の操作 — 曲の入れ方</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>曲を探して入れる</h3>
+        <ul>
+          <li>1．リモコン（曲を探す端末）で、曲名か歌手名で探します。曲名の一部だけでも探せます</li>
+          <li>2．入れたい曲を選んで、画面の「予約」ボタンを押します</li>
+          <li>3．「予約しました」と出たら入っています。歌う方に「入りました」とお伝えします</li>
+          <li>曲名があいまいな時は、歌手名も聞くと探しやすいです</li>
+        </ul>
+        <div class="say">「曲名と、歌手の方が分かれば教えてください」「入りました、順番が来たらご案内します」</div>
+      </li>
+      <li data-search>
+        <h3>予約の順番を確認する・曲を取り消す</h3>
+        <ul>
+          <li>リモコンの「予約一覧（予約リスト）」を開くと、入っている曲と順番が見られます</li>
+          <li>間違えて入れた曲は、予約一覧でその曲を選んで「取り消し」を押せば消せます</li>
+          <li>他のお客様の曲は勝手に消したり、順番を入れ替えたりしません。順番の相談があったらママに伝えます</li>
+        </ul>
+      </li>
+      <li data-search>
+        <h3>歌っている途中で止める時</h3>
+        <ul>
+          <li>お客様から「もういいよ」と言われた時だけ、リモコンの「演奏中止」ボタンで止めます</li>
+          <li>採点が入っている曲は、途中で止めると結果が出ません。止める前に一言確認してください</li>
+          <li>次の曲をすぐ始めたい時は「次の曲へ（スキップ）」ではなく、まず演奏中止にしてから様子を見ます</li>
+        </ul>
+        <div class="say">「止めてもよろしいですか」</div>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その3</span>キーの高さの変え方</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>キーは ＋ で高く、− で低く</h3>
+        <ul>
+          <li>リモコンの「キー」ボタン（キーコントロール）を使います。<b>「＋」でキーが高く、「−」でキーが低く</b>なります</li>
+          <li>数字が目安です。「0」が元の曲のキー（原曲キー）で、＋2、−1 のように表示されます</li>
+          <li>一度に大きく変えず、<b>1つずつ</b>変えて、お客様に「このくらいですか」と確認しながら合わせます</li>
+          <li>キーは、歌う前でも、歌っている途中でも変えられます。途中で変える時は、歌の切れ目で変えると自然です</li>
+        </ul>
+        <div class="say">「キーを少し下げましょうか」「1つ下げました、どうですか」</div>
+      </li>
+      <li data-search>
+        <h3>元のキーに戻す時</h3>
+        <ul>
+          <li>表示が「0」になるまで、逆のボタンを押して戻します</li>
+          <li>「原曲キー」「リセット」のボタンがある時は、それを押すと一度で 0 に戻ります</li>
+          <li>次の方が歌う時は、キーが前の方のままになっていないか確認し、<b>0 に戻してから</b>お渡しします</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その4</span>採点モードの入れ方</h3>
+    <ol class="steps steps-compact">
+      <li data-search>
+        <h3>採点は、曲を入れる時に一緒に入れる</h3>
+        <ul>
+          <li>1．いつも通り、曲を探して曲の画面を開きます</li>
+          <li>2．「予約」の前に、画面の<b>「採点」ボタン</b>を押します（機種によって「精密採点」などの名前で表示されます）</li>
+          <li>3．採点が選ばれた状態で「予約」を押します。これで、その曲だけ採点が入ります</li>
+          <li>歌い終わると、画面に点数と結果が出ます。出るまで少し待ってから、次の曲に進めてください</li>
+        </ul>
+        <div class="say">「採点を入れてお入れしますね」「結果が出るまで少しお待ちください」</div>
+      </li>
+      <li data-search>
+        <h3>採点をやめる時・注意すること</h3>
+        <ul>
+          <li>採点は<b>曲ごと</b>の設定です。次の曲は、採点ボタンを押さずに予約すれば、採点なしで入ります</li>
+          <li>すでに予約した曲の採点を外したい時は、予約一覧で取り消して、採点なしで入れ直します</li>
+          <li>採点は、希望されたお客様の時だけ入れます。全員に勧めたり、勝手に入れたりはしません</li>
+          <li>点数のことはからかったりせず、結果が出たら一緒に喜ぶくらいの軽い声かけにします</li>
+        </ul>
+        <div class="say">「すごいですね」「お上手ですね」</div>
+      </li>
+    </ol>
+
+    <h3 class="subhead"><span class="k">その5</span>こんな時は、ママを呼ぶ</h3>
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>音が出ない・マイクの音が出ない</h3>
+        <p>音量は上げないでください。マイクの電源と電池だけ確認して、直らなければママを呼んでください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>リモコンが反応しない・画面が止まった</h3>
+        <p>ボタンを何度も押さず、そのままママに伝えてください。機械の電源を切ったり、線を抜いたりはしません。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>曲が見つからない</h3>
+        <p>曲名の一部や歌手名でもう一度探してみて、それでも見つからなければ「探してみたけれど見つからなくて」と正直に伝え、ママに相談してください。似た別の曲を勝手に入れることはしません。</p>
+        <div class="say">「すみません、探してみたのですが見つかりませんでした。ママにも確認しますね」</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 気づいたこと -->
   <section id="log" data-section>
-    <div class="sec-head"><span class="sec-num">第四部</span><h2>気づいたこと</h2></div>
+    <div class="sec-head"><span class="sec-num">第五部</span><h2>気づいたこと</h2></div>
 
     <div class="log-note">
       仕事をしていて<strong>気づいたこと、直した方がいいと思ったこと</strong>があれば、ママに伝えてください。日付入りで、ここに追加していきます。
