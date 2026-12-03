@@ -123,15 +123,6 @@
     background:var(--wine);color:#fff;cursor:pointer;
   }
   @media (prefers-color-scheme: dark){ .search-row button{background:#8c3446;border-color:#8c3446} }
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .chips span{width:100%;font-size:16px;color:var(--ink-2)}
-  .chips button{
-    min-height:48px;padding:8px 18px;
-    font-size:18px;font-weight:700;font-family:inherit;
-    border-radius:999px;border:1px solid var(--line);
-    background:var(--surface-2);color:var(--ink);cursor:pointer;
-  }
-  .chips button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
   #resultInfo{font-size:19px;font-weight:700;margin:14px 0 0;min-height:1.6em}
   #resultInfo:empty{margin:0;min-height:0}
   .no-result{
@@ -303,69 +294,6 @@
       <div class="search-row">
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計、タグ、LINE" aria-describedby="resultInfo" />
         <button id="clearBtn" type="button" hidden>消す</button>
-      </div>
-      <div class="chips" aria-label="よくさがす言葉">
-        <span>よくさがす言葉（押すと探せます）</span>
-        <button type="button" data-chip="オープン" aria-pressed="false">オープン</button>
-        <button type="button" data-chip="時間" aria-pressed="false">時間</button>
-        <button type="button" data-chip="ボトル" aria-pressed="false">ボトル</button>
-        <button type="button" data-chip="カラオケ" aria-pressed="false">カラオケ</button>
-        <button type="button" data-chip="キー" aria-pressed="false">キー</button>
-        <button type="button" data-chip="採点" aria-pressed="false">採点</button>
-        <button type="button" data-chip="音量" aria-pressed="false">音量</button>
-        <button type="button" data-chip="会計" aria-pressed="false">会計</button>
-        <button type="button" data-chip="Square" aria-pressed="false">Square</button>
-        <button type="button" data-chip="カード" aria-pressed="false">カード</button>
-        <button type="button" data-chip="現金" aria-pressed="false">現金</button>
-        <button type="button" data-chip="レシート" aria-pressed="false">レシート</button>
-        <button type="button" data-chip="返金" aria-pressed="false">返金</button>
-        <button type="button" data-chip="伝票" aria-pressed="false">伝票</button>
-        <button type="button" data-chip="端数" aria-pressed="false">端数</button>
-        <button type="button" data-chip="小口" aria-pressed="false">小口</button>
-        <button type="button" data-chip="酒屋" aria-pressed="false">酒屋</button>
-        <button type="button" data-chip="領収書" aria-pressed="false">領収書</button>
-        <button type="button" data-chip="分ける" aria-pressed="false">分ける</button>
-        <button type="button" data-chip="均等" aria-pressed="false">均等</button>
-        <button type="button" data-chip="お連れ様" aria-pressed="false">お連れ様</button>
-        <button type="button" data-chip="宛名" aria-pressed="false">宛名</button>
-        <button type="button" data-chip="但し書き" aria-pressed="false">但し書き</button>
-        <button type="button" data-chip="締め" aria-pressed="false">締め</button>
-        <button type="button" data-chip="計り" aria-pressed="false">計り</button>
-        <button type="button" data-chip="残量" aria-pressed="false">残量</button>
-        <button type="button" data-chip="氷" aria-pressed="false">氷</button>
-        <button type="button" data-chip="チェーサー" aria-pressed="false">チェーサー</button>
-        <button type="button" data-chip="灰皿" aria-pressed="false">灰皿</button>
-        <button type="button" data-chip="エルメス" aria-pressed="false">エルメス</button>
-        <button type="button" data-chip="バカラ" aria-pressed="false">バカラ</button>
-        <button type="button" data-chip="電子タバコ" aria-pressed="false">電子タバコ</button>
-        <button type="button" data-chip="忘れ物" aria-pressed="false">忘れ物</button>
-        <button type="button" data-chip="荷物" aria-pressed="false">荷物</button>
-        <button type="button" data-chip="タグ" aria-pressed="false">タグ</button>
-        <button type="button" data-chip="LINE" aria-pressed="false">LINE</button>
-        <button type="button" data-chip="Instagram" aria-pressed="false">Instagram</button>
-        <button type="button" data-chip="名刺" aria-pressed="false">名刺</button>
-        <button type="button" data-chip="開店" aria-pressed="false">開店</button>
-        <button type="button" data-chip="閉店" aria-pressed="false">閉店</button>
-        <button type="button" data-chip="掃除" aria-pressed="false">掃除</button>
-        <button type="button" data-chip="掃除機" aria-pressed="false">掃除機</button>
-        <button type="button" data-chip="トイレ" aria-pressed="false">トイレ</button>
-        <button type="button" data-chip="割れた" aria-pressed="false">割れた</button>
-        <button type="button" data-chip="体調" aria-pressed="false">体調</button>
-        <button type="button" data-chip="吐いた" aria-pressed="false">吐いた</button>
-        <button type="button" data-chip="火の始末" aria-pressed="false">火の始末</button>
-        <button type="button" data-chip="戸締まり" aria-pressed="false">戸締まり</button>
-        <button type="button" data-chip="ホット" aria-pressed="false">ホット</button>
-        <button type="button" data-chip="レンジ" aria-pressed="false">レンジ</button>
-        <button type="button" data-chip="ディオール" aria-pressed="false">ディオール</button>
-        <button type="button" data-chip="雨" aria-pressed="false">雨</button>
-        <button type="button" data-chip="傘" aria-pressed="false">傘</button>
-        <button type="button" data-chip="マット" aria-pressed="false">マット</button>
-        <button type="button" data-chip="チャーム" aria-pressed="false">チャーム</button>
-        <button type="button" data-chip="おつまみ" aria-pressed="false">おつまみ</button>
-        <button type="button" data-chip="お菓子" aria-pressed="false">お菓子</button>
-        <button type="button" data-chip="シャンパン" aria-pressed="false">シャンパン</button>
-        <button type="button" data-chip="アスク" aria-pressed="false">アスク</button>
-        <button type="button" data-chip="メニュー" aria-pressed="false">メニュー</button>
       </div>
       <p id="resultInfo" aria-live="polite"></p>
     </div>
@@ -1590,8 +1518,6 @@
   var noResult = document.getElementById('noResult');
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
-  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-chip]'));
-
   // 元のHTMLを覚えておき、検索のたびに戻してからハイライトする
   items.forEach(function(el){ el.setAttribute('data-original', ''); el._originalHTML = el.innerHTML; });
 
@@ -1633,10 +1559,6 @@
     var terms = termsOf(raw);
     clearBtn.hidden = raw.length === 0;
 
-    chips.forEach(function(chip){
-      chip.setAttribute('aria-pressed', (normalize(raw) === normalize(chip.getAttribute('data-chip'))) ? 'true' : 'false');
-    });
-
     if (terms.length === 0){
       items.forEach(function(el){
         el.innerHTML = el._originalHTML;
@@ -1673,16 +1595,6 @@
     input.value = '';
     apply();
     input.focus();
-  });
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      if (normalize(input.value) === normalize(chip.getAttribute('data-chip'))){
-        input.value = '';
-      } else {
-        input.value = chip.getAttribute('data-chip');
-      }
-      apply();
-    });
   });
   apply();
 })();
