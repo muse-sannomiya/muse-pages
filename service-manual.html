@@ -193,6 +193,8 @@
   .note h3{font-size:21px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
   .note h3 .mark{color:var(--wine);font-family:"Hiragino Mincho ProN",serif}
   .note p{margin:0;color:var(--ink)}
+  .note ul{margin:8px 0 0;padding-left:22px}
+  .note ul li{margin:4px 0}
   .note p + p{margin-top:6px}
   .note .sub{color:var(--ink-2);font-size:18px}
 
@@ -217,6 +219,12 @@
   .note .answer{margin-top:8px}
   .note .answer::before{content:"答え方　";font-weight:700;color:var(--gold);font-size:15px;letter-spacing:.06em}
   .steps-compact>li{padding-bottom:18px}
+
+  /* big numbered steps (ポイントのつけ方など、手順を大きく見せる用) */
+  ol.steps-big>li{padding:26px 24px 22px 96px}
+  ol.steps-big>li::before{width:56px;height:56px;font-size:30px;left:22px;top:22px}
+  ol.steps-big h3{font-size:25px}
+  ol.steps-big p{font-size:19px}
 
   /* petty cash memo example */
   .memo{
@@ -637,8 +645,8 @@
     <h3 class="subhead"><span class="k">その1</span>タグの種類</h3>
     <div class="tag-types">
       <div class="tag-type" data-search>
-        <h3>公式LINEのタグ</h3>
-        <p>かざすと <strong>MUSEの公式LINE</strong> が開きます。「友だち追加」をしていただくためのタグです。台紙の左側です。隣にQRコードもあります。</p>
+        <h3>「来店ポイント」のタグ（公式LINE）</h3>
+        <p>かざすと <strong>MUSEの公式LINE</strong> が開き、「友だち追加」と一緒に<strong>来店ポイントカード</strong>がもらえます。台紙の左側です。隣にQRコードもあります。<strong>このタグはカードをもらうためのもので、タップしてもポイントは付きません。</strong>ポイントの付け方は、その6を見てください。</p>
       </div>
       <div class="tag-type" data-search>
         <h3>Instagramのタグ</h3>
@@ -701,10 +709,10 @@
       <li data-search>
         <h3>公式LINE — 友だち追加の手順</h3>
         <ul>
-          <li>1．公式LINEのタグにスマホをかざす（またはQRコードをカメラで映す）</li>
+          <li>1．カウンターの「来店ポイント」のタグにスマホをかざす（またはQRコードをカメラで映す）</li>
           <li>2．画面に出た案内を押すと、LINEで MUSE のページが開きます</li>
           <li>3．緑色の「友だち追加」のボタンを押していただきます</li>
-          <li>4．トークの画面が出たら完了です。「ありがとうございます」とお伝えします</li>
+          <li>4．トークの画面が出たら完了です。友だち追加と一緒に、来店ポイントカードももらえます。「ありがとうございます」とお伝えします</li>
         </ul>
         <div class="say">「緑の『友だち追加』を押していただくと終わりです」「できました、ありがとうございます」</div>
       </li>
@@ -791,53 +799,75 @@
     </div>
 
     <h3 class="subhead" id="points"><span class="k">その6</span>来店ポイントのご案内</h3>
-    <p class="sec-intro">公式LINEの<strong>ショップカード</strong>で貯まる、来店ポイントのご案内です。ポイントを貯めるには、<strong>公式LINEの友だち追加が必要</strong>です。登録のきっかけとして軽くお伝えできますが、<strong>無理に勧めないこと</strong>は、タグのご案内と同じです。</p>
+    <p class="sec-intro">公式LINEの<strong>ショップカード「MUSE 来店ポイントカード」</strong>で貯まる、来店ポイントのご案内です。ポイントは、<strong>お会計の時でなくても大丈夫</strong>です。来店中なら、お客様の好きなタイミングで付けられます。<strong>無理に勧めないこと</strong>は、タグのご案内と同じです。</p>
 
     <div class="notes">
       <div class="note" data-search>
-        <h3><span class="mark">◆</span>ポイントの仕組み — 友だち追加が必要です</h3>
-        <p>来店ポイントは、公式LINEの<strong>ショップカード</strong>に貯まります。貯めるには、<strong>公式LINEの友だち追加が必要</strong>です。まだ登録されていないお客様には、まず公式LINEのタグで友だち追加をご案内してください（手順は、その4の「公式LINE — 友だち追加の手順」を見てください）。</p>
+        <h3><span class="mark">◆</span>ポイントの仕組み</h3>
+        <p>来店ポイントカードは、<strong>公式LINEの友だち追加とセット</strong>でもらえます。カードだけ別にもらうことはできません。</p>
+        <ul>
+          <li><strong>1来店で1ポイント</strong>です</li>
+          <li><strong>20時までのご来店は2ポイント</strong>です</li>
+          <li><strong>10ポイント</strong>貯まると、特典チケット<strong>「選べる特典（ワイン・ビール・ミニボトル）」</strong>が届きます</li>
+        </ul>
         <div class="say">「公式LINEにご登録いただくと、来店ポイントが貯まります」</div>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>カウンターのタグは「カードをもらうため」のものです</h3>
+        <p>カウンターの<strong>「来店ポイント」のタグ（またはQRコード）</strong>は、ポイントカードを<strong>もらうため</strong>のものです。<strong>タップしてもポイントは付きません。</strong>ポイントは、スタッフがアプリで出すQRコードで付けます（下の「ポイントの付け方」を見てください）。</p>
+        <p class="sub">まだカードをお持ちでないお客様には、カウンターのタグをご案内してください（手順は、その4の「公式LINE — 友だち追加の手順」と同じです）。</p>
+        <div class="say">「こちらのタグで、ポイントカードがもらえます」</div>
       </div>
     </div>
 
-    <ol class="steps steps-compact" style="margin-top:16px">
+    <h3 class="subhead"><span class="k">手順</span>ポイントの付け方</h3>
+    <p class="sec-intro">QRコードを出せるのは、<strong>お店側のLINE公式アカウントアプリを持っているスタッフだけ</strong>です。お客様側では出せません。タイミングは来店中ならいつでも大丈夫です。お客様から声がかかった時や、ドリンクをお出しする時など、空いたタイミングで付けてください。</p>
+
+    <ol class="steps steps-big">
       <li data-search>
-        <h3>会計の時に、ポイント用のタグをお出しする</h3>
-        <ul>
-          <li>ポイントは、<strong>お会計の時</strong>に付けます。ポイント用のタグをお客様にお出しして、スマホをかざしていただきます</li>
-          <li>通常は、<strong>1来店で1ポイント</strong>です</li>
-          <li><strong>早い時間（20時まで）のご来店は2ポイント</strong>です。その時は、<strong>2ポイント用のタグ</strong>をお出ししてください。出すタグを間違えないよう、お出しする前に確認します</li>
-          <li>かざし方は、タグのご案内と同じです（その3の「かざし方を案内する」を見てください）</li>
-        </ul>
-        <div class="say">「お会計の際に、ポイントをお付けします。こちらのタグにスマホをかざしてください」</div>
+        <h3>LINE公式アカウントのアプリを開く</h3>
+        <p>スタッフのスマホで、LINE公式アカウントのアプリを開きます。</p>
       </li>
       <li data-search>
-        <h3>10ポイント貯まると、特典と交換できます</h3>
-        <ul>
-          <li><strong>10ポイント</strong>貯まると、特典と交換できます</li>
-          <li>特典は、<strong>グラスワイン1杯／ビール1杯／ミニボトル系</strong>の中から、<strong>お客様が1つ選べます</strong></li>
-          <li>特典の内容で迷った時は、自分で判断せず、<strong>ママに確認</strong>してください</li>
-        </ul>
-        <div class="say">「10ポイント貯まると、グラスワイン1杯、ビール1杯、ミニボトル系の中から、お好きなもの1つと交換できます」</div>
+        <h3>「ショップカード」から「MUSE 来店ポイントカード」を開く</h3>
+        <p>アプリの中の「ショップカード」を開いて、MUSE 来店ポイントカードを選びます。</p>
       </li>
       <li data-search>
-        <h3>お誕生日月のお客様は、ポイント優遇があります</h3>
-        <ul>
-          <li><strong>お誕生日月</strong>のお客様は、ポイントの<strong>優遇</strong>があります</li>
-          <li>対象かどうか分からない時は、自分で判断せず、<strong>ママに確認</strong>してください</li>
-        </ul>
+        <h3>「スマートフォンにQRコードを表示」を押す</h3>
+        <p>ポイント付与のQRコードが画面に出ます。</p>
+      </li>
+      <li data-search>
+        <h3>ポイント数を選ぶ</h3>
+        <p><strong>20時までのご来店は「2」</strong>、<strong>それ以外は「1」</strong>を選びます。選んでからQRコードをお見せしてください。</p>
+      </li>
+      <li data-search>
+        <h3>お客様にQRコードを読み取ってもらう</h3>
+        <p>お客様のスマホで、画面のQRコードを読み取っていただきます。これでポイントが付きます。</p>
+        <div class="say">「こちらのコードを読み取っていただけますか」</div>
+      </li>
+      <li data-search>
+        <h3>読み取りが終わったら、QRコードをタップして新しいものに更新する</h3>
+        <p>このQRコードは<strong>1回限り</strong>です。<strong>更新しないと、次のお客様には使えません。</strong>一人終わるごとに、必ずタップして新しいQRコードにしてください。</p>
       </li>
     </ol>
 
     <div class="notes" style="margin-top:16px">
       <div class="note" data-search>
-        <h3><span class="mark">◆</span>案内の姿勢 — 無理に勧めない</h3>
-        <p>ポイントのご案内も、タグのご案内と同じ姿勢です。<strong>無理に勧めない</strong>でください。「今はいい」と言われたら、すぐに引き下がります。</p>
-        <p class="sub">操作が分からない方には、ゆっくり、一つずつ案内してください。お客様のスマホは勝手に触らず、押す時は確認してからにします（その2の「案内の基本 — 姿勢」と同じです）。</p>
+        <h3><span class="mark">◆</span>特典チケットが届いたお客様</h3>
+        <p><strong>10ポイント</strong>貯まると、特典チケット<strong>「選べる特典（ワイン・ビール・ミニボトル）」</strong>がお客様に届きます。お客様に見せてもらったら、<strong>その場で確認して、使用済みの処理</strong>をしてください。内容に迷ったら、自分で判断せず<strong>ママに確認</strong>します。</p>
+        <div class="say">「10ポイント貯まると、ワイン・ビール・ミニボトルの中から、お好きなもの1つと交換できます」</div>
       </div>
       <div class="note" data-search>
-        <h3><span class="mark">◆</span>ポイントが付かないなどのトラブルは、ママに伝える</h3>
+        <h3><span class="mark">◆</span>お誕生日月のお客様は優遇があります</h3>
+        <p><strong>お誕生日月</strong>のお客様には<strong>優遇</strong>があります。対象かどうか分からない時は、自分で判断せず、<strong>ママに確認</strong>してください。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>案内の姿勢 — 無理に勧めない</h3>
+        <p>ポイントのご案内も、タグのご案内と同じ姿勢です。<strong>無理に勧めない</strong>でください。「今はいい」と言われたら、すぐに引き下がります。</p>
+        <p class="sub">お客様のスマホは<strong>勝手に触らない</strong>でください。操作はお客様ご自身にしていただき、こちらが押す時は必ず確認してからにします。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>困ったこと・分からないことは、ママに伝える</h3>
         <p>ポイントが付かないなど、うまくいかない時は、<strong>自分で判断せず、ママに伝えて</strong>ください。何度も試してお客様をお待たせしないよう、早めにつなぐのが確実です。</p>
         <div class="say">「すみません、ママに確認しますね、少々お待ちください」</div>
       </div>
