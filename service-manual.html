@@ -363,9 +363,9 @@
 
     <div class="search" role="search">
       <label for="q">マニュアル内をさがす</label>
-      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「タグのご案内」「カラオケの操作」「お会計」「ホットドリンクとレンジ」「開店前と閉店時・雨の日」「困った時の対応」「掃除の仕方」「気づいたこと」から当てはまる項目だけが出ます。</p>
+      <p class="hint">知りたい言葉を入れると、下の「来客の流れ」「注意点」「タグのご案内」「来店ポイント」「カラオケの操作」「お会計」「ホットドリンクとレンジ」「開店前と閉店時・雨の日」「困った時の対応」「掃除の仕方」「気づいたこと」から当てはまる項目だけが出ます。</p>
       <div class="search-row">
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計、タグ、LINE" aria-describedby="resultInfo" />
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：ボトル、カラオケ、会計、タグ、LINE、ポイント" aria-describedby="resultInfo" />
         <button id="clearBtn" type="button" hidden>消す</button>
       </div>
       <p id="resultInfo" aria-live="polite"></p>
@@ -392,6 +392,7 @@
       <a href="#flow"><span>1</span>来客の流れ</a>
       <a href="#notes"><span>2</span>注意点</a>
       <a href="#tag"><span>3</span>タグのご案内</a>
+      <a href="#points"><span>3-2</span>来店ポイント</a>
       <a href="#karaoke"><span>4</span>カラオケの操作</a>
       <a href="#payment"><span>5</span>お会計</a>
       <a href="#hot"><span>6</span>ホットドリンクとレンジ</a>
@@ -404,7 +405,7 @@
 
   <div id="noResult" class="no-result" hidden>
     <strong>見つかりませんでした。</strong><br />
-    言葉を変えて試してみてください（例：お金 → 会計、タバコ → 灰皿、スマホ → タグ・LINE）。それでも見つからない時は、ママに聞いてください。
+    言葉を変えて試してみてください（例：お金 → 会計、タバコ → 灰皿、スマホ → タグ・LINE、特典 → 来店ポイント）。それでも見つからない時は、ママに聞いてください。
   </div>
 
   <!-- 1. 来客の流れ -->
@@ -631,7 +632,7 @@
   <!-- 3. カウンターのタグ -->
   <section id="tag" data-section>
     <div class="sec-head"><span class="sec-num">第三部</span><h2>カウンターのタグをお客様にご案内するとき</h2></div>
-    <p class="sec-intro">カウンターの台紙には、スマホをかざすと開くタグ（丸いシールの所）と、QRコードが付いています。お客様に「かざしてみてください」とご案内する時の、説明のしかたと質問への答え方です。登録はお客様の自由です。<strong>無理に勧めないこと</strong>が一番大事です。</p>
+    <p class="sec-intro">カウンターの台紙には、スマホをかざすと開くタグ（丸いシールの所）と、QRコードが付いています。お客様に「かざしてみてください」とご案内する時の、説明のしかたと質問への答え方です。登録はお客様の自由です。<strong>無理に勧めないこと</strong>が一番大事です。公式LINEで貯まる<strong>来店ポイント</strong>のご案内は、その6にまとめています。</p>
 
     <h3 class="subhead"><span class="k">その1</span>タグの種類</h3>
     <div class="tag-types">
@@ -786,6 +787,59 @@
         <h3><span class="qa-q">Q．</span>「やめたい時はどうするの？ 解除は？」</h3>
         <p class="answer">「いつでもやめられます。LINEはブロックや友だち削除、Instagramはフォローを外す操作で大丈夫です。分からなければ、その時に聞いてください」</p>
         <p class="sub">その場で解除の操作まで案内する必要はありません。聞かれた時だけ答えます。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead" id="points"><span class="k">その6</span>来店ポイントのご案内</h3>
+    <p class="sec-intro">公式LINEの<strong>ショップカード</strong>で貯まる、来店ポイントのご案内です。ポイントを貯めるには、<strong>公式LINEの友だち追加が必要</strong>です。登録のきっかけとして軽くお伝えできますが、<strong>無理に勧めないこと</strong>は、タグのご案内と同じです。</p>
+
+    <div class="notes">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>ポイントの仕組み — 友だち追加が必要です</h3>
+        <p>来店ポイントは、公式LINEの<strong>ショップカード</strong>に貯まります。貯めるには、<strong>公式LINEの友だち追加が必要</strong>です。まだ登録されていないお客様には、まず公式LINEのタグで友だち追加をご案内してください（手順は、その4の「公式LINE — 友だち追加の手順」を見てください）。</p>
+        <div class="say">「公式LINEにご登録いただくと、来店ポイントが貯まります」</div>
+      </div>
+    </div>
+
+    <ol class="steps steps-compact" style="margin-top:16px">
+      <li data-search>
+        <h3>会計の時に、ポイント用のタグをお出しする</h3>
+        <ul>
+          <li>ポイントは、<strong>お会計の時</strong>に付けます。ポイント用のタグをお客様にお出しして、スマホをかざしていただきます</li>
+          <li>通常は、<strong>1来店で1ポイント</strong>です</li>
+          <li><strong>早い時間（20時まで）のご来店は2ポイント</strong>です。その時は、<strong>2ポイント用のタグ</strong>をお出ししてください。出すタグを間違えないよう、お出しする前に確認します</li>
+          <li>かざし方は、タグのご案内と同じです（その3の「かざし方を案内する」を見てください）</li>
+        </ul>
+        <div class="say">「お会計の際に、ポイントをお付けします。こちらのタグにスマホをかざしてください」</div>
+      </li>
+      <li data-search>
+        <h3>10ポイント貯まると、特典と交換できます</h3>
+        <ul>
+          <li><strong>10ポイント</strong>貯まると、特典と交換できます</li>
+          <li>特典は、<strong>グラスワイン1杯／ビール1杯／ミニボトル系</strong>の中から、<strong>お客様が1つ選べます</strong></li>
+          <li>特典の内容で迷った時は、自分で判断せず、<strong>ママに確認</strong>してください</li>
+        </ul>
+        <div class="say">「10ポイント貯まると、グラスワイン1杯、ビール1杯、ミニボトル系の中から、お好きなもの1つと交換できます」</div>
+      </li>
+      <li data-search>
+        <h3>お誕生日月のお客様は、ポイント優遇があります</h3>
+        <ul>
+          <li><strong>お誕生日月</strong>のお客様は、ポイントの<strong>優遇</strong>があります</li>
+          <li>対象かどうか分からない時は、自分で判断せず、<strong>ママに確認</strong>してください</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="notes" style="margin-top:16px">
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>案内の姿勢 — 無理に勧めない</h3>
+        <p>ポイントのご案内も、タグのご案内と同じ姿勢です。<strong>無理に勧めない</strong>でください。「今はいい」と言われたら、すぐに引き下がります。</p>
+        <p class="sub">操作が分からない方には、ゆっくり、一つずつ案内してください。お客様のスマホは勝手に触らず、押す時は確認してからにします（その2の「案内の基本 — 姿勢」と同じです）。</p>
+      </div>
+      <div class="note" data-search>
+        <h3><span class="mark">◆</span>ポイントが付かないなどのトラブルは、ママに伝える</h3>
+        <p>ポイントが付かないなど、うまくいかない時は、<strong>自分で判断せず、ママに伝えて</strong>ください。何度も試してお客様をお待たせしないよう、早めにつなぐのが確実です。</p>
+        <div class="say">「すみません、ママに確認しますね、少々お待ちください」</div>
       </div>
     </div>
   </section>
