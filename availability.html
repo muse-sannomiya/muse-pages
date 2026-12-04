@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>めぐの空き状況</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d4af6e;
+    --gold-bright:#f0d48a;
+    --gold-pale:#f7e7b8;
+    --ink:#f5efe4;
+    --ink-dim:#cfc4ae;
+    --ink-faint:#9c8f78;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(212,175,110,.28);
+    --busy-bg:#3a2721;
+    --busy-line:#7a5546;
+    --busy-ink:#e8c9b4;
+    --closed-bg:#262626;
+    --closed-line:#4a4a4a;
+    --closed-ink:#b5b5b5;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(212,175,110,.16) 0%, rgba(212,175,110,0) 55%),
+      linear-gradient(168deg, #0a0705 0%, #17100a 42%, #241708 78%, #120c06 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.6;
+  }
+  button{min-height:48px}
+  .wrap{max-width:680px;margin:0 auto;padding:28px 18px 56px}
+
+  /* ---------- Header ---------- */
+  header{text-align:center;padding:10px 4px 0}
+  .brand{
+    font-family:"Noto Serif JP", "Hiragino Mincho ProN", serif;
+    letter-spacing:.55em;text-indent:.55em;
+    font-size:15px;font-weight:700;color:var(--gold);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:"Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size:40px;line-height:1.25;font-weight:700;margin:0;color:#fff8e8;
+    letter-spacing:.04em;
+  }
+  .rule{
+    width:64px;height:2px;margin:20px auto 0;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .updated{
+    display:inline-block;margin-top:18px;
+    font-size:17px;font-weight:700;color:var(--gold-pale);
+    border:1px solid var(--line);border-radius:999px;
+    padding:7px 18px;background:rgba(212,175,110,.08);
+  }
+  .lead{
+    margin:20px auto 0;max-width:560px;
+    font-size:17.5px;line-height:1.85;color:var(--ink-dim);
+    text-align:left;
+  }
+  .lead strong{color:#fff3d6;font-weight:700}
+
+  /* ---------- Legend ---------- */
+  .legend{
+    margin-top:26px;
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px 18px 8px;
+  }
+  .legend h2{
+    font-size:15px;letter-spacing:.12em;color:var(--ink-faint);
+    margin:0 0 12px;font-weight:700;
+  }
+  .legend ul{list-style:none;margin:0;padding:0}
+  .legend li{
+    display:flex;align-items:center;gap:14px;
+    padding:10px 0 14px;border-top:1px solid rgba(255,255,255,.06);
+  }
+  .legend li:first-of-type{border-top:none;padding-top:2px}
+  .legend .txt{font-size:18px;font-weight:700;line-height:1.45}
+  .legend .sub{font-size:14.5px;color:var(--ink-faint);font-weight:400;display:block;margin-top:2px}
+
+  /* status pill (shared) */
+  .pill{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:900;border-radius:999px;white-space:nowrap;
+  }
+  .pill .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+  .pill--lg{font-size:17px;padding:9px 16px;min-width:148px}
+  .pill--ok{background:linear-gradient(180deg,#f6dd96,#dfba63);color:#241703;box-shadow:0 2px 14px rgba(230,190,100,.28)}
+  .pill--ok .dot{background:#7a5410}
+  .pill--busy{background:var(--busy-bg);color:var(--busy-ink);border:1.5px solid var(--busy-line)}
+  .pill--busy .dot{background:#c08a6d}
+  .pill--closed{background:var(--closed-bg);color:var(--closed-ink);border:1.5px solid var(--closed-line)}
+  .pill--closed .dot{background:#8a8a8a}
+
+  /* ---------- Filter ---------- */
+  .filter{display:flex;gap:10px;margin-top:26px}
+  .filter button{
+    flex:1;appearance:none;cursor:pointer;
+    font-family:inherit;font-size:17px;font-weight:700;
+    border-radius:12px;padding:12px 8px;
+    color:var(--ink-dim);background:rgba(255,255,255,.04);
+    border:1.5px solid rgba(255,255,255,.14);
+  }
+  .filter button[aria-pressed="true"]{
+    color:#241703;background:linear-gradient(180deg,#f6dd96,#dfba63);
+    border-color:transparent;
+  }
+  .filter button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+  .countline{margin:14px 2px 0;font-size:15.5px;color:var(--ink-faint)}
+  .countline b{color:var(--gold-pale);font-size:17px}
+
+  /* ---------- Day list ---------- */
+  .days{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .day{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:14px;
+    padding:16px 16px;
+    min-height:76px;
+  }
+  .day.is-today{border-color:var(--gold);background:rgba(212,175,110,.09)}
+  .day.is-closed{opacity:.78}
+  .date{flex:1 1 auto;min-width:0}
+  .date .d{
+    font-size:23px;font-weight:900;line-height:1.3;color:#fffaf0;letter-spacing:.01em;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .today-tag{
+    font-size:13.5px;font-weight:900;letter-spacing:.08em;
+    color:#241703;background:var(--gold-bright);
+    border-radius:6px;padding:3px 9px;line-height:1.4;
+  }
+  .wd-sun{color:#e79a8d}
+  .wd-sat{color:#9db8dd}
+  .day .pill{font-size:18.5px;padding:11px 18px;min-width:158px}
+  .empty{
+    display:none;text-align:center;font-size:18px;color:var(--ink-dim);
+    padding:28px 12px;border:1px dashed rgba(255,255,255,.18);border-radius:14px;margin-top:14px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:38px;text-align:center}
+  footer .note{
+    font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+    font-size:20px;font-weight:700;color:#fff3d6;line-height:1.7;margin:0;
+  }
+  footer .period{font-size:15px;color:var(--ink-faint);margin:12px 0 0}
+
+  @media (max-width:480px){
+    .wrap{padding:22px 14px 48px}
+    h1{font-size:34px}
+    .lead{font-size:16.5px}
+    .day{padding:14px 13px;gap:9px}
+    .date .d{font-size:20.5px}
+    .day .pill{font-size:16.5px;padding:10px 13px;min-width:0}
+    .pill--lg{min-width:0;font-size:16px;padding:8px 13px}
+    .legend .txt{font-size:16.5px}
+    .filter button{font-size:16px}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .day{transition:border-color .15s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="brand">MUSE</p>
+    <h1>めぐの空き状況</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="updated">12月4日時点の予定です</p>
+    <p class="lead">夜（18時以降）に予定がある日は<strong>「予定あり」</strong>と表示しています。予定の内容は表示されません。</p>
+  </header>
+
+  <section class="legend" aria-label="表示の見方">
+    <h2>表示の見方</h2>
+    <ul>
+      <li>
+        <span class="pill pill--lg pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+        <span class="txt">夜の予定はありません<span class="sub">この日は出勤できます</span></span>
+      </li>
+      <li>
+        <span class="pill pill--lg pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+        <span class="txt">夜に予定があります<span class="sub">内容は表示されません</span></span>
+      </li>
+      <li>
+        <span class="pill pill--lg pill--closed"><span class="dot" aria-hidden="true"></span>お休み</span>
+        <span class="txt">定休日・臨時休業<span class="sub">お店がお休みの日です</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="filter" role="group" aria-label="表示の切り替え">
+    <button type="button" id="btn-all" aria-pressed="true">すべて見る</button>
+    <button type="button" id="btn-ok" aria-pressed="false">出勤できる日だけ</button>
+  </div>
+  <p class="countline" id="countline">出勤できる日は <b>9日</b> あります（12月4日〜1月1日）</p>
+
+  <ul class="days" id="days">
+    <li class="day is-today" data-status="busy">
+      <div class="date"><span class="d">12月4日（金）<span class="today-tag">今日</span></span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月5日（<span class="wd-sat">土</span>）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day is-closed" data-status="closed">
+      <div class="date"><span class="d">12月6日（<span class="wd-sun">日</span>）</span></div>
+      <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>定休日</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月7日（月）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月8日（火）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月9日（水）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月10日（木）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月11日（金）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月12日（<span class="wd-sat">土</span>）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day is-closed" data-status="closed">
+      <div class="date"><span class="d">12月13日（<span class="wd-sun">日</span>）</span></div>
+      <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>定休日</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月14日（月）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月15日（火）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月16日（水）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月17日（木）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月18日（金）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day is-closed" data-status="closed">
+      <div class="date"><span class="d">12月19日（<span class="wd-sat">土</span>）</span></div>
+      <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>臨時休業</span>
+    </li>
+    <li class="day is-closed" data-status="closed">
+      <div class="date"><span class="d">12月20日（<span class="wd-sun">日</span>）</span></div>
+      <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>定休日</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月21日（月）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月22日（火）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月23日（水）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月24日（木）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月25日（金）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月26日（<span class="wd-sat">土</span>）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day is-closed" data-status="closed">
+      <div class="date"><span class="d">12月27日（<span class="wd-sun">日</span>）</span></div>
+      <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>定休日</span>
+    </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">12月28日（月）</span></div>
+      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月29日（火）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月30日（水）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day" data-status="busy">
+      <div class="date"><span class="d">12月31日（木）</span></div>
+      <span class="pill pill--busy"><span class="dot" aria-hidden="true"></span>予定あり</span>
+    </li>
+    <li class="day is-closed" data-status="closed">
+      <div class="date"><span class="d">1月1日（金）</span></div>
+      <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>定休日</span>
+    </li>
+  </ul>
+  <p class="empty" id="empty">表示する日がありません</p>
+
+  <footer>
+    <p class="note">詳しいことは、めぐに聞いてください</p>
+    <p class="period">表示期間：2026年12月4日〜2027年1月1日（全29日）</p>
+  </footer>
+
+</div>
+<script>
+  (function () {
+    var btnAll = document.getElementById('btn-all');
+    var btnOk = document.getElementById('btn-ok');
+    var items = Array.prototype.slice.call(document.querySelectorAll('#days .day'));
+    var countline = document.getElementById('countline');
+    var empty = document.getElementById('empty');
+    var TEXT_ALL = '出勤できる日は <b>9日</b> あります（12月4日〜1月1日）';
+    var TEXT_OK = '出勤できる日だけを表示しています（<b>9日</b>）';
+
+    function setMode(onlyOk) {
+      var visible = 0;
+      items.forEach(function (li) {
+        var show = !onlyOk || li.getAttribute('data-status') === 'ok';
+        li.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      empty.style.display = visible === 0 ? 'block' : 'none';
+      btnAll.setAttribute('aria-pressed', onlyOk ? 'false' : 'true');
+      btnOk.setAttribute('aria-pressed', onlyOk ? 'true' : 'false');
+      countline.innerHTML = onlyOk ? TEXT_OK : TEXT_ALL;
+    }
+    btnAll.addEventListener('click', function () { setMode(false); });
+    btnOk.addEventListener('click', function () { setMode(true); });
+  })();
+</script>
+</body>
+</html>
