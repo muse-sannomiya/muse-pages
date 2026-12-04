@@ -196,6 +196,44 @@
         line-height: 1.2;
       }
 
+      /* 在庫・入荷カード */
+      .inv-card {
+        background: var(--card);
+        border: 1px solid var(--card-edge);
+        border-radius: var(--radius);
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .inv-name {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        line-height: 1.35;
+        word-break: break-word;
+      }
+      .inv-qty {
+        flex-shrink: 0;
+        text-align: right;
+      }
+      .inv-qty .num {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.2;
+      }
+      .inv-qty .unit {
+        font-size: 19px;
+        color: var(--text-sub);
+      }
+      .section-note {
+        font-size: 15px;
+        color: var(--text-faint);
+        margin: 0 0 12px;
+      }
+
       .empty {
         text-align: center;
         color: var(--text-sub);
@@ -220,7 +258,7 @@
         <div class="brand-rule"></div>
         <h1 class="title">発注状況</h1>
         <p class="readonly-note">見るだけ版です。発注の操作は在庫・発注アプリでしています</p>
-        <p class="asof">2026年12月1日時点の内容です</p>
+        <p class="asof">2026年12月5日時点の内容です</p>
       </header>
 
       <main>
@@ -241,18 +279,63 @@
           <ul class="item-list" id="lowList"></ul>
           <div class="empty" id="lowEmpty">今は残りわずかの品目はありません</div>
         </section>
+
+        <!-- ======== いまの在庫 ======== -->
+        <section class="block" aria-labelledby="stockHeading">
+          <h2 id="stockHeading">いまの在庫 <span class="count" id="stockCount"></span></h2>
+          <ul class="item-list" id="stockList"></ul>
+          <div class="empty" id="stockEmpty">今は在庫の登録がありません</div>
+        </section>
+
+        <!-- ======== 最近の入荷 ======== -->
+        <section class="block" aria-labelledby="arrivalHeading">
+          <h2 id="arrivalHeading">最近の入荷 <span class="count" id="arrivalCount"></span></h2>
+          <p class="section-note">2026年12月3日入荷分・仕入先：カネキ酒販株式会社</p>
+          <ul class="item-list" id="arrivalList"></ul>
+          <div class="empty" id="arrivalEmpty">最近の入荷はありません</div>
+        </section>
       </main>
 
       <footer>MUSE 発注状況（見るだけ版）</footer>
     </div>
 
     <script>
-      // 在庫・発注アプリの内容（2026-12-01時点）のコピー。見るだけ版のため操作機能はありません。
-      // 現在は品目・発注とも登録がありません。記録が増えたらこの2つの配列に差し替えて更新します。
+      // 在庫・発注アプリの内容（2026-12-05時点）のコピー。見るだけ版のため操作機能はありません。
+      // 発注の記録はまだありません。記録が増えたら各配列に差し替えて更新します。
       // 発注リスト： { name: 品目名, qty: 数量, unit: 単位, ordered: true=発注済み / false=まだ発注していない }
       var ORDER_LIST = [];
       // 残りわずか： { name: 品目名, stock: 今の在庫数, unit: 単位 }
       var LOW_STOCK = [];
+      // いまの在庫： { name: 品目名, stock: 今の在庫数, unit: 単位 }
+      var STOCK_LIST = [
+        { name: "ペルノリカール ペリエ ジュエ ブラゾン ロゼ 750ml", stock: 6, unit: "本" },
+        { name: "ペルノ ペリエ ジュエ ベルエポック フロレサンス 2015 750ml 箱無し", stock: 6, unit: "本" },
+        { name: "サントリー 響 ブレンダースチョイス 43° 700ml", stock: 12, unit: "本" },
+        { name: "エム・アール・アイ おいしい緑茶 PET 2L", stock: 2, unit: "本" },
+        { name: "オーパスワン 22Y 750ml", stock: 2, unit: "本" },
+        { name: "モトックス シックス・エイト・ナイン ナパ・ヴァレー レッド 赤 750ml", stock: 2, unit: "本" },
+        { name: "モトックス ハッピーキャニオン サンタ バーバラ カベルネS 20Y 750", stock: 1, unit: "本" },
+        { name: "ファインズ ウイリアム フェーブル シャブリ メゾン 750ml", stock: 2, unit: "本" },
+        { name: "エノテカ オリヴィエ・ルフレーヴ ピュリニー・モンラッシェ 750ml", stock: 1, unit: "本" },
+        { name: "アサヒ スーパードライ 小瓶 334ml", stock: 5, unit: "本" },
+        { name: "アサヒ ドライゼロ 瓶 334ml", stock: 3, unit: "本" },
+        { name: "コカコーラ 瓶 190ml", stock: 3, unit: "本" }
+      ];
+      // 最近の入荷（2026年12月3日入荷分・仕入先：カネキ酒販株式会社）： { name: 品目名, qty: 入荷数, unit: 単位 }
+      var ARRIVAL_LIST = [
+        { name: "ペリエ ジュエ ブラゾン ロゼ 750ml", qty: 6, unit: "本" },
+        { name: "ペリエ ジュエ ベルエポック フロレサンス 2015 750ml 箱無し", qty: 6, unit: "本" },
+        { name: "響 ブレンダースチョイス", qty: 12, unit: "本" },
+        { name: "おいしい緑茶 PET 2L", qty: 2, unit: "本" },
+        { name: "オーパスワン 22Y", qty: 2, unit: "本" },
+        { name: "シックス・エイト・ナイン ナパ・ヴァレー レッド", qty: 2, unit: "本" },
+        { name: "ハッピーキャニオン カベルネS 20Y", qty: 1, unit: "本" },
+        { name: "ウイリアム フェーブル シャブリ", qty: 2, unit: "本" },
+        { name: "オリヴィエ・ルフレーヴ ピュリニー・モンラッシェ", qty: 1, unit: "本" },
+        { name: "スーパードライ 小瓶", qty: 5, unit: "本" },
+        { name: "ドライゼロ 瓶", qty: 3, unit: "本" },
+        { name: "コカコーラ 瓶", qty: 3, unit: "本" }
+      ];
 
       function esc(s) {
         return String(s == null ? "" : s)
@@ -295,6 +378,32 @@
           '<span class="num">' + esc(item.stock) + '</span>' + esc(item.unit || "") + '</span>' +
         '</li>';
       }).join("");
+
+      // ----- いまの在庫・最近の入荷（共通レンダリング） -----
+      function renderInv(listEl, emptyEl, countEl, items, valueKey) {
+        emptyEl.hidden = items.length !== 0;
+        countEl.textContent = items.length ? items.length + "品目" : "";
+        listEl.innerHTML = items.map(function (item) {
+          return '<li class="inv-card">' +
+            '<span class="inv-name">' + esc(item.name) + '</span>' +
+            '<span class="inv-qty"><span class="num">' + esc(item[valueKey]) + '</span>' +
+            '<span class="unit">' + esc(item.unit || "") + '</span></span>' +
+          '</li>';
+        }).join("");
+      }
+
+      renderInv(
+        document.getElementById("stockList"),
+        document.getElementById("stockEmpty"),
+        document.getElementById("stockCount"),
+        STOCK_LIST, "stock"
+      );
+      renderInv(
+        document.getElementById("arrivalList"),
+        document.getElementById("arrivalEmpty"),
+        document.getElementById("arrivalCount"),
+        ARRIVAL_LIST, "qty"
+      );
     </script>
   </body>
 </html>
