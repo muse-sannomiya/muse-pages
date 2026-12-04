@@ -355,15 +355,36 @@
         color: var(--ink-faint);
         font-size: 1.05rem;
       }
-      .btn-primary {
-        background: linear-gradient(160deg, #d9ba72, #b28c3e);
-        border-color: #d9ba72;
-        color: #221503;
+      /* 公式LINE（主役ボタン：大きく・LINEグリーン） */
+      .line-lead {
+        margin: 0 0 0.1rem;
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+        line-height: 1.6;
+        text-align: center;
+        color: var(--ink);
       }
-      .btn-primary .ic, .btn-primary .arrow { color: #4a3408; }
-      .btn-primary .tx small { color: rgba(34, 21, 3, 0.66); }
-      .btn-primary:hover, .btn-primary:focus-visible { background: linear-gradient(160deg, #e6cb8a, #c09a48); border-color: #e6cb8a; }
-      .btn-primary:active { background: linear-gradient(160deg, #c8ab60, #a37f33); }
+      .btn-line {
+        min-height: 80px;
+        padding: 1rem 1.2rem;
+        background: linear-gradient(160deg, #07d95e, #06b84a);
+        border-color: #06c755;
+        color: #fff;
+        font-size: 1.15rem;
+        font-weight: 600;
+        box-shadow: 0 10px 26px rgba(6, 199, 85, 0.28);
+      }
+      .btn-line .ic, .btn-line .arrow { color: #fff; }
+      .btn-line .ic svg { width: 28px; height: 28px; }
+      .btn-line .tx small { color: rgba(255, 255, 255, 0.9); font-size: 0.8rem; }
+      .btn-line:hover, .btn-line:focus-visible { background: linear-gradient(160deg, #1ae06a, #07c452); border-color: #1ae06a; }
+      .btn-line:active { background: #05a944; }
+      /* 連絡先に追加（脇役：小さめ） */
+      .btn-small {
+        min-height: 52px;
+        padding: 0.6rem 1rem;
+        font-size: 0.94rem;
+      }
 
       .vcf-steps {
         margin: 0.25rem 0 0;
@@ -480,7 +501,16 @@
       <p class="name-role">ワインバー MUSE</p>
 
       <nav class="actions" aria-label="連絡先とリンク">
-        <a class="btn btn-primary" href="data:application/octet-stream;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpOOjvnnabvvIjjg57jg57vvIk7OzsNCkZOOuedpu+8iOODnuODnu+8iQ0KT1JHOk1VU0UNClRJVExFOuODr+OCpOODs+ODkOODvCBNVVNF77yI56We5oi444O75LiJ5a6u77yJDQpBRFI7VFlQRT1XT1JLOjs75Lit5bGx5omL6YCaMi0xLTE3IOm6kum6n+ODk+ODqzfpmo4756We5oi45biC5Lit5aSu5Yy6O+WFteW6q+ecjDs2NTAtMDAwNDvml6XmnKwNClVSTDtUWVBFPUluc3RhZ3JhbTpodHRwczovL3d3dy5pbnN0YWdyYW0uY29tL211c2UuaGlnYXNoaW1vbg0KVVJMOmh0dHBzOi8vbGluLmVlLzl2bnE3SG4NClVSTDtUWVBFPU1BUDpodHRwczovL21hcHMuYXBwLmdvby5nbC9RSGpmaHp6ODJVTGd3Q2tCQT9nX3N0PWljDQpOT1RFOuelnuaIuOODu+S4ieWuruOBruWkp+S6uuOBrumaoOOCjOWutkJBUu+8j+WWtualreaZgumWkyAxOTowMOOAnOe/jDE6MDDvvI/lrprkvJHml6Ug5pel5puc44O756Wd5pel77yP5bit5pWwIOOCq+OCpuODs+OCv+ODvDjluK3jg7vjg5zjg4Pjgq/jgrnluK005bitDQpFTkQ6VkNBUkQNCg==" target="_blank" rel="noopener">
+        <p class="line-lead">ご予約・お問い合わせは公式LINEからどうぞ</p>
+        <a class="btn btn-line" href="https://lin.ee/9vnq7Hn" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5C6.75 3.5 2.5 6.98 2.5 11.27c0 3.85 3.37 7.07 7.9 7.66.31.07.73.2.83.47.1.24.06.62.03.87l-.14.85c-.04.27-.2 1.05.92.57 1.12-.48 6.04-3.56 8.24-6.08 1.49-1.63 2.24-3.28 2.24-5.01C21.5 6.98 17.25 3.5 12 3.5Z"/></svg>
+          </span>
+          <span class="tx">公式LINEを追加<small>タップで友だち追加できます</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="btn btn-small" href="data:application/octet-stream;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpOOjvnnabvvIjjg57jg57vvIk7OzsNCkZOOuedpu+8iOODnuODnu+8iQ0KT1JHOk1VU0UNClRJVExFOuODr+OCpOODs+ODkOODvCBNVVNF77yI56We5oi444O75LiJ5a6u77yJDQpBRFI7VFlQRT1XT1JLOjs75Lit5bGx5omL6YCaMi0xLTE3IOm6kum6n+ODk+ODqzfpmo4756We5oi45biC5Lit5aSu5Yy6O+WFteW6q+ecjDs2NTAtMDAwNDvml6XmnKwNClVSTDtUWVBFPUluc3RhZ3JhbTpodHRwczovL3d3dy5pbnN0YWdyYW0uY29tL211c2UuaGlnYXNoaW1vbg0KVVJMOmh0dHBzOi8vbGluLmVlLzl2bnE3SG4NClVSTDtUWVBFPU1BUDpodHRwczovL21hcHMuYXBwLmdvby5nbC9RSGpmaHp6ODJVTGd3Q2tCQT9nX3N0PWljDQpOT1RFOuelnuaIuOODu+S4ieWuruOBruWkp+S6uuOBrumaoOOCjOWutkJBUu+8j+WWtualreaZgumWkyAxOTowMOOAnOe/jDE6MDDvvI/lrprkvJHml6Ug5pel5puc44O756Wd5pel77yP5bit5pWwIOOCq+OCpuODs+OCv+ODvDjluK3jg7vjg5zjg4Pjgq/jgrnluK005bitDQpFTkQ6VkNBUkQNCg==" target="_blank" rel="noopener">
           <span class="ic" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M4.2 19.4c.7-3 3-4.6 5.8-4.6s5.1 1.6 5.8 4.6"/><path d="M17.5 5.5v7M14.2 9h6.6"/></svg>
           </span>
@@ -498,14 +528,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.8"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"/></svg>
           </span>
           <span class="tx">Instagram<small>@muse.higashimon（お店）</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-
-        <a class="btn" href="https://lin.ee/9vnq7Hn" target="_blank" rel="noopener">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5C6.75 3.5 2.5 6.98 2.5 11.27c0 3.85 3.37 7.07 7.9 7.66.31.07.73.2.83.47.1.24.06.62.03.87l-.14.85c-.04.27-.2 1.05.92.57 1.12-.48 6.04-3.56 8.24-6.08 1.49-1.63 2.24-3.28 2.24-5.01C21.5 6.98 17.25 3.5 12 3.5Z"/></svg>
-          </span>
-          <span class="tx">MUSE 公式LINE<small>お店の公式アカウント</small></span>
           <span class="arrow" aria-hidden="true">›</span>
         </a>
 
