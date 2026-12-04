@@ -19,12 +19,12 @@
     --ink-faint:#9c8f78;
     --card:rgba(255,255,255,.045);
     --line:rgba(212,175,110,.28);
-    --busy-bg:#3a2721;
-    --busy-line:#7a5546;
-    --busy-ink:#e8c9b4;
-    --closed-bg:#262626;
-    --closed-line:#4a4a4a;
-    --closed-ink:#b5b5b5;
+    --busy-bg:#4d4d4d;
+    --busy-line:#8a8a8a;
+    --busy-ink:#f0f0f0;
+    --closed-bg:#1c1c1c;
+    --closed-line:#3d3d3d;
+    --closed-ink:#9d9d9d;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -100,14 +100,13 @@
   }
   .pill .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
   .pill--lg{font-size:17px;padding:9px 16px;min-width:148px}
-  .pill--scheduled{background:linear-gradient(180deg,#ffedb0,#f3c94f);color:#1d1200;border:1.5px solid #ffe9a0;box-shadow:0 3px 20px rgba(243,201,79,.5)}
-  .pill--scheduled .dot{background:#8a5c00}
-  .pill--ok{background:linear-gradient(180deg,#e9d9a4,#cdb26e);color:#2c1f05}
-  .pill--ok .dot{background:#7a5410}
+  .pill--scheduled{background:#1e8e3e;color:#ffffff;border:1.5px solid #37b24d;box-shadow:0 3px 18px rgba(30,142,62,.45)}
+  .pill--ok{background:#1565c0;color:#ffffff;border:1.5px solid #42a5f5;box-shadow:0 3px 18px rgba(21,101,192,.4)}
+  .pill .mark{font-size:.95em;line-height:1;flex:0 0 auto}
   .pill--busy{background:var(--busy-bg);color:var(--busy-ink);border:1.5px solid var(--busy-line)}
-  .pill--busy .dot{background:#c08a6d}
+  .pill--busy .dot{background:#d9d9d9}
   .pill--closed{background:var(--closed-bg);color:var(--closed-ink);border:1.5px solid var(--closed-line)}
-  .pill--closed .dot{background:#8a8a8a}
+  .pill--closed .dot{background:#6f6f6f}
 
   /* ---------- Filter ---------- */
   .filter{display:flex;gap:10px;margin-top:26px}
@@ -137,6 +136,7 @@
     min-height:76px;
   }
   .day.is-today{border-color:var(--gold);background:rgba(212,175,110,.09)}
+  .day[data-status="scheduled"]{border-color:rgba(55,178,77,.6);background:rgba(30,142,62,.16)}
   .day.is-closed{opacity:.78}
   .date{flex:1 1 auto;min-width:0}
   .date .d{
@@ -195,11 +195,11 @@
     <h2>表示の見方</h2>
     <ul>
       <li>
-        <span class="pill pill--lg pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
+        <span class="pill pill--lg pill--scheduled"><span class="mark" aria-hidden="true">●</span>出勤します</span>
         <span class="txt">お店に出る日です<span class="sub">出勤が決まっています</span></span>
       </li>
       <li>
-        <span class="pill pill--lg pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+        <span class="pill pill--lg pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
         <span class="txt">夜の予定はありません<span class="sub">この日は出勤できます</span></span>
       </li>
       <li>
@@ -222,11 +222,11 @@
   <ul class="days" id="days">
     <li class="day is-today" data-status="scheduled">
       <div class="date"><span class="d">12月4日（金）<span class="today-tag">今日</span></span></div>
-      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
+      <span class="pill pill--scheduled"><span class="mark" aria-hidden="true">●</span>出勤します</span>
     </li>
     <li class="day" data-status="scheduled">
       <div class="date"><span class="d">12月5日（<span class="wd-sat">土</span>）</span></div>
-      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
+      <span class="pill pill--scheduled"><span class="mark" aria-hidden="true">●</span>出勤します</span>
     </li>
     <li class="day is-closed" data-status="closed">
       <div class="date"><span class="d">12月6日（<span class="wd-sun">日</span>）</span></div>
@@ -238,7 +238,7 @@
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月8日（火）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="busy">
       <div class="date"><span class="d">12月9日（水）</span></div>
@@ -246,15 +246,15 @@
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月10日（木）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月11日（金）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="scheduled">
       <div class="date"><span class="d">12月12日（<span class="wd-sat">土</span>）</span></div>
-      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
+      <span class="pill pill--scheduled"><span class="mark" aria-hidden="true">●</span>出勤します</span>
     </li>
     <li class="day is-closed" data-status="closed">
       <div class="date"><span class="d">12月13日（<span class="wd-sun">日</span>）</span></div>
@@ -262,7 +262,7 @@
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月14日（月）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="busy">
       <div class="date"><span class="d">12月15日（火）</span></div>
@@ -270,15 +270,15 @@
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月16日（水）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="scheduled">
       <div class="date"><span class="d">12月17日（木）</span></div>
-      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
+      <span class="pill pill--scheduled"><span class="mark" aria-hidden="true">●</span>出勤します</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月18日（金）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day is-closed" data-status="closed">
       <div class="date"><span class="d">12月19日（<span class="wd-sat">土</span>）</span></div>
@@ -294,23 +294,23 @@
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月22日（火）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月23日（水）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月24日（木）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月25日（金）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月26日（<span class="wd-sat">土</span>）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day is-closed" data-status="closed">
       <div class="date"><span class="d">12月27日（<span class="wd-sun">日</span>）</span></div>
@@ -318,19 +318,19 @@
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月28日（月）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月29日（火）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月30日（水）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月31日（木）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
     </li>
     <li class="day is-closed" data-status="closed">
       <div class="date"><span class="d">1月1日（金）</span></div>
