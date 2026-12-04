@@ -228,6 +228,21 @@
         font-size: 19px;
         color: var(--text-sub);
       }
+      .inv-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .inv-price {
+        font-size: 16px;
+        color: var(--text-sub);
+      }
+      .inv-price b {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
       .section-note {
         font-size: 15px;
         color: var(--text-faint);
@@ -283,6 +298,7 @@
         <!-- ======== いまの在庫 ======== -->
         <section class="block" aria-labelledby="stockHeading">
           <h2 id="stockHeading">いまの在庫 <span class="count" id="stockCount"></span></h2>
+          <p class="section-note">仕入先：カネキ酒販株式会社</p>
           <ul class="item-list" id="stockList"></ul>
           <div class="empty" id="stockEmpty">今は在庫の登録がありません</div>
         </section>
@@ -306,20 +322,21 @@
       var ORDER_LIST = [];
       // 残りわずか： { name: 品目名, stock: 今の在庫数, unit: 単位 }
       var LOW_STOCK = [];
-      // いまの在庫： { name: 品目名, stock: 今の在庫数, unit: 単位 }
+      // いまの在庫： { name: 品目名, stock: 今の在庫数, unit: 単位, price: 前回の仕入れ価格（1本あたり・円） }
+      // 仕入先は全品目ともカネキ酒販株式会社。
       var STOCK_LIST = [
-        { name: "ペルノリカール ペリエ ジュエ ブラゾン ロゼ 750ml", stock: 6, unit: "本" },
-        { name: "ペルノ ペリエ ジュエ ベルエポック フロレサンス 2015 750ml 箱無し", stock: 6, unit: "本" },
-        { name: "サントリー 響 ブレンダースチョイス 43° 700ml", stock: 12, unit: "本" },
-        { name: "エム・アール・アイ おいしい緑茶 PET 2L", stock: 2, unit: "本" },
-        { name: "オーパスワン 22Y 750ml", stock: 2, unit: "本" },
-        { name: "モトックス シックス・エイト・ナイン ナパ・ヴァレー レッド 赤 750ml", stock: 2, unit: "本" },
-        { name: "モトックス ハッピーキャニオン サンタ バーバラ カベルネS 20Y 750", stock: 1, unit: "本" },
-        { name: "ファインズ ウイリアム フェーブル シャブリ メゾン 750ml", stock: 2, unit: "本" },
-        { name: "エノテカ オリヴィエ・ルフレーヴ ピュリニー・モンラッシェ 750ml", stock: 1, unit: "本" },
-        { name: "アサヒ スーパードライ 小瓶 334ml", stock: 5, unit: "本" },
-        { name: "アサヒ ドライゼロ 瓶 334ml", stock: 3, unit: "本" },
-        { name: "コカコーラ 瓶 190ml", stock: 3, unit: "本" }
+        { name: "ペルノリカール ペリエ ジュエ ブラゾン ロゼ 750ml", stock: 6, unit: "本", price: 8570 },
+        { name: "ペルノ ペリエ ジュエ ベルエポック フロレサンス 2015 750ml 箱無し", stock: 6, unit: "本", price: 32200 },
+        { name: "サントリー 響 ブレンダースチョイス 43° 700ml", stock: 12, unit: "本", price: 14840 },
+        { name: "エム・アール・アイ おいしい緑茶 PET 2L", stock: 2, unit: "本", price: 159 },
+        { name: "オーパスワン 22Y 750ml", stock: 2, unit: "本", price: 59500 },
+        { name: "モトックス シックス・エイト・ナイン ナパ・ヴァレー レッド 赤 750ml", stock: 2, unit: "本", price: 2900 },
+        { name: "モトックス ハッピーキャニオン サンタ バーバラ カベルネS 20Y 750", stock: 1, unit: "本", price: 6500 },
+        { name: "ファインズ ウイリアム フェーブル シャブリ メゾン 750ml", stock: 2, unit: "本", price: 4228 },
+        { name: "エノテカ オリヴィエ・ルフレーヴ ピュリニー・モンラッシェ 750ml", stock: 1, unit: "本", price: 13000 },
+        { name: "アサヒ スーパードライ 小瓶 334ml", stock: 5, unit: "本", price: 208 },
+        { name: "アサヒ ドライゼロ 瓶 334ml", stock: 3, unit: "本", price: 167 },
+        { name: "コカコーラ 瓶 190ml", stock: 3, unit: "本", price: 137 }
       ];
       // 最近の入荷（2026年12月3日入荷分・仕入先：カネキ酒販株式会社）： { name: 品目名, qty: 入荷数, unit: 単位 }
       var ARRIVAL_LIST = [
@@ -392,12 +409,27 @@
         }).join("");
       }
 
-      renderInv(
-        document.getElementById("stockList"),
-        document.getElementById("stockEmpty"),
-        document.getElementById("stockCount"),
-        STOCK_LIST, "stock"
-      );
+      // ----- いまの在庫（前回の仕入れ価格つき） -----
+      function yen(n) {
+        return Number(n).toLocaleString("ja-JP");
+      }
+      (function renderStock() {
+        var listEl = document.getElementById("stockList");
+        var emptyEl = document.getElementById("stockEmpty");
+        var countEl = document.getElementById("stockCount");
+        emptyEl.hidden = STOCK_LIST.length !== 0;
+        countEl.textContent = STOCK_LIST.length ? STOCK_LIST.length + "品目" : "";
+        listEl.innerHTML = STOCK_LIST.map(function (item) {
+          var priceHtml = (item.price != null)
+            ? '<span class="inv-price">前回の仕入れ価格 <b>' + yen(item.price) + '円</b>（1本あたり）</span>'
+            : '';
+          return '<li class="inv-card">' +
+            '<span class="inv-main"><span class="inv-name">' + esc(item.name) + '</span>' + priceHtml + '</span>' +
+            '<span class="inv-qty"><span class="num">' + esc(item.stock) + '</span>' +
+            '<span class="unit">' + esc(item.unit || "") + '</span></span>' +
+          '</li>';
+        }).join("");
+      })();
       renderInv(
         document.getElementById("arrivalList"),
         document.getElementById("arrivalEmpty"),
