@@ -100,7 +100,9 @@
   }
   .pill .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
   .pill--lg{font-size:17px;padding:9px 16px;min-width:148px}
-  .pill--ok{background:linear-gradient(180deg,#f6dd96,#dfba63);color:#241703;box-shadow:0 2px 14px rgba(230,190,100,.28)}
+  .pill--scheduled{background:linear-gradient(180deg,#ffedb0,#f3c94f);color:#1d1200;border:1.5px solid #ffe9a0;box-shadow:0 3px 20px rgba(243,201,79,.5)}
+  .pill--scheduled .dot{background:#8a5c00}
+  .pill--ok{background:linear-gradient(180deg,#e9d9a4,#cdb26e);color:#2c1f05}
   .pill--ok .dot{background:#7a5410}
   .pill--busy{background:var(--busy-bg);color:var(--busy-ink);border:1.5px solid var(--busy-line)}
   .pill--busy .dot{background:#c08a6d}
@@ -186,12 +188,16 @@
     <h1>めぐの空き状況</h1>
     <div class="rule" aria-hidden="true"></div>
     <p class="updated">12月4日時点の予定です</p>
-    <p class="lead">夜（18時以降）に予定がある日は<strong>「予定あり」</strong>と表示しています。予定の内容は表示されません。</p>
+    <p class="lead"><strong>「出勤します」</strong>は、お店に出ることが決まっている日です。夜（18時以降）に予定がある日は<strong>「予定あり」</strong>と表示しています。予定の内容は表示されません。</p>
   </header>
 
   <section class="legend" aria-label="表示の見方">
     <h2>表示の見方</h2>
     <ul>
+      <li>
+        <span class="pill pill--lg pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
+        <span class="txt">お店に出る日です<span class="sub">出勤が決まっています</span></span>
+      </li>
       <li>
         <span class="pill pill--lg pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
         <span class="txt">夜の予定はありません<span class="sub">この日は出勤できます</span></span>
@@ -211,16 +217,16 @@
     <button type="button" id="btn-all" aria-pressed="true">すべて見る</button>
     <button type="button" id="btn-ok" aria-pressed="false">出勤できる日だけ</button>
   </div>
-  <p class="countline" id="countline">出勤できる日は <b>19日</b> あります（12月4日〜1月1日）</p>
+  <p class="countline" id="countline">出勤します <b>4日</b> ・ 出勤できます <b>15日</b> ・ 予定あり 4日 ・ 定休日・臨時休業 6日（全29日）</p>
 
   <ul class="days" id="days">
-    <li class="day is-today" data-status="ok">
+    <li class="day is-today" data-status="scheduled">
       <div class="date"><span class="d">12月4日（金）<span class="today-tag">今日</span></span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
     </li>
-    <li class="day" data-status="ok">
+    <li class="day" data-status="scheduled">
       <div class="date"><span class="d">12月5日（<span class="wd-sat">土</span>）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
     </li>
     <li class="day is-closed" data-status="closed">
       <div class="date"><span class="d">12月6日（<span class="wd-sun">日</span>）</span></div>
@@ -246,9 +252,9 @@
       <div class="date"><span class="d">12月11日（金）</span></div>
       <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
     </li>
-    <li class="day" data-status="ok">
+    <li class="day" data-status="scheduled">
       <div class="date"><span class="d">12月12日（<span class="wd-sat">土</span>）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
     </li>
     <li class="day is-closed" data-status="closed">
       <div class="date"><span class="d">12月13日（<span class="wd-sun">日</span>）</span></div>
@@ -266,9 +272,9 @@
       <div class="date"><span class="d">12月16日（水）</span></div>
       <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
     </li>
-    <li class="day" data-status="ok">
+    <li class="day" data-status="scheduled">
       <div class="date"><span class="d">12月17日（木）</span></div>
-      <span class="pill pill--ok"><span class="dot" aria-hidden="true"></span>出勤できます</span>
+      <span class="pill pill--scheduled"><span class="dot" aria-hidden="true"></span>出勤します</span>
     </li>
     <li class="day" data-status="ok">
       <div class="date"><span class="d">12月18日（金）</span></div>
@@ -346,13 +352,14 @@
     var items = Array.prototype.slice.call(document.querySelectorAll('#days .day'));
     var countline = document.getElementById('countline');
     var empty = document.getElementById('empty');
-    var TEXT_ALL = '出勤できる日は <b>19日</b> あります（12月4日〜1月1日）';
-    var TEXT_OK = '出勤できる日だけを表示しています（<b>19日</b>）';
+    var TEXT_ALL = '出勤します <b>4日</b> ・ 出勤できます <b>15日</b> ・ 予定あり 4日 ・ 定休日・臨時休業 6日（全29日）';
+    var TEXT_OK = '出勤します・出勤できますの日だけを表示しています（<b>19日</b>）';
 
     function setMode(onlyOk) {
       var visible = 0;
       items.forEach(function (li) {
-        var show = !onlyOk || li.getAttribute('data-status') === 'ok';
+        var st = li.getAttribute('data-status');
+        var show = !onlyOk || st === 'ok' || st === 'scheduled';
         li.style.display = show ? '' : 'none';
         if (show) visible++;
       });
