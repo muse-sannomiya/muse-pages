@@ -285,7 +285,17 @@
       .bottle-rows { margin-top: 8px; }
       .bottle-rows .info-row { font-size: 17px; }
       .remaining-big { font-size: 22px; font-weight: 700; }
+      .remaining-date { display: block; font-size: 15px; color: var(--text-faint); margin-top: 2px; }
       .remaining-none { color: var(--text-faint); font-size: 17px; }
+      .memo-none { color: var(--text-faint); font-size: 17px; }
+      .bottles-none {
+        color: var(--text-faint);
+        font-size: 17px;
+        background: var(--bg-soft);
+        border: 1px dashed var(--card-edge);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+      }
       .low-badge {
         display: inline-block;
         color: var(--red);
@@ -314,7 +324,7 @@
         <div class="brand-rule"></div>
         <h1 class="title">顧客・ボトル台帳</h1>
         <p class="readonly-note">見るだけ版です。記録はめぐが本番でつけています</p>
-        <p class="asof">2026年12月3日時点の内容です</p>
+        <p class="asof">2026年12月5日時点の内容です</p>
       </header>
 
       <!-- ======== 一覧 ======== -->
@@ -356,8 +366,9 @@
     </div>
 
     <script>
-      // 本番台帳の内容（2026-12-03時点）のコピー。見るだけ版のため編集機能はありません。
+      // 本番台帳の内容（2026-12-05時点、ミズナラ重複削除後）のコピー。見るだけ版のため編集機能はありません。
       // receiptName は領収書の宛名。未登録の方は null（本番で登録されたら次回更新で入ります）。
+      // remaining は最新残量（g）、remainingDate はその計測日。記録がない場合はどちらも null。
       var CUSTOMERS = [
         {
           id: 1,
@@ -366,9 +377,9 @@
           nickname: "のりくん",
           tantou: "めぐ",
           receiptName: null,
-          memo: "マッカラン／誕生日3月2日",
+          memo: "マッカラン、誕生日3月2日",
           bottles: [
-            { name: "ミズナラ", startDate: "2026-11-20", status: "キープ中", remaining: null }
+            { name: "ミズナラ", startDate: "2026-11-20", status: "キープ中", remaining: null, remainingDate: null }
           ]
         },
         {
@@ -378,9 +389,150 @@
           nickname: "秀ちゃん",
           tantou: "めぐ",
           receiptName: null,
-          memo: "忠孝（泡盛）／プリミティーボ（赤ワイン）",
+          memo: "忠孝（泡盛）、プリミティーボ（赤ワイン）",
           bottles: [
-            { name: "吉四六", startDate: "2026-11-13", status: "キープ中", remaining: null }
+            { name: "吉四六", startDate: "2026-11-13", status: "キープ中", remaining: null, remainingDate: null }
+          ]
+        },
+        {
+          id: 3,
+          name: "粟村　昌司",
+          furigana: "あわむら　まさし",
+          nickname: "まーくん",
+          tantou: "めぐ",
+          receiptName: null,
+          memo: "11月7日誕生日",
+          bottles: []
+        },
+        {
+          id: 4,
+          name: "石田　とおる",
+          furigana: "いしだ　とおる",
+          nickname: "とおるちゃん",
+          tantou: "まゆみさん",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-26", status: "キープ中", remaining: 1063, remainingDate: "2026-11-26" }
+          ]
+        },
+        {
+          id: 5,
+          name: "八代先生",
+          furigana: "やしろせんせい",
+          nickname: "BAZ",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-30", status: "キープ中", remaining: 1119, remainingDate: "2026-11-30" }
+          ]
+        },
+        {
+          id: 6,
+          name: "増本",
+          furigana: "ますもと",
+          nickname: "まっすー",
+          tantou: "もえ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-12-20", status: "キープ中", remaining: 991, remainingDate: "2026-12-20" }
+          ]
+        },
+        {
+          id: 7,
+          name: "古賀",
+          furigana: "こが",
+          nickname: "",
+          tantou: "もえ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-26", status: "キープ中", remaining: 1092, remainingDate: "2026-11-26" }
+          ]
+        },
+        {
+          id: 8,
+          name: "NAO",
+          furigana: "",
+          nickname: "NAO",
+          tantou: "ママ",
+          receiptName: "NAO",
+          memo: "",
+          bottles: []
+        },
+        {
+          id: 9,
+          name: "NAO",
+          furigana: "",
+          nickname: "NAO",
+          tantou: "ママ",
+          receiptName: "NAO",
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-28", status: "キープ中", remaining: 1099, remainingDate: "2026-11-28" }
+          ]
+        },
+        {
+          id: 10,
+          name: "清水",
+          furigana: "",
+          nickname: "",
+          tantou: "もえ",
+          receiptName: "清水",
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-12-04", status: "キープ中", remaining: 680, remainingDate: "2026-12-04" }
+          ]
+        },
+        {
+          id: 11,
+          name: "平山",
+          furigana: "",
+          nickname: "",
+          tantou: "あやか",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-28", status: "キープ中", remaining: 1053, remainingDate: "2026-11-28" }
+          ]
+        },
+        {
+          id: 12,
+          name: "福田",
+          furigana: "",
+          nickname: "ふくちゃん",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-20", status: "キープ中", remaining: null, remainingDate: null }
+          ]
+        },
+        {
+          id: 13,
+          name: "新改",
+          furigana: "しんかい",
+          nickname: "しんちゃん",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-20", status: "キープ中", remaining: null, remainingDate: null }
+          ]
+        },
+        {
+          id: 14,
+          name: "竹下",
+          furigana: "",
+          nickname: "",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "ミズナラ", startDate: "2026-11-26", status: "キープ中", remaining: null, remainingDate: null },
+            { name: "いいちこ", startDate: "2026-12-01", status: "キープ中", remaining: null, remainingDate: null }
           ]
         }
       ];
@@ -457,16 +609,19 @@
         listEl.innerHTML = shown.map(function (c) {
           var bottleNames = c.bottles.map(function (b) { return esc(b.name); }).join("、");
           var low = anyLow(c) ? ' <span class="low-inline">残りわずか</span>' : "";
+          var bottlesHtml = c.bottles.length
+            ? '<span class="card-bottles">ボトル：<b>' + bottleNames + '</b>' + low + '</span>'
+            : '<span class="card-bottles">ボトル：なし</span>';
           return '<li><button type="button" class="customer-card" data-id="' + c.id + '">' +
             '<span class="card-arrow" aria-hidden="true">›</span>' +
             '<span class="card-top">' +
               '<span class="card-name">' + esc(c.name) + '</span>' +
               (c.nickname ? '<span class="card-nick">（' + esc(c.nickname) + '）</span>' : "") +
             '</span>' +
-            '<span class="card-furigana">' + esc(c.furigana) + '</span>' +
+            (c.furigana ? '<span class="card-furigana">' + esc(c.furigana) + '</span>' : "") +
             '<span class="card-meta">' +
               '<span class="badge-tantou">担当：' + esc(c.tantou) + '</span>' +
-              '<span class="card-bottles">ボトル：<b>' + bottleNames + '</b>' + low + '</span>' +
+              bottlesHtml +
             '</span>' +
             receiptCardHtml(c) +
           '</button></li>';
@@ -485,6 +640,9 @@
         }
         var html = '<span class="remaining-big">' + bottle.remaining + 'g</span>';
         if (isLow(bottle)) html += '<span class="low-badge">残りわずか</span>';
+        if (bottle.remainingDate) {
+          html += '<span class="remaining-date">' + formatDate(bottle.remainingDate) + ' 時点</span>';
+        }
         return html;
       }
 
@@ -494,7 +652,7 @@
           if (CUSTOMERS[i].id === id) c = CUSTOMERS[i];
         }
         if (!c) return;
-        var bottlesHtml = c.bottles.map(function (b) {
+        var bottlesHtml = c.bottles.length ? c.bottles.map(function (b) {
           return '<div class="bottle-card">' +
             '<div class="bottle-top">' +
               '<span class="bottle-name">' + esc(b.name) + '</span>' +
@@ -505,20 +663,23 @@
               '<div class="info-row"><span class="k">残量</span><span>' + remainingHtml(b) + '</span></div>' +
             '</div>' +
           '</div>';
-        }).join("");
+        }).join("") : '<div class="bottles-none">キープボトルはありません</div>';
+        var memoHtml = c.memo && String(c.memo).trim()
+          ? '<div class="memo-box">' + esc(c.memo) + '</div>'
+          : '<div class="memo-box"><span class="memo-none">メモなし</span></div>';
         detailBody.innerHTML =
           '<div class="detail-head">' +
             '<p class="detail-name">' + esc(c.name) +
               (c.nickname ? ' <span class="nick">（' + esc(c.nickname) + '）</span>' : "") +
             '</p>' +
-            '<p class="detail-furigana">' + esc(c.furigana) + '</p>' +
+            (c.furigana ? '<p class="detail-furigana">' + esc(c.furigana) + '</p>' : "") +
             '<div class="info-row" style="margin-top:10px;"><span class="k">担当</span><span>' + esc(c.tantou) + '</span></div>' +
           '</div>' +
           '<section class="block"><h2>領収書の宛名</h2>' +
             receiptDetailHtml(c) +
           '</section>' +
           '<section class="block"><h2>メモ</h2>' +
-            '<div class="memo-box">' + esc(c.memo) + '</div>' +
+            memoHtml +
           '</section>' +
           '<section class="block"><h2>キープボトル</h2>' + bottlesHtml + '</section>';
         listView.hidden = true;
