@@ -87,6 +87,42 @@ z-index: 20;
 padding: 14px 0 10px;
 background: linear-gradient(180deg, rgba(5,7,15,0.97) 78%, rgba(5,7,15,0));
 }
+/* ---------- タブ（全部／カラオケ／ゲーム） ---------- */
+.tabs {
+display: flex;
+gap: 10px;
+margin-bottom: 12px;
+}
+.tab-btn {
+flex: 1 1 0;
+min-height: 62px;
+padding: 10px 6px;
+border: 2px solid var(--gold-deep);
+border-radius: var(--radius);
+background: #0e1732;
+color: var(--ink-dim);
+font: inherit;
+font-size: 21px;
+font-weight: 900;
+letter-spacing: 0.06em;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+}
+.tab-btn:active { background: #1c2a52;}
+.tab-btn.active {
+background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+border-color: var(--gold-bright);
+color: #1a1405;
+}
+.tab-btn .tab-sub {
+display: block;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 0;
+margin-top: 1px;
+}
+.tab-btn.active .tab-sub { color: #4a3a08;}
+
 .searchbox {
 display: flex;
 align-items: center;
@@ -413,6 +449,11 @@ h1 { font-size: 21px;}
 </header>
 
 <div class="searchbar">
+<div class="tabs" role="group" aria-label="カラオケとゲームの切り替え">
+<button type="button" class="tab-btn active" data-tab="all" aria-pressed="true">全部</button>
+<button type="button" class="tab-btn" data-tab="karaoke" aria-pressed="false">カラオケ</button>
+<button type="button" class="tab-btn" data-tab="game" aria-pressed="false">ゲーム</button>
+</div>
 <div class="searchbox">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 <circle cx="10.5" cy="10.5" r="7" stroke="#d9b45b" stroke-width="2.4"/>
@@ -4227,16 +4268,27 @@ cardsEl.appendChild(card);
 });
 
 emptyEl.classList.toggle("show", list.length === 0);
-countEl.innerHTML = "全 <b>" + SONGS.length + "</b> 件" +
-(list.length!== SONGS.length? " ・ " + list.length + " 件ヒット": "");
+countEl.innerHTML = "全 <b>" + tabTotal + "</b> 件" +
+(list.length!== tabTotal? " ・ " + list.length + " 件ヒット": "");
+}
+
+var activeTab = "all";
+var tabTotal = SONGS.length;
+
+function tabMatch(song) {
+if (activeTab === "game") return song.cat === "ゲーム";
+if (activeTab === "karaoke") return song.cat !== "ゲーム";
+return true;
 }
 
 function applySearch() {
 var q = searchEl.value.trim().toLowerCase();
 clearBtn.classList.toggle("show", q.length > 0);
-if (!q) { render(SONGS); return;}
+var base = SONGS.filter(tabMatch);
+tabTotal = base.length;
+if (!q) { render(base); return;}
 var terms = q.split(/\s+/);
-var hit = SONGS.filter(function (song) {
+var hit = base.filter(function (song) {
 var g = GUIDE[song.title] || {};
 var flowText = (g.flow || []).map(function (s) { return (s.p || "") + " " + s.t;}).join(" ");
 var parodyText = "";
@@ -4263,6 +4315,19 @@ clearBtn.addEventListener("click", function () {
 searchEl.value = "";
 applySearch();
 searchEl.focus();
+});
+
+var tabBtns = document.querySelectorAll(".tab-btn");
+tabBtns.forEach(function (btn) {
+btn.addEventListener("click", function () {
+activeTab = btn.getAttribute("data-tab");
+tabBtns.forEach(function (b) {
+var on = b === btn;
+b.classList.toggle("active", on);
+b.setAttribute("aria-pressed", on? "true": "false");
+});
+applySearch();
+});
 });
 
 render(SONGS);
