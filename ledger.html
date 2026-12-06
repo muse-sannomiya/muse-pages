@@ -324,7 +324,7 @@
         <div class="brand-rule"></div>
         <h1 class="title">顧客・ボトル台帳</h1>
         <p class="readonly-note">見るだけ版です。記録はめぐが本番でつけています</p>
-        <p class="asof">2026年12月5日時点の内容です</p>
+        <p class="asof">2026年12月6日時点の内容です</p>
       </header>
 
       <!-- ======== 一覧 ======== -->
@@ -366,7 +366,7 @@
     </div>
 
     <script>
-      // 本番台帳の内容（2026-12-05時点、ミズナラ重複削除後）のコピー。見るだけ版のため編集機能はありません。
+      // 本番台帳の内容（2026-12-06時点）のコピー。見るだけ版のため編集機能はありません。
       // receiptName は領収書の宛名。未登録の方は null（本番で登録されたら次回更新で入ります）。
       // remaining は最新残量（g）、remainingDate はその計測日。記録がない場合はどちらも null。
       var CUSTOMERS = [
@@ -379,19 +379,19 @@
           receiptName: null,
           memo: "マッカラン、誕生日3月2日",
           bottles: [
-            { name: "ミズナラ", startDate: "2026-11-20", status: "キープ中", remaining: null, remainingDate: null }
+            { name: "ミズナラ", startDate: "2026-11-20", status: "キープ中", remaining: 955, remainingDate: "2026-11-20" }
           ]
         },
         {
           id: 2,
           name: "篠原　秀典",
-          furigana: "しのはら　しゅうてん",
-          nickname: "秀ちゃん",
+          furigana: "",
+          nickname: "トリオザJC",
           tantou: "めぐ",
           receiptName: null,
           memo: "忠孝（泡盛）、プリミティーボ（赤ワイン）",
           bottles: [
-            { name: "吉四六", startDate: "2026-11-13", status: "キープ中", remaining: null, remainingDate: null }
+            { name: "シーバスリーガル", startDate: "2026-11-13", status: "キープ中", remaining: 1180, remainingDate: "2026-11-13" }
           ]
         },
         {
@@ -402,7 +402,9 @@
           tantou: "めぐ",
           receiptName: null,
           memo: "11月7日誕生日",
-          bottles: []
+          bottles: [
+            { name: "白州", startDate: "2026-11-30", status: "キープ中", remaining: 1199, remainingDate: "2026-11-30" }
+          ]
         },
         {
           id: 4,
@@ -532,7 +534,187 @@
           memo: "",
           bottles: [
             { name: "ミズナラ", startDate: "2026-11-26", status: "キープ中", remaining: null, remainingDate: null },
-            { name: "いいちこ", startDate: "2026-12-01", status: "キープ中", remaining: null, remainingDate: null }
+            { name: "いいちこ", startDate: "2026-12-01", status: "キープ中", remaining: 762, remainingDate: "2026-11-30" }
+          ]
+        },
+        {
+          id: 15,
+          name: "柴田",
+          furigana: "しばた",
+          nickname: "大ちゃん",
+          tantou: "かおる",
+          receiptName: "（株）柴田工務店",
+          memo: "",
+          bottles: [
+            { name: "吉四六", startDate: "2026-12-05", status: "キープ中", remaining: 1145, remainingDate: "2026-12-05" }
+          ]
+        },
+        {
+          id: 16,
+          name: "下市",
+          furigana: "",
+          nickname: "芦屋の大介さん",
+          tantou: "ママ",
+          receiptName: "日光紙器（株）",
+          memo: "",
+          bottles: [
+            { name: "吉四六", startDate: "2026-11-26", status: "キープ中", remaining: 1129, remainingDate: "2026-11-26" }
+          ]
+        },
+        {
+          id: 17,
+          name: "五味",
+          furigana: "",
+          nickname: "ごみちゃん",
+          tantou: "めぐ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "吉四六", startDate: "2026-11-18", status: "キープ中", remaining: 829, remainingDate: "2026-11-18" }
+          ]
+        },
+        {
+          id: 18,
+          name: "吉田",
+          furigana: "かっちゃん",
+          nickname: "まーくん",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "吉四六", startDate: "2026-11-21", status: "キープ中", remaining: 1016, remainingDate: "2026-12-05" }
+          ]
+        },
+        {
+          id: 19,
+          name: "幾野",
+          furigana: "みずちゃん",
+          nickname: "石原軍団",
+          tantou: "かおる",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "吉四六", startDate: "2026-11-21", status: "キープ中", remaining: 937, remainingDate: "2026-11-21" }
+          ]
+        },
+        {
+          id: 20,
+          name: "北田",
+          furigana: "",
+          nickname: "",
+          tantou: "なおこママ",
+          receiptName: "北田",
+          memo: "税理士さん",
+          bottles: [
+            { name: "バラン17", startDate: "2026-12-02", status: "キープ中", remaining: 1099, remainingDate: "2026-12-02" }
+          ]
+        },
+        {
+          id: 21,
+          name: "小林",
+          furigana: "",
+          nickname: "RYOさん",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "バラン17", startDate: "2026-11-30", status: "キープ中", remaining: 1059, remainingDate: "2026-11-30" }
+          ]
+        },
+        {
+          id: 22,
+          name: "満石",
+          furigana: "みついし",
+          nickname: "NBK",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "いいちこ", startDate: "2026-11-28", status: "キープ中", remaining: 1239, remainingDate: "2026-11-28" }
+          ]
+        },
+        {
+          id: 23,
+          name: "山下",
+          furigana: "",
+          nickname: "ヴィンツェンツォひろし",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "魔王", startDate: "2026-11-20", status: "キープ中", remaining: 1090, remainingDate: "2026-11-20" }
+          ]
+        },
+        {
+          id: 24,
+          name: "村木",
+          furigana: "",
+          nickname: "むっちーさん",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "オールドパー", startDate: "2026-11-20", status: "キープ中", remaining: 960, remainingDate: "2026-11-20" }
+          ]
+        },
+        {
+          id: 25,
+          name: "坂野",
+          furigana: "",
+          nickname: "",
+          tantou: "かおる",
+          receiptName: null,
+          memo: "能勢ソーダ",
+          bottles: [
+            { name: "ジャックダニエル", startDate: "2026-11-21", status: "キープ中", remaining: 875, remainingDate: "2026-11-21" }
+          ]
+        },
+        {
+          id: 26,
+          name: "高木",
+          furigana: "",
+          nickname: "のんのん",
+          tantou: "ママ",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "赤兎馬", startDate: "2026-11-20", status: "キープ中", remaining: 778, remainingDate: "2026-11-20" }
+          ]
+        },
+        {
+          id: 27,
+          name: "福村",
+          furigana: "ふくむら",
+          nickname: "",
+          tantou: "ママ",
+          receiptName: "（株）福村鉄工所",
+          memo: "",
+          bottles: [
+            { name: "山崎", startDate: "2026-11-27", status: "キープ中", remaining: 1036, remainingDate: "2026-11-27" }
+          ]
+        },
+        {
+          id: 28,
+          name: "濱田",
+          furigana: "",
+          nickname: "濱田社長",
+          tantou: "みほ あやか",
+          receiptName: null,
+          memo: "",
+          bottles: [
+            { name: "山崎", startDate: "2026-12-05", status: "キープ中", remaining: 1162, remainingDate: "2026-12-05" }
+          ]
+        },
+        {
+          id: 29,
+          name: "藤本",
+          furigana: "",
+          nickname: "",
+          tantou: "かおる",
+          receiptName: null,
+          memo: "能勢ソーダ",
+          bottles: [
+            { name: "山崎", startDate: "2026-12-05", status: "キープ中", remaining: null, remainingDate: null }
           ]
         }
       ];
