@@ -1065,6 +1065,38 @@ lines: [
 }
 ]
 }
+},
+{
+title: "点数予告バトル",
+artist: "カラオケゲーム",
+cat: "ゲーム",
+noYt: true,
+ainote: [
+{ timing: "宣言", text: "曲の半分が終わる前に、歌っている本人が自分の最終点数を宣言する（宣言後は変更不可）" },
+{ timing: "判定", text: "採点結果と宣言が完全一致したら的中" },
+{ timing: "一番悔しいのは", text: "1点ズレ" }
+],
+points: [
+"上手い人ほど点数が安定してて外すと痛く、初心者でも偶然当たるから全員にチャンスがある",
+"お金は絡めず「的中したら1杯サービス」くらいが安全で盛り上がる",
+"3〜5人がおすすめ"
+]
+},
+{
+title: "チーム戦（伸びた点数で競う）",
+artist: "カラオケゲーム",
+cat: "ゲーム",
+noYt: true,
+ainote: [
+{ timing: "チーム分け", text: "2〜4人のチームに分ける（上手い人と初心者を混ぜる、くじ引きがおすすめ）" },
+{ timing: "競い方", text: "合計点ではなく「前回の自分から伸びた点数」の合計で競う" }
+],
+points: [
+"実力差があっても全員本気になる",
+"手拍子や合いの手が上手なチームに「応援ポイント」を付けるのもあり",
+"相手チームが歌う曲を選ぶ「選曲チャレンジ」も盛り上がる",
+"ルールは歌い始める前に決めておくこと"
+]
 }
 ];
 
@@ -1093,9 +1125,11 @@ return song.title + " " + song.artist + " 合いの手";
 function sectionHTML(song) {
 var html = "";
 
+if (!song.noYt) {
 var ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ytQuery(song));
 html += '<a class="yt-btn" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer">' +
 '<span class="yt-play" aria-hidden="true">▶</span>音で確認（YouTube）</a>';
+}
 
 if (song.ainote && song.ainote.length) {
 html += '<div class="section"><h3 class="section-title">合いの手<span class="st-sub">目印の歌詞 → 入れる合いの手</span></h3><ul class="ainote-list">';
