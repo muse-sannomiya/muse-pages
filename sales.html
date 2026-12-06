@@ -339,7 +339,7 @@
         <div class="mark">MUSE</div>
         <div class="page-title">売上</div>
         <div class="rule"></div>
-        <p class="note">見るだけ版です。記録は締めアプリでつけています。<br />2026年12月5日時点の内容です。</p>
+        <p class="note">見るだけ版です。記録は締めアプリでつけています。<br />2026年12月6日時点の内容です。</p>
       </header>
 
       <section id="content" aria-live="polite"></section>
@@ -370,12 +370,18 @@
       */
       var SALES_DAYS = [
         {
+          date: "2026-12-05", total: 93215, cash: 43000, card: 50215, other: 0, slips: 4, closedBy: null,
+          payouts: []
+        },
+        {
           date: "2026-12-04", total: 109504, cash: 34000, card: 75504, other: 0, slips: 4, closedBy: null,
           payouts: []
         },
         {
           date: "2026-12-03", total: 32760, cash: 25500, card: 7260, other: 0, slips: 4, closedBy: null,
-          payouts: []
+          payouts: [
+            { name: "支出", category: "", amount: 16000, paid: null }
+          ]
         },
         {
           date: "2026-12-02", total: 82610, cash: 33000, card: 49610, other: 0, slips: 3, closedBy: null,
@@ -540,9 +546,14 @@
           payouts.forEach(function (p) {
             var row = el("div", "row");
             var who = el("span", "who");
-            who.appendChild(document.createTextNode(p.name + " "));
-            who.appendChild(el("span", "cat", "（" + p.category + "）"));
-            who.appendChild(el("span", p.paid ? "paid" : "unpaid", p.paid ? "支払済み" : "未払い"));
+            who.appendChild(document.createTextNode(p.name));
+            if (p.category) {
+              who.appendChild(document.createTextNode(" "));
+              who.appendChild(el("span", "cat", "（" + p.category + "）"));
+            }
+            if (p.paid === true || p.paid === false) {
+              who.appendChild(el("span", p.paid ? "paid" : "unpaid", p.paid ? "支払済み" : "未払い"));
+            }
             row.appendChild(who);
             row.appendChild(el("span", "amount", yen(p.amount)));
             po.appendChild(row);
