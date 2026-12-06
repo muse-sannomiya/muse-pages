@@ -287,6 +287,31 @@ color: var(--gold-bright);
 text-align: center;
 }
 
+/* ---------- 歌詞カード画像 ---------- */
+.lyrics-card {
+display: block;
+margin-top: 18px;
+text-decoration: none;
+-webkit-tap-highlight-color: transparent;
+}
+.lyrics-card img {
+display: block;
+width: 100%;
+height: auto;
+border: 2px solid var(--gold-deep);
+border-radius: 10px;
+background: #fff;
+}
+.lyrics-card:active img { border-color: var(--gold-bright);}
+.lyrics-card-cap {
+display: block;
+margin-top: 8px;
+font-size: 17px;
+font-weight: 700;
+color: var(--gold-bright);
+text-align: center;
+}
+
 .empty {
 display: none;
 text-align: center;
@@ -417,6 +442,7 @@ placeholder="曲名・コール・歌手名で検索" aria-label="曲名・コ�
 - points: 盛り上げポイント [ "…"]
 - note: 裏話・ネタ（1文）
 - parody: 替え歌 { title, warning, verses: [{ head, lines: ["…"]}], closing}
+- lyricsCard: 歌詞カード画像の絶対URL（あれば）。カードを開くと歌詞欄の下に表示され、タップで別タブに拡大表示される
 表示用の「ひとこと・流れ・コツ」は下の GUIDE（title がキー）に分けてある。
 ========================================================= */
 var SONGS = [
@@ -425,6 +451,7 @@ title: "津軽海峡・冬景色",
 artist: "石川さゆり",
 ainote: [],
 points: [],
+lyricsCard: "https://muse-sannomiya.github.io/muse-pages/lyrics/yogaru-kaikyo-lyrics-card.png",
 parody: {
 title: "よがる海峡 濡れ景色",
 warning: "※18禁・超下ネタです。苦手な方はご遠慮ください",
@@ -1646,6 +1673,7 @@ points: [
 title: "ハゲのメモリー",
 artist: "松崎しげる",
 cat: "替え歌",
+lyricsCard: "https://muse-sannomiya.github.io/muse-pages/lyrics/hage-no-memory-lyrics-card.png",
 ainote: [],
 points: [
 "代表曲「愛のメモリー」の替え歌を、松崎しげる本人が全力で歌い上げるネタ曲",
@@ -1688,6 +1716,7 @@ lines: [
 title: "記憶が飛んだ日",
 artist: "おばにゃんず",
 cat: "替え歌",
+lyricsCard: "https://muse-sannomiya.github.io/muse-pages/lyrics/kioku-ga-tonda-hi-lyrics-card.png",
 ainote: [],
 points: [
 "渡辺真知子「かもめが翔んだ日」の替え歌。主婦あるあるシリーズで、YouTubeで141万再生",
@@ -3272,6 +3301,12 @@ if (song.cat === "デュエット曲") return song.title + " " + song.artist + "
 return song.title + " " + song.artist + " 合いの手";
 }
 
+function lyricsCardHTML(song) {
+return '<a class="lyrics-card" href="' + esc(song.lyricsCard) + '" target="_blank" rel="noopener noreferrer">' +
+'<img src="' + esc(song.lyricsCard) + '" alt="歌詞カード：' + esc(song.title) + '" loading="lazy" />' +
+'<span class="lyrics-card-cap">歌詞カード（タップで拡大）</span></a>';
+}
+
 function sectionHTML(song) {
 var html = "";
 var g = GUIDE[song.title] || {};
@@ -3310,7 +3345,13 @@ v.lines.map(esc).join("\n") + "</p></div>";
 });
 html += "</div>";
 if (p.closing) html += '<p class="closing">' + esc(p.closing) + "</p>";
+if (song.lyricsCard) html += lyricsCardHTML(song);
 html += "</div>";
+}
+
+if (song.lyricsCard && !song.parody) {
+html += '<div class="section"><h3 class="section-title">歌詞カード</h3>' +
+lyricsCardHTML(song) + "</div>";
 }
 
 if (g.tips) {
