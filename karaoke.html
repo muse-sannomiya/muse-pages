@@ -196,6 +196,27 @@ transition: transform 0.25s ease;
 .card-body { display: none; padding: 4px 18px 22px;}
 .card.open>.card-body { display: block; }
 
+.yt-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin-top: 14px;
+padding: 16px 18px;
+min-height: 60px;
+background: linear-gradient(180deg, #16224a, #101a38);
+border: 2px solid var(--gold-deep);
+border-radius: var(--radius);
+color: var(--gold-bright);
+font-size: 20px;
+font-weight: 900;
+letter-spacing: 0.04em;
+text-decoration: none;
+-webkit-tap-highlight-color: transparent;
+}
+.yt-btn:active { background: #1c2a52; border-color: var(--gold-bright);}
+.yt-btn .yt-play { font-size: 22px; line-height: 1;}
+
 .section { margin-top: 18px;}
 .section:first-child { margin-top: 6px;}
 .section-title {
@@ -744,8 +765,19 @@ return String(s)
 .replace(/"/g, "&quot;");
 }
 
+function ytQuery(song) {
+if (song.parody) return "津軽海峡冬景色 替え歌";
+if (song.cat === "シャンパンコール") return song.title + " シャンパンコール";
+if (song.cat === "飲みコール") return song.title + " コール";
+return song.title + " " + song.artist + " 合いの手";
+}
+
 function sectionHTML(song) {
 var html = "";
+
+var ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ytQuery(song));
+html += '<a class="yt-btn" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer">' +
+'<span class="yt-play" aria-hidden="true">▶</span>音で確認（YouTube）</a>';
 
 if (song.ainote && song.ainote.length) {
 html += '<div class="section"><h3 class="section-title">合いの手</h3><ul class="ainote-list">';
