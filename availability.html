@@ -187,7 +187,7 @@
     <p class="brand">MUSE</p>
     <h1>めぐの空き状況</h1>
     <div class="rule" aria-hidden="true"></div>
-    <p class="updated">12月5日時点の予定です</p>
+    <p class="updated">12月6日時点の予定です</p>
     <p class="lead"><strong>「出勤します」</strong>は、お店に出ることが決まっている日です。夜（18時以降）に予定がある日は<strong>「予定あり」</strong>と表示しています。予定の内容は表示されません。</p>
   </header>
 
@@ -217,15 +217,11 @@
     <button type="button" id="btn-all" aria-pressed="true">すべて見る</button>
     <button type="button" id="btn-ok" aria-pressed="false">出勤できる日だけ</button>
   </div>
-  <p class="countline" id="countline">出勤します <b>3日</b> ・ 出勤できます <b>15日</b> ・ 予定あり 5日 ・ 定休日・臨時休業 7日（全30日）</p>
+  <p class="countline" id="countline">出勤します <b>2日</b> ・ 出勤できます <b>16日</b> ・ 予定あり 5日 ・ 定休日・臨時休業 7日（全30日）</p>
 
   <ul class="days" id="days">
-    <li class="day is-today" data-status="scheduled">
-      <div class="date"><span class="d">12月5日（<span class="wd-sat">土</span>）<span class="today-tag">今日</span></span></div>
-      <span class="pill pill--scheduled"><span class="mark" aria-hidden="true">●</span>出勤します</span>
-    </li>
-    <li class="day is-closed" data-status="closed">
-      <div class="date"><span class="d">12月6日（<span class="wd-sun">日</span>）</span></div>
+    <li class="day is-closed is-today" data-status="closed">
+      <div class="date"><span class="d">12月6日（<span class="wd-sun">日</span>）<span class="today-tag">今日</span></span></div>
       <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>定休日</span>
     </li>
     <li class="day" data-status="busy">
@@ -340,12 +336,16 @@
       <div class="date"><span class="d">1月3日（<span class="wd-sun">日</span>）</span></div>
       <span class="pill pill--closed"><span class="dot" aria-hidden="true"></span>定休日</span>
     </li>
+    <li class="day" data-status="ok">
+      <div class="date"><span class="d">1月4日（月）</span></div>
+      <span class="pill pill--ok"><span class="mark" aria-hidden="true">○</span>出勤できます</span>
+    </li>
   </ul>
   <p class="empty" id="empty">表示する日がありません</p>
 
   <footer>
     <p class="note">詳しいことは、めぐに聞いてください</p>
-    <p class="period">表示期間：2026年12月5日〜2027年1月3日（全30日）</p>
+    <p class="period">表示期間：2026年12月6日〜2027年1月4日（全30日）</p>
   </footer>
 
 </div>
@@ -356,7 +356,7 @@
     var items = Array.prototype.slice.call(document.querySelectorAll('#days .day'));
     var countline = document.getElementById('countline');
     var empty = document.getElementById('empty');
-    var TEXT_ALL = '出勤します <b>3日</b> ・ 出勤できます <b>15日</b> ・ 予定あり 5日 ・ 定休日・臨時休業 7日（全30日）';
+    var TEXT_ALL = '出勤します <b>2日</b> ・ 出勤できます <b>16日</b> ・ 予定あり 5日 ・ 定休日・臨時休業 7日（全30日）';
     var TEXT_OK = '出勤します・出勤できますの日だけを表示しています（<b>18日</b>）';
 
     function setMode(onlyOk) {
