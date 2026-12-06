@@ -299,7 +299,7 @@ h1 { font-size: 21px;}
 <header>
 <p class="brand">MUSE</p>
 <h1>カラオケ 合いの手まとめ</h1>
-<p class="lead">曲名・歌手名で探して、タップで開く</p>
+<p class="lead">曲名・コール名・歌手名で探して、タップで開く</p>
 <div class="rule"></div>
 </header>
 
@@ -310,7 +310,7 @@ h1 { font-size: 21px;}
 <line x1="16" y1="16" x2="22" y2="22" stroke="#d9b45b" stroke-width="2.4" stroke-linecap="round"/>
 </svg>
 <input id="search" type="search" inputmode="search" autocomplete="off"
-placeholder="曲名・歌手名で検索" aria-label="曲名・歌手名で検索" />
+placeholder="曲名・コール・歌手名で検索" aria-label="曲名・コール・歌手名で検索" />
 <button id="clearBtn" type="button" aria-label="検索をクリア">×</button>
 </div>
 <p class="count" id="count"></p>
@@ -328,9 +328,11 @@ placeholder="曲名・歌手名で検索" aria-label="曲名・歌手名で検�
 /* =========================================================
 曲データ：1曲 = 1オブジェクト。追加はここに足すだけ。
 - title: 曲名
-- artist: 歌手名
+- artist: 歌手名（コール類はカテゴリ名）
+- cat: カテゴリバッジ（"飲みコール" / "シャンパンコール" / "ネタ曲"）
 - ainote: 合いの手 [{ timing: "入れる場所", text: "合いの手"}]
 - points: 盛り上げポイント [ "…"]
+- note: 裏話・ネタ（1文）
 - parody: 替え歌 { title, warning, verses: [{ head, lines: ["…"]}], closing}
 ========================================================= */
 var SONGS = [
@@ -541,6 +543,190 @@ ainote: [
 { timing: "「バーニラ バニラ バーニラ」の後", text: "「求人！」と叫ぶ鉄板ネタ" }
 ],
 points: []
+},
+{
+title: "ちょっといいとこ見てみたい",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "飲んでほしい人の名前を入れて", text: "「○○の〜ちょっといいとこ見てみたい〜」" },
+{ timing: "手拍子", text: "大きく3つ・小さく3つ・おまけに3つ手拍子" },
+{ timing: "締め", text: "「それイッキ！イッキ！イッキ！」飲み終わるまで続ける" }
+],
+points: [
+"飲みコールの鉄板"
+]
+},
+{
+title: "ご馳走様が聞こえない",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "飲み終わった後に", text: "「ご馳走様が〜聞こえない〜！それイッキ！イッキ！」" },
+{ timing: "続けて", text: "「ご馳走様が〜可愛くない！」バージョンもあり" }
+],
+points: [
+"2つ続けて使うと盛り上がる"
+]
+},
+{
+title: "なんで持ってんの？",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "グラスを持っている人へ", text: "「な〜んで持ってんの？どうして持ってんの？飲み足りないから持ってんの！」" },
+{ timing: "続けて", text: "「はいドドスコスコスコ、ドドスコスコスコ、ドドスコスコスコ、おいしいわい！」" }
+],
+points: [
+"楽しんごのネタが元"
+]
+},
+{
+title: "ヨイショ",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "感謝を込めて", text: "「今日のお酒が飲めるのは○○さんのおかげです！○○さん、ありがとー！」" },
+{ timing: "締め", text: "「それイッキイッキ…！」" }
+],
+points: [
+"感謝を込めるので上司・目上の人にも使える"
+]
+},
+{
+title: "森のくまさん飲ませ歌",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "「森のくまさん」のメロディで復唱しながら", text: "♪ある日（ある日）○○は（○○は）お酒を（お酒を）飲みたいとー（飲みたいとー）と繰り返す" },
+{ timing: "締め", text: "「それそれ、いっきっきーのきー」" }
+],
+points: []
+},
+{
+title: "リンダリンダ→ビンダビンダ",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "「リンダリンダ」のメロディで", text: "「ビンだビンだ（瓶だ瓶だ）ー」と連呼" }
+],
+points: [
+"ビール瓶を飲む時に"
+]
+},
+{
+title: "サンバコール",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "みんなで", text: "「サンバ！サンバ！ブラジルサンバ」" }
+],
+points: [
+"20年以上前からある定番で、年代問わず盛り上がる"
+]
+},
+{
+title: "ぐいぐいよし来い",
+artist: "飲みコール",
+cat: "飲みコール",
+ainote: [
+{ timing: "繰り返し", text: "「グイ！グイ！グイグイよし来い！」" }
+],
+points: [
+"ホストの飲みコール"
+]
+},
+{
+title: "もっとちょうだい",
+artist: "シャンパンコール",
+cat: "シャンパンコール",
+ainote: [
+{ timing: "復唱で", text: "「もっとちょうだい（もっとちょうだい）」" },
+{ timing: "続けて", text: "「姫の！愛を！もっとちょうだい！」" }
+],
+points: [
+"ホストの定番シャンコ"
+]
+},
+{
+title: "いい感じ",
+artist: "シャンパンコール",
+cat: "シャンパンコール",
+ainote: [
+{ timing: "みんなで", text: "「いい感じ いい感じ、姫のトキメキいい感じ」" }
+],
+points: [
+"シンプルでどの場面でも使える"
+]
+},
+{
+title: "バースデコール",
+artist: "シャンパンコール",
+cat: "シャンパンコール",
+ainote: [
+{ timing: "誕生日に", text: "「バースデ バースデー バババババースデー！」" }
+],
+points: [
+"誕生日専用"
+]
+},
+{
+title: "さんさん にーにー いちいち",
+artist: "シャンパンコール",
+cat: "シャンパンコール",
+ainote: [
+{ timing: "シャンパンを開ける前", text: "「さんさん、にーにー、いちいち…」とカウントダウン" }
+],
+points: [
+"開いた瞬間に歓声を"
+]
+},
+{
+title: "なんとなんと",
+artist: "シャンパンコール",
+cat: "シャンパンコール",
+ainote: [
+{ timing: "高いボトルが届いた時", text: "「なんとなんと、本日の主役〜！」" },
+{ timing: "周りは", text: "「よいしょ〜！」と返す" }
+],
+points: [
+"始まりの煽り"
+]
+},
+{
+title: "雪國",
+artist: "吉幾三",
+cat: "ネタ曲",
+ainote: [],
+points: [],
+note: "歌い出し「好きよ あなた」は、元々は宴会の席の即興ソングで下ネタ歌詞「だめよそこは」だった、という有名なエピソードがある"
+},
+{
+title: "お願いマッスル",
+artist: "アニメ「ダンベル何キロ持てる？」OP",
+cat: "ネタ曲",
+ainote: [
+{ timing: "合いの手は全部ボディビルの掛け声", text: "「サイドチェストー！」「キレてるよ！」「腹筋6LDKかい！」「大胸筋が歩いてる！」" }
+],
+points: [
+"知らない人でも笑える"
+]
+},
+{
+title: "星降る街角",
+artist: "敏いとうとハッピー＆ブルー",
+cat: "ネタ曲",
+ainote: [],
+points: [],
+note: "昭和のムード歌謡で、合いの手が入る曲として名前が挙がる定番"
+},
+{
+title: "きよしのズンドコ節",
+artist: "氷川きよし",
+cat: "ネタ曲",
+ainote: [],
+points: [],
+note: "合いの手を入れる場面が多い曲。会場全体で声がそろう"
 }
 ];
 
@@ -577,6 +763,11 @@ song.points.forEach(function (p) { html += "<li>" + esc(p) + "</li>";});
 html += "</ul></div>";
 }
 
+if (song.note) {
+html += '<div class="section"><h3 class="section-title">裏話・ネタ</h3><ul class="points"><li>' +
+esc(song.note) + "</li></ul></div>";
+}
+
 if (song.parody) {
 var p = song.parody;
 html += '<div class="section"><h3 class="section-title">替え歌<span class="st-sub">「' + esc(p.title) + '」</span></h3>';
@@ -601,6 +792,7 @@ var card = document.createElement("article");
 card.className = "card";
 
 var badges = "";
+if (song.cat) badges += '<span class="badge">' + esc(song.cat) + "</span>";
 if (song.ainote && song.ainote.length) badges += '<span class="badge">合いの手</span>';
 if (song.points && song.points.length) badges += '<span class="badge">盛り上げ</span>';
 if (song.parody) {
@@ -631,8 +823,8 @@ cardsEl.appendChild(card);
 });
 
 emptyEl.classList.toggle("show", list.length === 0);
-countEl.innerHTML = "全 <b>" + SONGS.length + "</b> 曲" +
-(list.length!== SONGS.length? " ・ " + list.length + " 曲ヒット": "");
+countEl.innerHTML = "全 <b>" + SONGS.length + "</b> 件" +
+(list.length!== SONGS.length? " ・ " + list.length + " 件ヒット": "");
 }
 
 function applySearch() {
@@ -641,7 +833,8 @@ clearBtn.classList.toggle("show", q.length > 0);
 if (!q) { render(SONGS); return;}
 var terms = q.split(/\s+/);
 var hit = SONGS.filter(function (song) {
-var hay = (song.title + " " + song.artist + " " +
+var hay = (song.title + " " + song.artist + " " + (song.cat || "") + " " +
+(song.note || "") + " " +
 (song.parody? song.parody.title: "")).toLowerCase();
 return terms.every(function (t) { return hay.indexOf(t)!== -1;});
 });
