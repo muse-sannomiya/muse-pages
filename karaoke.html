@@ -867,6 +867,90 @@ lines: [
 }
 ]
 }
+},
+{
+title: "居酒屋",
+artist: "五木ひろし・木の実ナナ",
+cat: "デュエット曲",
+ainote: [],
+points: [
+"年配のお客様に一番ウケるデュエットの鉄板"
+]
+},
+{
+title: "銀座の恋の物語",
+artist: "石原裕次郎・牧村旬子",
+cat: "デュエット曲",
+ainote: [],
+points: [
+"掛け合いが楽しい"
+]
+},
+{
+title: "3年目の浮気",
+artist: "ヒロシ＆キーボー",
+cat: "デュエット曲",
+ainote: [],
+points: [
+"笑いが取れる"
+]
+},
+{
+title: "男と女のラブゲーム",
+artist: "日野美歌・葵司朗",
+cat: "デュエット曲",
+ainote: [],
+points: [
+"演歌デュエットの王道"
+]
+},
+{
+title: "別れても好きな人",
+artist: "ロス・インディオス＆シルヴィア",
+cat: "デュエット曲",
+ainote: [],
+points: []
+},
+{
+title: "ふたりの大阪",
+artist: "都はるみ・宮崎雅",
+cat: "デュエット曲",
+ainote: [],
+points: []
+},
+{
+title: "ロンリーチャップリン",
+artist: "鈴木聖美・鈴木雅之",
+cat: "デュエット曲",
+ainote: [],
+points: [
+"歌える人向け"
+]
+},
+{
+title: "愛が生まれた日",
+artist: "藤谷美和子・大内義昭",
+cat: "デュエット曲",
+ainote: [],
+points: []
+},
+{
+title: "夏の終わりのハーモニー",
+artist: "井上陽水・安全地帯",
+cat: "デュエット曲",
+ainote: [],
+points: [
+"男性同士でもいける"
+]
+},
+{
+title: "待つわ",
+artist: "あみん",
+cat: "デュエット曲",
+ainote: [],
+points: [
+"女性同士で"
+]
 }
 ];
 
@@ -888,6 +972,7 @@ function ytQuery(song) {
 if (song.parody) return song.title + " 替え歌";
 if (song.cat === "シャンパンコール") return song.title + " シャンパンコール";
 if (song.cat === "飲みコール") return song.title + " コール";
+if (song.cat === "デュエット曲") return song.title + " " + song.artist + " デュエット";
 return song.title + " " + song.artist + " 合いの手";
 }
 
