@@ -342,6 +342,28 @@ margin-bottom: 2px;
 }
 .tips { margin: 0; font-size: 18px;}
 
+/* ---------- おとなしめ版 ---------- */
+.calm .section-title { font-size: 16px; color: var(--ink-dim);}
+.calm-intro { font-size: 15px; color: var(--ink-dim); margin: 0 0 8px;}
+.calm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;}
+.calm-list li {
+font-size: 15px;
+color: var(--ink-dim);
+background: rgba(255,255,255,0.03);
+border: 1px solid var(--line);
+border-radius: 8px;
+padding: 8px 12px;
+}
+.calm-list .step-phase {
+display: block;
+font-size: 13px;
+font-weight: 900;
+letter-spacing: 0.08em;
+color: var(--ink-dim);
+margin-bottom: 1px;
+}
+.calm-tips { font-size: 15px; color: var(--ink-dim); margin: 8px 0 0;}
+
 @media (max-width: 480px) {
 body { font-size: 17px;}
 .brand { font-size: 26px;}
@@ -458,26 +480,33 @@ title: "DESIRE",
 artist: "中森明菜",
 ainote: [
 { timing: "歌い出し前", text: "「明菜〜！」コール" },
-{ timing: "サビ「真っ逆さまに 落ちてDESIRE」の直後", text: "「3時のおやつは文明堂〜！」ゲイバーの鉄板ネタ" },
-{ timing: "「燃えてDESIRE」の後", text: "同じノリで入れる" },
+{ timing: "サビ「まっさかさまに堕ちてDESIRE」の直後", text: "「落ちたら早いよ水商売！」（別版「落ちたら怖いよ水商売」）" },
+{ timing: "「炎のように燃えてDESIRE」の直後", text: "「燃えたらしつこい30代！」" },
+{ timing: "「恋もDANCE DANCE DANCEほど夢中になれないなんてね」の後", text: "「おっとどっこい！」" },
 { timing: "語尾繰り返し型", text: "「まっさかさーまーにー（落ちて）」のように歌詞の語尾を繰り返す" }
 ],
 points: [
 "合いの手のバリエーションがとにかく豊富な曲",
-"「文明堂」はゲイバーで長年愛される定番ネタ"
-]
+"水商売で鉄板の盛り上がる版"
+],
+note: "サビの直後に「3時のおやつは文明堂〜！」と入れるのは、ゲイバーで長年愛される鉄板ネタ。おとなしめ版でも使える"
 },
 {
 title: "あゝ無情",
 artist: "アン・ルイス",
 ainote: [
-{ timing: "サビ「あゝ無情」のフレーズが終わるたび", text: "「フフー！」" },
-{ timing: "間奏でも", text: "「フフー！」シンプルにこれだけで十分盛り上がる" }
+{ timing: "「サングラス外したら吹き出しちゃうほど」の後", text: "「あんたの顔ね！」" },
+{ timing: "「あどけない目をしてるあいつに弱いの」の後", text: "「弱いの早いの最低ね！」" },
+{ timing: "「裏切りは直らない手錠を架けても」の後", text: "「カケてもいいけど中にはヤメて！」" },
+{ timing: "「甘え上手にトドメ刺されて街に霧が降る」の後", text: "「ふるふるふるふる腰を振る！」" },
+{ timing: "サビ「あゝ無情」のフレーズが終わるたび", text: "「フフー！」も併せて入れる" },
+{ timing: "間奏でも", text: "「フフー！」" }
 ],
 points: [
-"スナックのママバージョンなど、合いの手のバリエーションが豊富な曲",
-"難しく考えず、まずは「フフー！」から"
-]
+"新宿二丁目で流行った言葉系の合いの手が主役の曲",
+"スナックのママバージョンなど、合いの手のバリエーションが豊富な曲"
+],
+note: "言葉系の合いの手は新宿二丁目で流行った版。サビの「フフー！」と両方使うのが二丁目流"
 },
 {
 title: "青い珊瑚礁",
@@ -495,10 +524,17 @@ points: [
 title: "ONLY YOU",
 artist: "BOØWY",
 ainote: [
-{ timing: "サビ「ONLY YOU」の繰り返し", text: "1行ごとに間が開くので、その合間に言葉を入れる（例「そのままそのままいっちゃって」）。一緒に「ONLY YOU」と歌うだけでもOK" },
+{ timing: "Aメロ「夜の街がSILENCE」の後", text: "「ピーポーピーポー！」" },
+{ timing: "Aメロ「二人を包んで」の後", text: "「あなたと寝たい！」" },
+{ timing: "Aメロ「昨日までのSO LONG」の後", text: "「早漏早漏！」" },
+{ timing: "サビ「ONLY YOU そのままで」の後", text: "「そのまま、そのまま抜かないで！」（別版「そのままそのまま正常位」）" },
+{ timing: "サビ「ONLY YOU 飾らないで」の後", text: "「飾りじゃないのよコンドーム！」" },
+{ timing: "サビ「ONLY YOU たった一度」の後", text: "「一度と言わずに二度三度！」" },
+{ timing: "サビ「ONLY YOU お前だけに」の後", text: "「前だけ前だけバックは嫌よ！」" },
 { timing: "「君が 君が 熱い恋をするなら」", text: "語尾を繰り返す" }
 ],
-points: []
+points: [],
+note: "地域・店によって言い回しが微妙に違うのが面白いところ。自分の店の言い方でOK"
 },
 {
 title: "男と女のはしご酒",
@@ -1160,6 +1196,17 @@ flow: [
 tips: "下ネタが苦手な人がいる場では出さない。出すなら短くスパッと"
 },
 "DESIRE": {
+intro: "水商売で鉄板の盛り上がる版。サビのフレーズに被せる合いの手が要",
+flow: [
+{ p: "歌い出し前", t: "「明菜〜！」と名前コールを入れてスタート" },
+{ p: "Aメロ", t: "手拍子でリズムを取りながら聴く" },
+{ p: "サビ1", t: "「まっさかさまに堕ちてDESIRE」の直後に「落ちたら早いよ水商売！」（別版「落ちたら怖いよ水商売」）" },
+{ p: "サビ2", t: "「炎のように燃えてDESIRE」の直後に「燃えたらしつこい30代！」" },
+{ p: "サビ後半", t: "「恋もDANCE DANCE DANCEほど夢中になれないなんてね」の後に「おっとどっこい！」" },
+{ p: "全編", t: "「まっさかさーまーにー（落ちて）」のように、歌詞の語尾を繰り返す合いの手も随所に入る" }
+],
+tips: "合いの手はサビのフレーズが終わる瞬間に、被せ気味で言い切るのが命",
+calm: {
 intro: "合いの手のバリエーションが豊富な鉄板曲。要はサビ後の「文明堂」",
 flow: [
 { p: "歌い出し前", t: "「明菜〜！」と名前コールを入れてスタート" },
@@ -1169,8 +1216,21 @@ flow: [
 { p: "全編", t: "「まっさかさーまーにー（落ちて）」のように、歌詞の語尾を繰り返す合いの手も随所に入る" }
 ],
 tips: "「文明堂」はタイミングが命。サビのフレーズが終わる瞬間に被せ気味で入れる"
+}
 },
 "あゝ無情": {
+intro: "新宿二丁目で流行った版。歌詞の合間に刺す言葉系の合いの手が主役で、「フフー！」も併用する",
+flow: [
+{ p: "イントロ", t: "手拍子でリズムを取る" },
+{ p: "Aメロ1", t: "「サングラス外したら吹き出しちゃうほど」の後に「あんたの顔ね！」" },
+{ p: "Aメロ2", t: "「あどけない目をしてるあいつに弱いの」の後に「弱いの早いの最低ね！」" },
+{ p: "Bメロ", t: "「裏切りは直らない手錠を架けても」の後に「カケてもいいけど中にはヤメて！」" },
+{ p: "サビ前", t: "「甘え上手にトドメ刺されて街に霧が降る」の後に「ふるふるふるふる腰を振る！」" },
+{ p: "サビ", t: "「あゝ無情」のフレーズが終わるたびに「フフー！」も併せて入れる。間奏でもOK" },
+{ p: "ラスト", t: "最後のサビは全員で合いの手と「フフー！」をそろえて締める" }
+],
+tips: "言葉系の合いの手は、歌詞のフレーズが終わった瞬間にスパッと刺す。サビの「フフー！」と両方使うのが二丁目版",
+calm: {
 intro: "やることは一つだけ。「フフー！」を入れるだけの簡単で盛り上がる曲",
 flow: [
 { p: "イントロ", t: "手拍子でリズムを取る" },
@@ -1180,6 +1240,7 @@ flow: [
 { p: "ラスト", t: "最後のサビは全員で「フフー！」をそろえて締める" }
 ],
 tips: "シンプルにこれだけで十分盛り上がる。難しく考えない"
+}
 },
 "青い珊瑚礁": {
 intro: "歌っている人の名前コールが主役。本人が一番喜ぶ合いの手",
@@ -1192,6 +1253,21 @@ flow: [
 tips: "お客様の名前で呼ぶと場が一気に和む"
 },
 "ONLY YOU": {
+intro: "水商売で流行った盛り上がる版。サビ4行に刺す合いの手が主役で、Aメロにも入る",
+flow: [
+{ p: "イントロ", t: "手拍子でノリを作る" },
+{ p: "Aメロ1", t: "「夜の街がSILENCE」の後に「ピーポーピーポー！」" },
+{ p: "Aメロ2", t: "「二人を包んで」の後に「あなたと寝たい！」" },
+{ p: "Aメロ3", t: "「昨日までのSO LONG」の後に「早漏早漏！」" },
+{ p: "Aメロ・語尾", t: "「君が 君が 熱い恋をするなら」の語尾を繰り返して参加" },
+{ p: "サビ1", t: "「ONLY YOU そのままで」の後に「そのまま、そのまま抜かないで！」（別版「そのままそのまま正常位」）" },
+{ p: "サビ2", t: "「ONLY YOU 飾らないで」の後に「飾りじゃないのよコンドーム！」" },
+{ p: "サビ3", t: "「ONLY YOU たった一度」の後に「一度と言わずに二度三度！」" },
+{ p: "サビ4", t: "「ONLY YOU お前だけに」の後に「前だけ前だけバックは嫌よ！」" },
+{ p: "ラスト", t: "最後の「ONLY YOU」は全員でそろえる" }
+],
+tips: "サビは1行ごとに間が開くので、その合間にスパッと刺す。言い切る勢いが大事",
+calm: {
 intro: "サビの「ONLY YOU」の合間に言葉を挟むのが楽しい曲",
 flow: [
 { p: "イントロ", t: "手拍子でノリを作る" },
@@ -1201,6 +1277,7 @@ flow: [
 { p: "ラスト", t: "最後の「ONLY YOU」は全員でそろえる" }
 ],
 tips: "合間に入れる言葉は短く。歌の邪魔にならない音量で"
+}
 },
 "男と女のはしご酒": {
 intro: "デュエット曲。曲中の名前をその場の人に置き換えるのが盛り上がりの要",
@@ -1797,6 +1874,23 @@ html += '<div class="section"><h3 class="section-title">コツ</h3><p class="tip
 esc(g.tips) + "</p></div>";
 }
 
+if (g.calm) {
+var c = g.calm;
+html += '<div class="section calm"><h3 class="section-title">おとなしめ版<span class="st-sub">静かな場向け</span></h3>';
+if (c.intro) html += '<p class="calm-intro">' + esc(c.intro) + "</p>";
+if (c.flow && c.flow.length) {
+html += '<ol class="calm-list">';
+c.flow.forEach(function (s) {
+html += "<li>" +
+(s.p? '<span class="step-phase">' + esc(s.p) + "</span>": "") +
+esc(s.t) + "</li>";
+});
+html += "</ol>";
+}
+if (c.tips) html += '<p class="calm-tips">コツ：' + esc(c.tips) + "</p>";
+html += "</div>";
+}
+
 if (song.note) {
 html += '<div class="section"><h3 class="section-title">裏話</h3><ul class="points"><li>' +
 esc(song.note) + "</li></ul></div>";
@@ -1858,9 +1952,14 @@ if (song.parody) {
 parodyText = song.parody.title + " " +
 song.parody.verses.map(function (v) { return v.lines.join(" ");}).join(" ");
 }
+var calmText = "";
+if (g.calm) {
+calmText = (g.calm.intro || "") + " " + (g.calm.tips || "") + " " +
+(g.calm.flow || []).map(function (s) { return (s.p || "") + " " + s.t;}).join(" ");
+}
 var hay = (song.title + " " + song.artist + " " + (song.cat || "") + " " +
 (song.note || "") + " " + (g.intro || "") + " " + flowText + " " +
-(g.tips || "") + " " + parodyText).toLowerCase();
+(g.tips || "") + " " + calmText + " " + parodyText).toLowerCase();
 return terms.every(function (t) { return hay.indexOf(t)!== -1;});
 });
 render(hit);
