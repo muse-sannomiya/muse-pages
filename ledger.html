@@ -324,7 +324,7 @@
         <div class="brand-rule"></div>
         <h1 class="title">顧客・ボトル台帳</h1>
         <p class="readonly-note">見るだけ版です。記録はめぐが本番でつけています</p>
-        <p class="asof">2026年12月6日時点の内容です</p>
+        <p class="asof">2026年12月8日時点の内容です</p>
       </header>
 
       <!-- ======== 一覧 ======== -->
@@ -366,7 +366,7 @@
     </div>
 
     <script>
-      // 本番台帳の内容（2026-12-06時点）のコピー。見るだけ版のため編集機能はありません。
+      // 本番台帳の内容（2026-12-08時点）のコピー。見るだけ版のため編集機能はありません。
       // receiptName は領収書の宛名。未登録の方は null（本番で登録されたら次回更新で入ります）。
       // remaining は最新残量（g）、remainingDate はその計測日。記録がない場合はどちらも null。
       var CUSTOMERS = [
@@ -705,6 +705,18 @@
           memo: "能勢ソーダ",
           bottles: [
             { name: "山崎", startDate: "2026-12-05", status: "キープ中", remaining: null, remainingDate: null }
+          ]
+        },
+        {
+          id: 30,
+          name: "小野",
+          furigana: "",
+          nickname: "",
+          tantou: "",
+          receiptName: "(株)大本組",
+          memo: "中井さん・みゆきさんと来店",
+          bottles: [
+            { name: "響", startDate: "2026-12-07", status: "キープ中", remaining: null, remainingDate: null }
           ]
         }
       ];
