@@ -332,6 +332,33 @@
         letter-spacing: 0.02em;
       }
 
+      .slip-detail {
+        margin-top: 18px;
+        border-top: 1px solid var(--card-line);
+        padding-top: 14px;
+      }
+      .slip-detail .slip-detail-title {
+        font-size: 15px;
+        color: var(--ink-mute);
+        letter-spacing: 0.14em;
+      }
+      .slip-detail .slip-line {
+        margin-top: 8px;
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+      .slip-detail .slip-line strong {
+        color: var(--ink);
+        font-size: 18px;
+      }
+      .slip-detail .slip-line .slip-amount {
+        font-weight: 600;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
       .day .meta {
         margin-top: 16px;
         display: flex;
@@ -397,7 +424,7 @@
         <div class="mark">MUSE</div>
         <div class="page-title">売上</div>
         <div class="rule"></div>
-        <p class="note">見るだけ版です。記録は締めアプリでつけています。<br />2026年12月6日時点の内容です。</p>
+        <p class="note">見るだけ版です。記録は締めアプリでつけています。<br />2026年12月8日時点の内容です。</p>
       </header>
 
       <section id="content" aria-live="polite"></section>
@@ -428,8 +455,17 @@
       */
       var SALES_DAYS = [
         {
+          date: "2026-12-07", total: 76230, cash: 0, card: 76230, other: 0, slips: 1, closedBy: null,
+          payouts: [],
+          slipDetails: [
+            { name: "小野さん", amount: 76230, method: "カード", note: "領収書あり 宛名 (株)大本組 中井さん・みゆきさんと3名" }
+          ]
+        },
+        {
           date: "2026-12-05", total: 93215, cash: 43000, card: 50215, other: 0, slips: 4, closedBy: null,
-          payouts: []
+          payouts: [
+            { name: "支出", category: "", amount: 20000, paid: null }
+          ]
         },
         {
           date: "2026-12-04", total: 109504, cash: 34000, card: 75504, other: 0, slips: 4, closedBy: null,
@@ -626,6 +662,22 @@
           bd.appendChild(row);
         });
         card.appendChild(bd);
+
+        if (day.slipDetails && day.slipDetails.length) {
+          var sd = el("div", "slip-detail");
+          sd.appendChild(el("div", "slip-detail-title", "伝票の内容"));
+          day.slipDetails.forEach(function (s) {
+            var line = el("div", "slip-line");
+            var strong = el("strong", null, s.name);
+            line.appendChild(strong);
+            line.appendChild(document.createTextNode(" "));
+            line.appendChild(el("span", "slip-amount", yen(s.amount) + "（" + s.amount + "円）"));
+            if (s.method) line.appendChild(document.createTextNode(" " + s.method));
+            if (s.note) line.appendChild(document.createTextNode(" " + s.note));
+            sd.appendChild(line);
+          });
+          card.appendChild(sd);
+        }
 
         var payouts = day.payouts || [];
         var pTotal = payoutTotal(day);
