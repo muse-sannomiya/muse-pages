@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>『塗って、切って、飾る ブライダルペーパーパーツ』印刷用PDF ダウンロードページ｜ほろよい工房</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f8f3e7;
+        --bg-soft: #fdfaf2;
+        --ink: #3d362b;
+        --ink-soft: #6f6655;
+        --mint: #6fcdc0;
+        --mint-deep: #2f8a7d;
+        --mint-pale: #e3f4f0;
+        --line: #ddd2bc;
+        --card-line: #e6dcc4;
+        --error: #b3402e;
+        --shadow: 0 2px 14px rgba(90, 76, 48, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221f19;
+          --bg-soft: #2b271f;
+          --ink: #efe7d6;
+          --ink-soft: #c4bba6;
+          --mint: #6fcdc0;
+          --mint-deep: #8fdcd1;
+          --mint-pale: #243b37;
+          --line: #4a4335;
+          --card-line: #4a4335;
+          --error: #f09a8a;
+          --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif;
+        font-size: 17px;
+        line-height: 1.9;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 40px 22px 56px;
+      }
+
+      /* ---------- header ---------- */
+      header { text-align: center; padding-bottom: 30px; }
+      .brand {
+        font-size: 15px;
+        letter-spacing: 0.35em;
+        text-indent: 0.35em;
+        color: var(--mint-deep);
+        margin: 0 0 26px;
+        font-weight: 600;
+      }
+      .rule {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 auto 26px;
+        max-width: 420px;
+      }
+      .rule::before, .rule::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--line);
+      }
+      .rule span {
+        width: 8px; height: 8px;
+        background: var(--mint);
+        transform: rotate(45deg);
+        flex: none;
+      }
+      h1.book-title {
+        font-size: clamp(24px, 6vw, 32px);
+        font-weight: 700;
+        line-height: 1.55;
+        margin: 0 0 18px;
+        letter-spacing: 0.04em;
+      }
+      .page-title {
+        font-size: clamp(18px, 4.6vw, 22px);
+        font-weight: 600;
+        color: var(--ink);
+        margin: 0;
+        letter-spacing: 0.08em;
+      }
+      .page-title .accent {
+        color: var(--mint-deep);
+      }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 40px; }
+      .intro p { margin: 0 0 1.1em; }
+      .intro p:last-child { margin-bottom: 0; }
+      .intro strong { color: var(--mint-deep); font-weight: 700; }
+
+      h2.sec-title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin: 0 0 18px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--mint);
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2.sec-title::before {
+        content: "";
+        width: 9px; height: 9px;
+        background: var(--mint);
+        transform: rotate(45deg) translateY(-1px);
+        flex: none;
+      }
+
+      /* ---------- password ---------- */
+      .gate {
+        background: var(--bg-soft);
+        border: 1px solid var(--card-line);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        padding: 26px 24px 28px;
+      }
+      .gate p { margin: 0 0 18px; }
+      .gate-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .gate-row input {
+        flex: 1 1 200px;
+        min-height: 52px;
+        font: inherit;
+        font-size: 18px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .gate-row input:focus {
+        outline: 2px solid var(--mint);
+        outline-offset: 1px;
+        border-color: var(--mint);
+      }
+      .gate-row button {
+        flex: 0 0 auto;
+        min-height: 52px;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        padding: 10px 22px;
+        border: none;
+        border-radius: 8px;
+        background: var(--mint-deep);
+        color: #ffffff;
+        cursor: pointer;
+      }
+      @media (prefers-color-scheme: dark) {
+        .gate-row button { color: #14201d; background: var(--mint); }
+      }
+      .gate-row button:active { opacity: 0.85; }
+      .gate-error {
+        display: none;
+        margin: 16px 0 0;
+        color: var(--error);
+        font-weight: 600;
+      }
+      .gate-error.show { display: block; }
+      .gate-done {
+        display: none;
+        margin: 0;
+        color: var(--mint-deep);
+        font-weight: 700;
+      }
+      .gate-done.show { display: block; }
+
+      /* ---------- downloads ---------- */
+      #downloads { display: none; }
+      #downloads.show { display: block; }
+      .dl-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 560px) {
+        .dl-list { grid-template-columns: 1fr 1fr; }
+        .dl-item.all { grid-column: 1 / -1; }
+      }
+      a.dl-item {
+        display: block;
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--bg-soft);
+        border: 1px solid var(--card-line);
+        border-top: 4px solid var(--mint);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        padding: 20px 20px 18px;
+        min-height: 52px;
+      }
+      a.dl-item:active { background: var(--mint-pale); }
+      .dl-name {
+        display: block;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        margin-bottom: 4px;
+      }
+      .dl-name .dl-icon {
+        color: var(--mint-deep);
+        margin-right: 8px;
+        font-size: 17px;
+      }
+      .dl-desc {
+        display: block;
+        font-size: 15.5px;
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+      .dl-meta {
+        display: block;
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--mint-deep);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      /* ---------- notes ---------- */
+      .notes {
+        background: var(--bg-soft);
+        border: 1px solid var(--card-line);
+        border-radius: 10px;
+        padding: 24px 24px 10px;
+      }
+      .notes ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .notes li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 16px;
+      }
+      .notes li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 0.72em;
+        width: 7px; height: 7px;
+        background: var(--mint);
+        transform: rotate(45deg);
+      }
+      .notes strong { font-weight: 700; }
+
+      /* ---------- footer ---------- */
+      footer {
+        margin-top: 56px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 14.5px;
+        letter-spacing: 0.06em;
+      }
+      footer p { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <p class="brand">ほろよい工房</p>
+        <div class="rule" aria-hidden="true"><span></span></div>
+        <h1 class="book-title">『塗って、切って、飾る<br />ブライダルペーパーパーツ』</h1>
+        <p class="page-title"><span class="accent">印刷用PDF</span> ダウンロードページ</p>
+      </header>
+
+      <section class="intro">
+        <p>本書のパーツシート<strong>全21ページ</strong>（大人・ガーリー・和風の3テイスト×7シート）を、印刷用PDFでご用意しました。</p>
+        <p>ご家庭のプリンターやコンビニプリントで厚口紙に印刷すれば、本書のシートと同じパーツを何度でも作れます。人数分の追加印刷にもご活用ください。</p>
+        <p>ダウンロードには合言葉が必要です。本書の巻末「印刷用PDFのご案内」に記載の合言葉を、下の欄に入力してください。合言葉が合うと、ダウンロードボタンが表示されます。</p>
+      </section>
+
+      <section aria-labelledby="gate-heading">
+        <h2 class="sec-title" id="gate-heading">合言葉の入力</h2>
+        <div class="gate">
+          <form id="gate-form" novalidate>
+            <p>本書巻末「印刷用PDFのご案内」に記載の合言葉を入力してください。</p>
+            <div class="gate-row">
+              <input type="text" id="password" name="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="合言葉" aria-label="合言葉" />
+              <button type="submit">ダウンロードを表示する</button>
+            </div>
+            <p class="gate-error" id="gate-error" role="alert">合言葉がちがうようです。本書の巻末をご確認ください。</p>
+          </form>
+          <p class="gate-done" id="gate-done">合言葉が確認できました。下のボタンからダウンロードしてください。</p>
+        </div>
+      </section>
+
+      <section id="downloads" aria-labelledby="dl-heading">
+        <h2 class="sec-title" id="dl-heading">印刷用PDF ダウンロード</h2>
+        <div class="dl-list">
+          <a class="dl-item all" href="bridal/bridal-all.pdf" download>
+            <span class="dl-name"><span class="dl-icon" aria-hidden="true">⬇</span>全21シート 一括PDF</span>
+            <span class="dl-desc">大人・ガーリー・和風 全部入り</span>
+            <span class="dl-meta">21ページ／約2.5MB</span>
+          </a>
+          <a class="dl-item" href="bridal/bridal-elegant.pdf" download>
+            <span class="dl-name"><span class="dl-icon" aria-hidden="true">⬇</span>大人 編</span>
+            <span class="dl-desc">バラとレースの上品なテイスト</span>
+            <span class="dl-meta">7ページ／約0.6MB</span>
+          </a>
+          <a class="dl-item" href="bridal/bridal-girly.pdf" download>
+            <span class="dl-name"><span class="dl-icon" aria-hidden="true">⬇</span>ガーリー 編</span>
+            <span class="dl-desc">小花とリボンの甘いテイスト</span>
+            <span class="dl-meta">7ページ／約1.1MB</span>
+          </a>
+          <a class="dl-item" href="bridal/bridal-wafu.pdf" download>
+            <span class="dl-name"><span class="dl-icon" aria-hidden="true">⬇</span>和風 編</span>
+            <span class="dl-desc">鶴と桜、伝統文様のテイスト</span>
+            <span class="dl-meta">7ページ／約0.9MB</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="notes-heading">
+        <h2 class="sec-title" id="notes-heading">印刷のときのお願い</h2>
+        <div class="notes">
+          <ul>
+            <li>印刷設定では、拡大・縮小をせず<strong>「実際のサイズ（100%）」</strong>を選んでください。サイズが変わると、パーツの寸法が合わなくなります。</li>
+            <li>本番の印刷には<strong>厚口紙（目安180g/m²前後）</strong>がおすすめです。席札などが倒れにくく、裏も透けません。</li>
+            <li>このPDFは、ご購入いただいた方の<strong>個人利用の範囲</strong>でお使いください。再配布・転売はご遠慮ください。</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 宵野あかり（ほろよい工房）</p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var PASSWORD = "horoyoi2026";
+        var form = document.getElementById("gate-form");
+        var input = document.getElementById("password");
+        var error = document.getElementById("gate-error");
+        var done = document.getElementById("gate-done");
+        var downloads = document.getElementById("downloads");
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var value = input.value.replace(/\s+/g, "");
+          if (value === PASSWORD) {
+            error.classList.remove("show");
+            form.style.display = "none";
+            done.classList.add("show");
+            downloads.classList.add("show");
+            downloads.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            downloads.classList.remove("show");
+            error.classList.add("show");
+            input.focus();
+            input.select();
+          }
+        });
+
+        input.addEventListener("input", function () {
+          error.classList.remove("show");
+        });
+      })();
+    </script>
+  </body>
+</html>
